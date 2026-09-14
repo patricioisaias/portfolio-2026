@@ -76,7 +76,7 @@ const { Content } = await render(photo);
                 href={links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:opacity-90 transition-opacity"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-none text-xs font-bold font-mono tracking-widest uppercase bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
               >
                 <svg
                   class="w-3.5 h-3.5"
@@ -97,7 +97,7 @@ const { Content } = await render(photo);
                 href={links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-none text-xs font-bold font-mono tracking-widest uppercase border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
               >
                 Demo en Vivo ↗
               </a>
@@ -109,7 +109,7 @@ const { Content } = await render(photo);
 
     <!-- MDX Article Body -->
     <div
-      class="prose prose-lg dark:prose-invert max-w-none text-neutral-700 dark:text-neutral-300 leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:text-neutral-950 dark:[&>h2]:text-neutral-50 [&>h2]:mt-12 [&>h2]:mb-6 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-neutral-900 dark:[&>h3]:text-neutral-100 [&>h3]:mt-8 [&>h3]:mb-4 [&>p]:mb-6 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>ul]:mb-6 [&>li]:text-base sm:[&>li]:text-lg [&>hr]:border-0 [&>hr]:border-t [&>hr]:border-neutral-200/60 dark:[&>hr]:border-neutral-800/60 [&>hr]:my-12 [&_img]:rounded-sm [&_img]:border [&_img]:border-neutral-200/50 dark:[&_img]:border-neutral-800/50 reveal-hidden" data-reveal
+      class="prose prose-lg dark:prose-invert max-w-none text-neutral-700 dark:text-neutral-300 leading-relaxed prose-article reveal-hidden" data-reveal
     >
       <Content />
     </div>

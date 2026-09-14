@@ -152,9 +152,33 @@
     transform-origin: bottom left;
   }
 
-  /* Clases utilitarias adicionales para Glassmorphism y utilidades visuales */
-  .glass-panel {
-    @apply bg-white/40 dark:bg-neutral-950/40 backdrop-blur-xl border border-white/20 dark:border-white/5;
+  /* Shared prose article styles for MDX content pages */
+  .prose-article > h2 {
+    @apply text-2xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 mt-12 mb-6;
+  }
+
+  .prose-article > h3 {
+    @apply text-xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-4;
+  }
+
+  .prose-article > p {
+    @apply mb-6;
+  }
+
+  .prose-article > ul {
+    @apply list-disc pl-6 space-y-2 mb-6;
+  }
+
+  .prose-article li {
+    @apply text-base sm:text-lg;
+  }
+
+  .prose-article > hr {
+    @apply border-0 border-t border-neutral-200/60 dark:border-neutral-800/60 my-12;
+  }
+
+  .prose-article img {
+    @apply rounded-none border border-neutral-200/50 dark:border-neutral-800/50;
   }
 
   .reveal-hidden {
