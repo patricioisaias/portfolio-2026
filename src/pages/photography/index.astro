@@ -14,14 +14,14 @@ const photos = (await getCollection("photography")).sort(
 >
   <div class="space-y-10">
     <!-- Page Header -->
-    <header class="space-y-3 max-w-2xl">
+    <header class="space-y-4 max-w-2xl reveal-hidden" data-reveal>
       <h1
-        class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
+        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50"
       >
         Fotografía
       </h1>
       <p
-        class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed"
+        class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium"
       >
         Retratos, arquitectura, vida urbana y registro de artes escénicas.
       </p>
@@ -29,10 +29,14 @@ const photos = (await getCollection("photography")).sort(
 
     <!-- Photography Grid -->
     <section
-      class="grid grid-cols-1 md:grid-cols-2 gap-6"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       aria-label="Listado de fotografías"
     >
-      {photos.map((photo) => <PhotoCard photo={photo} />)}
+      {photos.map((photo, index) => (
+        <div class="reveal-hidden h-full" data-reveal style={`transition-delay: ${Math.min(index * 100, 500)}ms`}>
+          <PhotoCard photo={photo} className="h-full" />
+        </div>
+      ))}
     </section>
   </div>
 </Layout>

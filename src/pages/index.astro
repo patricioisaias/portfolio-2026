@@ -1,98 +1,123 @@
 ---
-import { Image } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import { siteConfig } from '../site.config';
-import homeCover from '../assets/home-cover.jpg';
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { siteConfig } from "../site.config";
+import homeCover from "../assets/home-cover.jpg";
 ---
 
 <Layout title={siteConfig.title} description={siteConfig.description}>
-  <div class="space-y-16 sm:space-y-20">
+  <div class="space-y-24 lg:space-y-32 max-w-[1600px] mx-auto w-full">
     <!-- Hero Section -->
-    <section class="space-y-8">
-      <!-- Main Headline -->
-      <div class="space-y-4">
-        <h1
-          class="text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 leading-[1.15]"
+    <section
+      class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-12 items-center pt-8 lg:pt-16"
+    >
+      <!-- Text content -->
+      <div class="lg:col-span-5 space-y-8 reveal-hidden" data-reveal>
+        <div class="space-y-6">
+          <h1
+            class="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] 2xl:text-8xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 leading-[1.05]"
+          >
+            Patricio <br class="hidden sm:block" /> Céspedes<span
+              class="text-accent">.</span
+            >
+          </h1>
+          <p
+            class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl font-medium"
+          >
+            Analista Programador y Licenciado en Artes. Backend Developer
+            enfocado en sistemas cloud-native.
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2 font-mono">
+          <a
+            href="/projects"
+            class="inline-flex items-center justify-center px-6 py-3 text-xs font-mono font-bold tracking-widest uppercase rounded-none bg-neutral-950 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-300 active:scale-[0.98] transition-all"
+          >
+            EXPLORAR PROYECTOS
+          </a>
+          <a
+            href="/about"
+            class="inline-flex items-center justify-center px-6 py-3 text-xs font-mono font-bold tracking-widest uppercase rounded-none border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#111] active:scale-[0.98] transition-all"
+          >
+            SOBRE MÍ
+          </a>
+        </div>
+      </div>
+
+      <!-- Image (Right column) -->
+      <div
+        class="lg:col-span-7 w-full reveal-hidden"
+        style="transition-delay: 200ms;"
+        data-reveal
+      >
+        <div
+          class="w-full rounded-none overflow-hidden bg-neutral-100 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800"
         >
-          Patricio Céspedes
-        </h1>
+          <img
+            src={homeCover.src}
+            alt="Monochrome Sonatas - Serie fotográfica en blanco y negro"
+            class="w-full h-auto block pointer-events-none select-none transition-transform duration-1000 hover:scale-105"
+            loading="eager"
+            fetchpriority="high"
+            data-no-zoom
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars (Bento Grid) -->
+    <section
+      class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-hidden"
+      data-reveal
+    >
+      <div
+        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
+      >
+        <h2
+          class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
+        >
+          Desarrollo de Software
+        </h2>
         <p
-          class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed"
+          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
         >
-          Analista Programador y Licenciado en Artes. Backend Developer enfocado
-          en sistemas cloud-native.
+          Desarrollo de aplicaciones backend con Java y Spring Boot, diseño de
+          APIs REST, bases de datos y sistemas cloud-native sobre AWS.
         </p>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-3 pt-0">
-        <a
-          href="/projects"
-          class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:opacity-90 active:scale-[0.98] transition-all"
+      <div
+        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
+      >
+        <h2
+          class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
         >
-          Explorar Proyectos
-        </a>
-        <a
-          href="/about"
-          class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900 active:scale-[0.98] transition-all"
+          Arte & Tecnología
+        </h2>
+        <p
+          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
         >
-          Sobre mí
-        </a>
+          Exploro la relación entre tecnología y expresión artística a través de
+          las artes visuales, la fotografía y la música.
+        </p>
       </div>
 
-      <!-- Hero Banner Image -->
       <div
-        class="border border-neutral-200/60 dark:border-neutral-800/60 overflow-hidden bg-neutral-100 dark:bg-neutral-900"
+        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
       >
-        <img
-          src={homeCover.src}
-          width={homeCover.width}
-          height={homeCover.height}
-          alt="Monochrome Sonatas - Serie fotográfica en blanco y negro"
-          class="w-full h-auto pointer-events-none select-none"
-          loading="eager"
-          fetchpriority="high"
-          data-no-zoom
-        />
-      </div>
-
-      <!-- Core Pillars -->
-      <div
-        class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-neutral-200/60 dark:border-neutral-800/60 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400"
-      >
-        <div class="space-y-1.5">
-          <h2
-            class="font-semibold text-neutral-950 dark:text-neutral-100 text-sm"
-          >
-            Desarrollo de Software
-          </h2>
-          <p class="leading-relaxed">
-            Desarrollo de aplicaciones backend con Java y Spring Boot, diseño de
-            APIs REST, bases de datos y sistemas cloud-native sobre AWS.
-          </p>
-        </div>
-        <div class="space-y-1.5">
-          <h2
-            class="font-semibold text-neutral-950 dark:text-neutral-100 text-sm"
-          >
-            Arte & Tecnología
-          </h2>
-          <p class="leading-relaxed">
-            Exploro la relación entre tecnología y expresión artística a través
-            de las artes visuales, la fotografía y la música.
-          </p>
-        </div>
-        <div class="space-y-1.5">
-          <h2
-            class="font-semibold text-neutral-950 dark:text-neutral-100 text-sm"
-          >
-            Investigación
-          </h2>
-          <p class="leading-relaxed">
-            Desarrollo de proyectos interdisciplinarios que exploran nuevas
-            formas de interacción, comunicación y creación mediante tecnología.
-          </p>
-        </div>
+        <h2
+          class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
+        >
+          Investigación
+        </h2>
+        <p
+          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
+        >
+          Desarrollo de proyectos interdisciplinarios que exploran nuevas formas
+          de interacción, comunicación y creación mediante tecnología.
+        </p>
       </div>
     </section>
   </div>

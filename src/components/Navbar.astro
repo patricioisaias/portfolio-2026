@@ -14,16 +14,15 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
   class="sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent"
 >
   <div
-    class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between"
+    class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between"
   >
     <!-- Brand / Logo -->
     <a
       href="/"
-      class="group flex items-center gap-1.5 text-base sm:text-lg font-semibold tracking-tight text-neutral-950 dark:text-neutral-50 hover:opacity-80 transition-opacity"
+      class="text-lg sm:text-xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 hover:opacity-80 transition-opacity flex items-center gap-1"
       aria-label="Ir al inicio"
     >
-      <span class="text-accent font-mono font-bold">●/</span>
-      <span>{siteConfig.author}</span>
+      <span>Patricio Céspedes<span class="text-accent text-2xl leading-none">.</span></span>
     </a>
 
     <!-- Desktop Navigation -->
@@ -39,10 +38,10 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
           return (
             <a
               href={item.href}
-              class={`px-3 py-1.5 text-sm transition-all ${
+              class={`px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-mono tracking-widest uppercase ${
                 isActive
-                  ? 'text-neutral-950 dark:text-white underline decoration-2 underline-offset-[6px] decoration-accent'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white link-underline'
+                  ? 'text-neutral-950 dark:text-neutral-100 font-bold border-b border-neutral-950 dark:border-neutral-100'
+                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors'
               }`}
             >
               {item.name}

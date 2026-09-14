@@ -127,12 +127,39 @@ const jsonLd = {
   <body class="min-h-screen flex flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased selection:bg-accent/20 dark:selection:bg-accent/30 selection:text-accent">
     <Navbar />
     
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 pb-24 md:pb-16">
+    <main class="flex-1 w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-16 lg:py-20 pb-24 md:pb-16 transition-all duration-300">
       <slot />
     </main>
 
     <Footer />
     <MobileBottomNav />
     <ImageZoom />
+
+    <script>
+      const setupReveal = () => {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          observer.observe(el);
+        });
+      };
+
+      setupReveal();
+      document.addEventListener('astro:after-swap', setupReveal);
+      document.addEventListener('astro:page-load', setupReveal);
+    </script>
   </body>
 </html>

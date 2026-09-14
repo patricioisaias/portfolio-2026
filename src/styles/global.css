@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: oklch(72% .17 50);
-  --color-white: #ede6da;
-  --color-neutral-50: color-mix(in srgb, #ede6da, #000 3%);
-  --color-neutral-100: color-mix(in srgb, #ede6da, #000 6%);
-  --color-neutral-200: color-mix(in srgb, #ede6da, #000 12%);
-  --color-neutral-300: color-mix(in srgb, #ede6da, #000 18%);
+  --color-accent: oklch(65% 0.18 45); /* Tono más rico y moderno */
+  --color-white: #f7f6f3; /* Paper white sutil */
+  --color-neutral-50: color-mix(in srgb, #f7f6f3, #000 3%);
+  --color-neutral-100: color-mix(in srgb, #f7f6f3, #000 6%);
+  --color-neutral-200: color-mix(in srgb, #f7f6f3, #000 12%);
+  --color-neutral-300: color-mix(in srgb, #f7f6f3, #000 18%);
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
@@ -15,15 +15,15 @@
 
 @layer base {
   :root {
-    --bg-primary: #ede6da;
+    --bg-primary: #f7f6f3;
     --text-primary: #171717;
   }
 
   .dark {
-    --bg-primary: #0a0a0a;
-    --text-primary: #ede6da;
-    --color-neutral-50: #ede6da;
-    --color-neutral-100: #ede6da;
+    --bg-primary: #050505; /* OLED Black */
+    --text-primary: #f7f6f3;
+    --color-neutral-50: #f7f6f3;
+    --color-neutral-100: #e5e5e5;
   }
 
   html {
@@ -144,11 +144,27 @@
     left: 0;
     background-color: var(--color-accent);
     transform-origin: bottom right;
-    transition: transform 0.3s ease-out;
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
   }
   
   .link-underline:hover::after {
     transform: scaleX(1);
     transform-origin: bottom left;
+  }
+
+  /* Clases utilitarias adicionales para Glassmorphism y utilidades visuales */
+  .glass-panel {
+    @apply bg-white/40 dark:bg-neutral-950/40 backdrop-blur-xl border border-white/20 dark:border-white/5;
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

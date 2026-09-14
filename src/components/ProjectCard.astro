@@ -23,7 +23,7 @@ const { title, description, pubDate, category, links, coverImage, coverAlt } =
         <Image
           src={coverImage}
           alt={coverAlt || title}
-          class="w-full h-full object-cover"
+          class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading="lazy"
           widths={[360, 600, 800]}
           sizes="(max-width: 768px) 100vw, 380px"
@@ -35,33 +35,22 @@ const { title, description, pubDate, category, links, coverImage, coverAlt } =
   <div class="flex flex-col flex-1 p-6">
     <div class="space-y-4 flex-1">
       <!-- Category & Date -->
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <span
-          class="inline-flex items-center px-2.5 py-1 font-medium rounded-sm border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800/50 text-neutral-700 dark:text-neutral-300"
-        >
-          {category}
-        </span>
-        <time
-          datetime={pubDate.toISOString()}
-          class="text-neutral-400 dark:text-neutral-500 font-mono text-[11px]"
-        >
+      <div class="flex items-center justify-between text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-500 border-b border-neutral-200/40 dark:border-neutral-800/40 pb-3">
+        <span>{category}</span>
+        <time datetime={pubDate.toISOString()}>
           {formatDate(pubDate)}
         </time>
       </div>
 
       <!-- Title & Description -->
       <div class="space-y-2">
-        <h2
-          class="text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors"
-        >
+        <h3 class="text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
           <a href={`/projects/${project.id}`} class="focus:outline-none">
             <span class="absolute inset-0 z-0" aria-hidden="true"></span>
             {title}
           </a>
-        </h2>
-        <p
-          class="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed"
-        >
+        </h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
           {description}
         </p>
       </div>

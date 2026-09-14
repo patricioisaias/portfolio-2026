@@ -22,7 +22,7 @@ const { title, description, pubDate, category = 'Fotografía', links = {}, cover
       <Image
         src={coverImage}
         alt={coverAlt || title}
-        class="w-full h-full object-cover"
+        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         loading="lazy"
         widths={[360, 600, 800]}
         sizes="(max-width: 768px) 100vw, 380px"
@@ -33,8 +33,8 @@ const { title, description, pubDate, category = 'Fotografía', links = {}, cover
   <div class="flex flex-col flex-1 p-6">
     <div class="space-y-4 flex-1">
       <!-- Date -->
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <time datetime={pubDate.toISOString()} class="text-neutral-400 dark:text-neutral-500 font-mono text-[11px]">
+      <div class="flex items-center text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-500 border-b border-neutral-200/40 dark:border-neutral-800/40 pb-3">
+        <time datetime={pubDate.toISOString()}>
           {formatDate(pubDate)}
         </time>
       </div>

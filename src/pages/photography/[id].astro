@@ -17,18 +17,18 @@ const { Content } = await render(photo);
 ---
 
 <Layout title={`${title} | Patricio`} description={description}>
-  <article class="max-w-3xl mx-auto space-y-10">
+  <article class="max-w-4xl mx-auto space-y-12">
     <!-- Back Link -->
-    <div>
+    <div class="reveal-hidden" data-reveal>
       <a
         href="/photography"
-        class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 transition-colors"
       >
         <svg
-          class="w-3.5 h-3.5"
+          class="w-4 h-4"
           fill="none"
           viewBox="0 0 24 24"
-          stroke-width="2"
+          stroke-width="2.5"
           stroke="currentColor"
         >
           <path
@@ -42,26 +42,26 @@ const { Content } = await render(photo);
 
     <!-- Header Section -->
     <header
-      class="space-y-4 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-8"
+      class="space-y-6 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-10 reveal-hidden" data-reveal
     >
-      <div class="flex items-center gap-3 text-xs">
+      <div class="flex items-center gap-4 text-sm font-mono">
         <time
           datetime={pubDate.toISOString()}
-          class="text-neutral-400 dark:text-neutral-500 font-mono"
+          class="text-neutral-400 dark:text-neutral-500 font-semibold"
         >
           {formatDate(pubDate)}
         </time>
       </div>
 
       <h1
-        class="text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
+        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 leading-tight"
       >
         {title}
       </h1>
 
       {
         description && (
-          <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <p class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium max-w-3xl">
             {description}
           </p>
         )
@@ -109,7 +109,7 @@ const { Content } = await render(photo);
 
     <!-- MDX Article Body -->
     <div
-      class="prose dark:prose-invert max-w-none text-neutral-700 dark:text-neutral-300 leading-relaxed [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-neutral-950 dark:[&>h2]:text-neutral-50 [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:text-neutral-900 dark:[&>h3]:text-neutral-100 [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-1 [&>ul]:mb-4 [&>li]:text-sm sm:[&>li]:text-base [&>hr]:border-0 [&>hr]:border-t [&>hr]:border-neutral-200/60 dark:[&>hr]:border-neutral-800/60 [&>hr]:my-8 [&_img]:rounded-none"
+      class="prose prose-lg dark:prose-invert max-w-none text-neutral-700 dark:text-neutral-300 leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:tracking-tight [&>h2]:text-neutral-950 dark:[&>h2]:text-neutral-50 [&>h2]:mt-12 [&>h2]:mb-6 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-neutral-900 dark:[&>h3]:text-neutral-100 [&>h3]:mt-8 [&>h3]:mb-4 [&>p]:mb-6 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>ul]:mb-6 [&>li]:text-base sm:[&>li]:text-lg [&>hr]:border-0 [&>hr]:border-t [&>hr]:border-neutral-200/60 dark:[&>hr]:border-neutral-800/60 [&>hr]:my-12 [&_img]:rounded-sm [&_img]:border [&_img]:border-neutral-200/50 dark:[&_img]:border-neutral-800/50 reveal-hidden" data-reveal
     >
       <Content />
     </div>
