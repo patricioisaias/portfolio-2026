@@ -1,28 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
 
-const projects = (await getCollection('projects'))
+const projects = (await getCollection("projects"))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const sportmedics = projects.find((p) => p.id === 'sportmedics');
-const fortePiano = projects.find((p) => p.id === 'forte-piano');
+const sportmedics = projects.find((p) => p.id === "sportmedics");
+const fortePiano = projects.find((p) => p.id === "forte-piano");
 const visualProjects = projects.filter(
-  (p) => !['sportmedics', 'forte-piano'].includes(p.id)
+  (p) => !["sportmedics", "forte-piano"].includes(p.id),
 );
 
 const filterTabs = [
-  { id: 'all', label: 'Todos' },
-  { id: 'software', label: 'Desarrollo de software' },
-  { id: 'creative', label: 'Arte y sonido' },
+  { id: "all", label: "Todos" },
+  { id: "software", label: "Desarrollo de software" },
+  { id: "creative", label: "Arte y sonido" },
 ];
 ---
 
 <Layout
   title="Proyectos — Patricio Céspedes"
-  description="Catálogo completo de proyectos de desarrollo backend con Java y Spring Boot, programación creativa y procesamiento de audio."
+  description="Catálogo de proyectos de desarrollo backend con Java y Spring Boot, programación creativa y sonido."
 >
   <div class="space-y-12">
     <header class="space-y-4 pt-2 sm:pt-4 max-w-2xl">
@@ -31,7 +31,8 @@ const filterTabs = [
         Proyectos
       </h1>
       <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
-        Catálogo completo de aplicaciones backend con Java y Spring Boot, junto con trabajos previos de programación generativa, sistemas interactivos y sonido.
+        Catálogo de proyectos backend con Java y Spring Boot, junto a trabajos
+        previos de programación creativa y sonido.
       </p>
     </header>
 
@@ -41,36 +42,42 @@ const filterTabs = [
       role="toolbar"
       aria-label="Filtrar proyectos"
     >
-      {
-        filterTabs.map((tab, idx) => (
-          <button
-            type="button"
-            data-filter-btn={tab.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class:list={[
-              'pb-1 transition-colors cursor-pointer',
-              idx === 0
-                ? 'text-accent font-medium underline underline-offset-8 decoration-accent'
-                : 'text-ink-muted hover:text-ink',
-            ]}
-          >
-            {tab.label}
-          </button>
-        ))
-      }
+      {filterTabs.map((tab, idx) => (
+        <button
+          type="button"
+          data-filter-btn={tab.id}
+          aria-pressed={idx === 0 ? "true" : "false"}
+          class:list={[
+            "pb-1 transition-colors cursor-pointer",
+            idx === 0
+              ? "text-accent font-medium underline underline-offset-8 decoration-accent"
+              : "text-ink-muted hover:text-ink",
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
     </div>
 
     <section aria-label="Listado de proyectos" class="space-y-12">
       <!-- Bloque de Desarrollo de Software -->
       <div data-project-group="software" class="space-y-8">
-        {sportmedics && <ProjectCard project={sportmedics} variant="featured" headingLevel="h2" />}
-        {
-          fortePiano && (
-            <div class="max-w-3xl">
-              <ProjectCard project={fortePiano} variant="compact" headingLevel="h2" />
-            </div>
-          )
-        }
+        {sportmedics && (
+          <ProjectCard
+            project={sportmedics}
+            variant="featured"
+            headingLevel="h2"
+          />
+        )}
+        {fortePiano && (
+          <div class="max-w-3xl">
+            <ProjectCard
+              project={fortePiano}
+              variant="compact"
+              headingLevel="h2"
+            />
+          </div>
+        )}
       </div>
 
       <!-- Bloque de Proyectos Visuales / Creativos / Sonido -->
@@ -78,11 +85,9 @@ const filterTabs = [
         data-project-group="creative"
         class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 pt-4"
       >
-        {
-          visualProjects.map((project) => (
-            <ProjectCard project={project} variant="visual" headingLevel="h2" />
-          ))
-        }
+        {visualProjects.map((project) => (
+          <ProjectCard project={project} variant="visual" headingLevel="h2" />
+        ))}
       </div>
     </section>
   </div>
@@ -90,29 +95,32 @@ const filterTabs = [
 
 <script>
   const setupProjectFilters = () => {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
-    const groups = document.querySelectorAll<HTMLElement>('[data-project-group]');
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]");
+    const groups = document.querySelectorAll<HTMLElement>(
+      "[data-project-group]",
+    );
     if (!buttons.length || !groups.length) return;
 
     const activeClasses = [
-      'text-accent',
-      'font-medium',
-      'underline',
-      'underline-offset-8',
-      'decoration-accent',
+      "text-accent",
+      "font-medium",
+      "underline",
+      "underline-offset-8",
+      "decoration-accent",
     ];
-    const inactiveClasses = ['text-ink-muted', 'hover:text-ink'];
+    const inactiveClasses = ["text-ink-muted", "hover:text-ink"];
 
     buttons.forEach((btn) => {
       if (btn.dataset.filterBound) return;
-      btn.dataset.filterBound = 'true';
+      btn.dataset.filterBound = "true";
 
-      btn.addEventListener('click', () => {
-        const targetGroup = btn.dataset.filterBtn || 'all';
+      btn.addEventListener("click", () => {
+        const targetGroup = btn.dataset.filterBtn || "all";
 
         buttons.forEach((b) => {
           const isSelected = b === btn;
-          b.setAttribute('aria-pressed', String(isSelected));
+          b.setAttribute("aria-pressed", String(isSelected));
           if (isSelected) {
             b.classList.remove(...inactiveClasses);
             b.classList.add(...activeClasses);
@@ -124,13 +132,13 @@ const filterTabs = [
 
         groups.forEach((groupEl) => {
           const group = groupEl.dataset.projectGroup;
-          const matches = targetGroup === 'all' || group === targetGroup;
-          groupEl.classList.toggle('hidden', !matches);
+          const matches = targetGroup === "all" || group === targetGroup;
+          groupEl.classList.toggle("hidden", !matches);
         });
       });
     });
   };
 
   setupProjectFilters();
-  document.addEventListener('astro:page-load', setupProjectFilters);
+  document.addEventListener("astro:page-load", setupProjectFilters);
 </script>

@@ -1,12 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { siteConfig } from '../site.config';
+import Layout from "../layouts/Layout.astro";
+import { siteConfig } from "../site.config";
 import {
   experience,
   education,
   additionalInfo,
   workArchive,
-} from '../data/profile';
+} from "../data/profile";
 ---
 
 <Layout
@@ -24,13 +24,23 @@ import {
 
       <div class="space-y-4 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-[64ch]">
         <p>
-          Estudio Analista Programador en Duoc UC, en Santiago de Chile. Mi foco principal está en el desarrollo backend con Java y Spring Boot: diseño de APIs REST, autenticación con JWT, modelado de bases de datos relacionales y pruebas automatizadas con JUnit 5 y Mockito.
+          Estudio Analista Programador en Duoc UC, con foco en el desarrollo
+          backend utilizando Java 21 y Spring Boot. Trabajo en el diseño de APIs
+          REST, seguridad con JWT, bases de datos relacionales y pruebas
+          unitarias con JUnit 5 y Mockito.
         </p>
         <p>
-          Antes de estudiar informática me titulé en composición musical en la Universidad de Chile. Durante esa etapa dirigí proyectos interdisciplinarios que combinaron sensores físicos, programación y procesamiento de sonido en tiempo real.
+          Soy titulado en Composición Musical por la Universidad de Chile.
+          Durante esa etapa dirigí proyectos interdisciplinarios que combinaron
+          sensores físicos, programación y procesamiento de sonido en tiempo
+          real.
         </p>
         <p>
-          Entre 2023 y 2025 fundé Generative Academy, una academia online donde enseñé fundamentos de programación con JavaScript y p5.js a más de 25 estudiantes, además de administrar la plataforma web y personalizar tiendas en Shopify. Hoy busco integrarme a un equipo para realizar mi práctica profesional en 2027.
+          Entre 2023 y 2025 fundé Generative Academy, una academia online donde
+          enseñé fundamentos de programación con JavaScript y p5.js a más de 25
+          estudiantes, además de administrar la plataforma web y personalizar
+          tiendas en Shopify. Actualmente busco una oportunidad de práctica
+          profesional para 2027.
         </p>
       </div>
     </header>
@@ -41,37 +51,46 @@ import {
       class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
     >
       <div class="lg:col-span-4 space-y-2">
-        <h2 id="experience-heading" class="text-2xl font-semibold tracking-tight text-ink">
+        <h2
+          id="experience-heading"
+          class="text-2xl font-semibold tracking-tight text-ink"
+        >
           Experiencia
         </h2>
         <p class="text-sm text-ink-muted max-w-[30ch]">
-          Desarrollo independiente, enseñanza de programación y liderazgo de proyectos.
+          Desarrollo independiente, enseñanza de programación y liderazgo de
+          proyectos.
         </p>
       </div>
 
       <div class="lg:col-span-8 divide-y divide-line">
-        {
-          experience.map((item) => (
-            <div class="py-6 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
-              <span class="text-sm text-ink-muted tabular-nums">{item.period}</span>
-              <div class="space-y-1.5">
-                <h3 class="text-base font-medium text-ink">
-                  {item.role} ·{' '}
-                  {item.href ? (
-                    <a href={item.href} class="font-normal text-ink-secondary link-editorial">
-                      {item.company}
-                    </a>
-                  ) : (
-                    <span class="font-normal text-ink-secondary">{item.company}</span>
-                  )}
-                </h3>
-                <p class="text-[15px] text-ink-secondary leading-relaxed max-w-[58ch]">
-                  {item.description}
-                </p>
-              </div>
+        {experience.map((item) => (
+          <div class="py-6 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
+            <span class="text-sm text-ink-muted tabular-nums">
+              {item.period}
+            </span>
+            <div class="space-y-1.5">
+              <h3 class="text-base font-medium text-ink">
+                {item.role} ·{" "}
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    class="font-normal text-ink-secondary link-editorial"
+                  >
+                    {item.company}
+                  </a>
+                ) : (
+                  <span class="font-normal text-ink-secondary">
+                    {item.company}
+                  </span>
+                )}
+              </h3>
+              <p class="text-[15px] text-ink-secondary leading-relaxed max-w-[58ch]">
+                {item.description}
+              </p>
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </section>
 
@@ -81,26 +100,29 @@ import {
       class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
     >
       <div class="lg:col-span-4">
-        <h2 id="education-heading" class="text-2xl font-semibold tracking-tight text-ink">
+        <h2
+          id="education-heading"
+          class="text-2xl font-semibold tracking-tight text-ink"
+        >
           Formación académica
         </h2>
       </div>
 
       <div class="lg:col-span-8 divide-y divide-line">
-        {
-          education.map((item) => (
-            <div class="py-5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
-              <span class="text-sm text-ink-muted tabular-nums">{item.period}</span>
-              <div class="space-y-1">
-                <h3 class="text-base font-medium text-ink">
-                  {item.degree}
-                </h3>
-                <p class="text-sm text-ink-secondary">{item.institution}</p>
-                {item.detail && <p class="text-sm text-ink-muted">{item.detail}</p>}
-              </div>
+        {education.map((item) => (
+          <div class="py-5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
+            <span class="text-sm text-ink-muted tabular-nums">
+              {item.period}
+            </span>
+            <div class="space-y-1">
+              <h3 class="text-base font-medium text-ink">{item.degree}</h3>
+              <p class="text-sm text-ink-secondary">{item.institution}</p>
+              {item.detail && (
+                <p class="text-sm text-ink-muted">{item.detail}</p>
+              )}
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </section>
 
@@ -110,7 +132,10 @@ import {
       class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
     >
       <div class="lg:col-span-4">
-        <h2 id="extra-heading" class="text-2xl font-semibold tracking-tight text-ink">
+        <h2
+          id="extra-heading"
+          class="text-2xl font-semibold tracking-tight text-ink"
+        >
           Idiomas y distinciones
         </h2>
       </div>
@@ -119,18 +144,18 @@ import {
         <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-8">
           <dt class="text-sm font-medium text-ink">Idiomas</dt>
           <dd class="text-[15px] text-ink-secondary">
-            {additionalInfo.languages.map((l) => `${l.name}: ${l.level}`).join(' · ')}
+            {additionalInfo.languages
+              .map((l) => `${l.name}: ${l.level}`)
+              .join(" · ")}
           </dd>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-8">
           <dt class="text-sm font-medium text-ink">Reconocimientos</dt>
           <dd class="text-[15px] text-ink-secondary">
-            {
-              additionalInfo.awards
-                .map((a) => `${a.title}, ${a.institution} (${a.year})`)
-                .join(' · ')
-            }
+            {additionalInfo.awards
+              .map((a) => `${a.title}, ${a.institution} (${a.year})`)
+              .join(" · ")}
           </dd>
         </div>
       </dl>
@@ -143,33 +168,39 @@ import {
           <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
             Archivo de obras y proyectos anteriores (2016 – 2024)
           </span>
-          <span class="text-sm text-ink-muted group-open:rotate-180 transition-transform duration-200" aria-hidden="true">
+          <span
+            class="text-sm text-ink-muted group-open:rotate-180 transition-transform duration-200"
+            aria-hidden="true"
+          >
             ↓
           </span>
         </summary>
 
         <div class="pt-6 space-y-6 max-w-3xl">
-          {
-            workArchive.map((group) => (
-              <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
-                <span class="text-sm text-ink-muted tabular-nums">{group.year}</span>
-                <ul class="space-y-2 text-sm">
-                  {group.items.map((item) => (
-                    <li class="text-ink-secondary">
-                      {item.href ? (
-                        <a href={item.href} class="font-medium text-ink link-editorial">
-                          {item.name}
-                        </a>
-                      ) : (
-                        <span class="font-medium text-ink">{item.name}</span>
-                      )}{' '}
-                      — {item.desc}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+          {workArchive.map((group) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-8">
+              <span class="text-sm text-ink-muted tabular-nums">
+                {group.year}
+              </span>
+              <ul class="space-y-2 text-sm">
+                {group.items.map((item) => (
+                  <li class="text-ink-secondary">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        class="font-medium text-ink link-editorial"
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <span class="font-medium text-ink">{item.name}</span>
+                    )}{" "}
+                    — {item.desc}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </details>
     </section>
