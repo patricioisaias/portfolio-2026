@@ -79,11 +79,11 @@
     </div>
   </header>
 
-  <!-- Navigation Previous Button (accessible on mobile & desktop) -->
+  <!-- Navigation Previous Button (desktop side) -->
   <button
     id="image-zoom-prev"
     type="button"
-    class="flex absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 p-2.5 sm:p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
+    class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-40 p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
     aria-label="Imagen anterior"
     title="Imagen anterior (←)"
   >
@@ -92,11 +92,11 @@
     </svg>
   </button>
 
-  <!-- Navigation Next Button -->
+  <!-- Navigation Next Button (desktop side) -->
   <button
     id="image-zoom-next"
     type="button"
-    class="flex absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 p-2.5 sm:p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
+    class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-40 p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
     aria-label="Imagen siguiente"
     title="Imagen siguiente (→)"
   >
@@ -124,12 +124,30 @@
     </div>
   </div>
 
-  <!-- Bottom Bar: Caption & Keyboard Shortcuts Hint -->
-  <footer class="absolute bottom-0 inset-x-0 z-40 flex flex-col items-center justify-center px-4 py-3 sm:py-4 bg-gradient-to-t from-neutral-950/95 via-neutral-950/50 to-transparent pointer-events-none space-y-1.5 text-center">
+  <!-- Bottom Bar: Caption, Mobile Nav & Keyboard Shortcuts Hint -->
+  <footer class="absolute bottom-0 inset-x-0 z-40 flex flex-col items-center justify-center px-4 py-3 sm:py-4 bg-gradient-to-t from-neutral-950/95 via-neutral-950/60 to-transparent pointer-events-none space-y-2 text-center">
     <p
       id="image-zoom-caption"
-      class="pointer-events-auto max-w-[85vw] text-xs text-neutral-200 bg-neutral-900/90 px-3.5 py-1.5 border border-neutral-700 empty:hidden shadow-lg"
+      class="pointer-events-auto max-w-[88vw] text-xs text-neutral-200 bg-neutral-900/90 px-3.5 py-1.5 border border-neutral-700 empty:hidden shadow-lg"
     ></p>
+    <div id="image-zoom-mobile-nav" class="flex md:hidden items-center gap-3 pointer-events-auto">
+      <button
+        id="image-zoom-prev-mobile"
+        type="button"
+        class="px-3.5 py-2 text-xs text-neutral-200 bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700 cursor-pointer"
+        aria-label="Imagen anterior"
+      >
+        ← Anterior
+      </button>
+      <button
+        id="image-zoom-next-mobile"
+        type="button"
+        class="px-3.5 py-2 text-xs text-neutral-200 bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700 cursor-pointer"
+        aria-label="Imagen siguiente"
+      >
+        Siguiente →
+      </button>
+    </div>
     <p class="hidden md:block text-xs text-neutral-400">
       ← → navegar · Doble clic o rueda para zoom · Esc cerrar
     </p>
@@ -182,6 +200,9 @@
     const closeBtn = document.getElementById('image-zoom-close') as HTMLButtonElement | null;
     const prevBtn = document.getElementById('image-zoom-prev') as HTMLButtonElement | null;
     const nextBtn = document.getElementById('image-zoom-next') as HTMLButtonElement | null;
+    const mobileNav = document.getElementById('image-zoom-mobile-nav');
+    const prevBtnMobile = document.getElementById('image-zoom-prev-mobile') as HTMLButtonElement | null;
+    const nextBtnMobile = document.getElementById('image-zoom-next-mobile') as HTMLButtonElement | null;
     const zoomInBtn = document.getElementById('image-zoom-in-btn') as HTMLButtonElement | null;
     const zoomOutBtn = document.getElementById('image-zoom-out-btn') as HTMLButtonElement | null;
     const resetBtn = document.getElementById('image-zoom-reset-btn') as HTMLButtonElement | null;
@@ -300,6 +321,7 @@
       const hasMultiple = galleryItems.length > 1;
       if (prevBtn) prevBtn.style.display = hasMultiple ? '' : 'none';
       if (nextBtn) nextBtn.style.display = hasMultiple ? '' : 'none';
+      if (mobileNav) mobileNav.style.display = hasMultiple ? '' : 'none';
 
       resetZoom(false);
 
@@ -359,6 +381,8 @@
     closeBtn.onclick = closeModal;
     if (prevBtn) prevBtn.onclick = (e) => { e.stopPropagation(); prevImage(); };
     if (nextBtn) nextBtn.onclick = (e) => { e.stopPropagation(); nextImage(); };
+    if (prevBtnMobile) prevBtnMobile.onclick = (e) => { e.stopPropagation(); prevImage(); };
+    if (nextBtnMobile) nextBtnMobile.onclick = (e) => { e.stopPropagation(); nextImage(); };
     if (zoomInBtn) zoomInBtn.onclick = (e) => { e.stopPropagation(); zoomTo(scale + scaleStep); };
     if (zoomOutBtn) zoomOutBtn.onclick = (e) => { e.stopPropagation(); zoomTo(scale - scaleStep); };
     if (resetBtn) resetBtn.onclick = (e) => { e.stopPropagation(); resetZoom(true); };

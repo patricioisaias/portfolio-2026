@@ -11,7 +11,7 @@ const { id = 'contacto' } = Astro.props;
 <section
   id={id}
   aria-labelledby={`${id}-heading`}
-  class="bg-surface rounded-sm p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center"
+  class="bg-surface rounded-sm p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start lg:items-center"
 >
   <div class="lg:col-span-7 space-y-3">
     <h2 id={`${id}-heading`} class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
@@ -23,18 +23,18 @@ const { id = 'contacto' } = Astro.props;
     </p>
   </div>
 
-  <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-4">
-    <div class="flex flex-wrap items-center gap-3">
+  <div class="lg:col-span-5 flex flex-col items-stretch sm:items-start lg:items-end gap-4">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
       <a
         href={`mailto:${siteConfig.email}`}
-        class="inline-flex items-center px-5 py-2.5 bg-accent text-white dark:text-canvas text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
+        class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 bg-accent text-white dark:text-canvas text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
       >
         {siteConfig.email}
       </a>
       <button
         type="button"
         data-copy-email={siteConfig.email}
-        class="px-3 py-2.5 text-sm text-ink-secondary hover:text-ink border border-line-strong rounded-sm bg-card transition-colors cursor-pointer"
+        class="px-3.5 py-2.5 text-sm text-ink-secondary hover:text-ink border border-line-strong rounded-sm bg-card transition-colors cursor-pointer"
         aria-label="Copiar correo electrónico"
       >
         Copiar

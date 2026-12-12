@@ -114,11 +114,11 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 
       <div class="lg:col-span-5">
         <figure class="m-0 max-w-md lg:max-w-none lg:ml-auto">
-          <div class="overflow-hidden rounded-sm bg-surface aspect-[4/4.3]">
+          <div class="overflow-hidden rounded-sm bg-surface aspect-[4/3] lg:aspect-[4/4.3]">
             <Image
               src={profileImg}
               alt="Retrato de Patricio Céspedes en Santiago, Chile"
-              class="w-full h-full object-cover object-top block"
+              class="w-full h-full object-cover object-[50%_20%] block"
               widths={[400, 640, 840]}
               sizes="(max-width: 1024px) 100vw, 440px"
               loading="eager"

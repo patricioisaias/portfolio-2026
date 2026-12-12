@@ -47,7 +47,13 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
       <ThemeToggle />
     </nav>
 
-    <div class="flex md:hidden items-center">
+    <div class="flex md:hidden items-center gap-3">
+      <a
+        href="/#contacto"
+        class="text-sm text-ink-secondary hover:text-accent transition-colors"
+      >
+        Contacto
+      </a>
       <ThemeToggle />
     </div>
   </div>
