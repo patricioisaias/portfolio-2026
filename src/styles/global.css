@@ -15,9 +15,9 @@
   --border-subtle: #e4e1da;
   --border-strong: #c8c4ba;
 
-  --accent: #234e9b;
-  --accent-hover: #1a3b78;
-  --accent-soft: rgba(35, 78, 155, 0.08);
+  --accent: #a95332;
+  --accent-hover: #8f4428;
+  --accent-soft: rgba(169, 83, 50, 0.09);
 }
 
 .dark {
@@ -33,9 +33,9 @@
   --border-subtle: #262830;
   --border-strong: #3b3e4a;
 
-  --accent: #7ca5f2;
-  --accent-hover: #9dbdf7;
-  --accent-soft: rgba(124, 165, 242, 0.12);
+  --accent: #f67f2f;
+  --accent-hover: #f89756;
+  --accent-soft: rgba(246, 127, 47, 0.14);
 }
 
 @theme inline {
