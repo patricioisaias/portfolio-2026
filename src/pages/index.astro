@@ -154,26 +154,9 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 
       {sportmedics && <ProjectCard project={sportmedics} variant="featured" headingLevel="h3" />}
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        {
-          fortePiano && (
-            <div class="lg:col-span-5 flex">
-              <ProjectCard
-                project={fortePiano}
-                variant="compact"
-                headingLevel="h3"
-                className="w-full"
-              />
-            </div>
-          )
-        }
-        {
-          arauco && (
-            <div class="lg:col-span-7">
-              <ProjectCard project={arauco} variant="visual" headingLevel="h3" />
-            </div>
-          )
-        }
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {fortePiano && <ProjectCard project={fortePiano} variant="visual" headingLevel="h3" />}
+        {arauco && <ProjectCard project={arauco} variant="visual" headingLevel="h3" />}
       </div>
     </section>
 
