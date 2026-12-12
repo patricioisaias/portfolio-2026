@@ -29,12 +29,9 @@ export interface ArchiveYear {
 
 export const techGroups: TechGroup[] = [
   {
-    category: 'Lenguajes',
-    items: ['Java 21', 'SQL', 'Python', 'JavaScript', 'Kotlin'],
-  },
-  {
     category: 'Backend',
     items: [
+      'Java 21',
       'Spring Boot',
       'Spring Security (JWT)',
       'Spring Data JPA',
@@ -42,33 +39,40 @@ export const techGroups: TechGroup[] = [
       'APIs REST',
       'API Gateway',
       'Eureka',
+      'Python',
+      'Kotlin',
     ],
   },
   {
-    category: 'Bases de datos e infraestructura',
+    category: 'Frontend',
+    items: ['JavaScript', 'React', 'Astro', 'Tailwind CSS', 'HTML', 'CSS'],
+  },
+  {
+    category: 'Bases de datos',
+    items: ['MySQL', 'Oracle Database', 'SQL', 'MongoDB'],
+  },
+  {
+    category: 'Herramientas e infraestructura',
     items: [
-      'MySQL',
-      'Oracle Database',
-      'MongoDB',
       'AWS',
       'Docker',
       'Docker Compose',
       'Linux',
-    ],
-  },
-  {
-    category: 'Pruebas y herramientas',
-    items: [
       'JUnit 5',
       'Mockito',
       'OpenAPI / Swagger',
       'Postman',
       'Maven',
-      'Git',
-      'GitHub',
-      'React',
+      'Git y GitHub',
     ],
   },
+];
+
+export const sportmedicsModules = [
+  { name: 'Socios', detail: 'Registro, estado y ficha operativa de miembros.' },
+  { name: 'Membresías', detail: 'Planes activos, renovaciones y control de vigencia.' },
+  { name: 'Pagos', detail: 'Trazabilidad de cobros e historial por socio.' },
+  { name: 'Asistencias', detail: 'Registro diario de ingresos al recinto.' },
 ];
 
 export const experience: ExperienceItem[] = [

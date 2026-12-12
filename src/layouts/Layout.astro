@@ -111,8 +111,8 @@ const jsonLd = {
     <link rel="canonical" href={canonicalURL.href} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content={siteConfig.author} />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
 
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -145,8 +145,7 @@ const jsonLd = {
     <script is:inline>
       const applyTheme = () => {
         const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored || (prefersDark ? 'dark' : 'light');
+        const theme = stored || 'light';
 
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
@@ -160,7 +159,7 @@ const jsonLd = {
     </script>
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col antialiased selection:bg-subtle selection:text-ink">
+  <body class="min-h-screen flex flex-col antialiased selection:bg-accent-soft selection:text-accent">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-canvas focus:text-sm focus:font-medium"
@@ -173,7 +172,7 @@ const jsonLd = {
     <main
       id="main-content"
       tabindex="-1"
-      class="flex-1 container-editorial pt-10 sm:pt-16 pb-28 md:pb-24 focus:outline-none"
+      class="flex-1 container-editorial pt-10 sm:pt-14 lg:pt-16 pb-28 md:pb-24 focus:outline-none"
     >
       <slot />
     </main>

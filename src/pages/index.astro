@@ -1,110 +1,193 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { siteConfig } from '../site.config';
 import { techGroups, experience, education } from '../data/profile';
+import profileImg from '../assets/profile.png';
 import ProjectCard from '../components/ProjectCard.astro';
+import PhotoCard from '../components/PhotoCard.astro';
 import ContactSection from '../components/ui/ContactSection.astro';
 
 const allProjects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const selectedProjects = allProjects.slice(0, 4);
+const sportmedics = allProjects.find((p) => p.id === 'sportmedics');
+const fortePiano = allProjects.find((p) => p.id === 'forte-piano');
+const arauco = allProjects.find((p) => p.id === 'arauco');
+const volthaus = allProjects.find((p) => p.id === 'volthaus');
+const irrtum = allProjects.find((p) => p.id === 'irrtum');
+
+const photoSeries = (await getCollection('photography'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
 const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
 const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 ---
 
 <Layout title={siteConfig.title} description={siteConfig.description}>
-  <div class="space-y-20 sm:space-y-24">
-    <!-- Presentación -->
-    <section aria-labelledby="hero-heading" class="pt-4 sm:pt-8 space-y-6">
-      <div class="space-y-1.5">
-        <h1
-          id="hero-heading"
-          class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
+  <div class="space-y-24 sm:space-y-32">
+    <!-- 1. Hero: Dos columnas con presencia editorial -->
+    <section
+      aria-labelledby="hero-heading"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-2 sm:pt-6"
+    >
+      <div class="lg:col-span-7 space-y-6">
+        <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+
+        <div class="space-y-2">
+          <h1
+            id="hero-heading"
+            class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-ink leading-[1.06]"
+          >
+            {siteConfig.author}
+          </h1>
+          <p class="text-lg sm:text-xl font-medium text-accent">
+            Desarrollador Backend · Java y Spring Boot
+          </p>
+        </div>
+
+        <div class="space-y-4 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-[56ch]">
+          <p>
+            Estudio Analista Programador en Duoc UC, en Santiago de Chile. Desarrollo APIs REST y aplicaciones web con Java 21, Spring Boot, Spring Security y bases de datos relacionales.
+          </p>
+          <p>
+            Antes me titulé en composición musical en la Universidad de Chile, fundé una academia online de programación creativa y dirigí proyectos interdisciplinarios. Busco mi práctica profesional para 2027.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2 text-sm font-medium">
+          <a
+            href="/projects"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-accent text-white dark:text-canvas rounded-sm hover:bg-accent-hover transition-colors"
+          >
+            <span>Ver proyectos</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          {
+            github && (
+              <a
+                href={github.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-editorial"
+              >
+                GitHub ↗
+              </a>
+            )
+          }
+          {
+            linkedin && (
+              <a
+                href={linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-editorial"
+              >
+                LinkedIn ↗
+              </a>
+            )
+          }
+          <a href="#contacto" class="text-ink-secondary hover:text-accent transition-colors">
+            Contacto
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="m-0 max-w-md lg:max-w-none lg:ml-auto">
+          <div class="overflow-hidden rounded-sm bg-surface aspect-[4/4.3]">
+            <Image
+              src={profileImg}
+              alt="Retrato de Patricio Céspedes en Santiago, Chile"
+              class="w-full h-full object-cover object-top block"
+              widths={[400, 640, 840]}
+              sizes="(max-width: 1024px) 100vw, 440px"
+              loading="eager"
+              fetchpriority="high"
+              data-no-zoom
+            />
+          </div>
+          <figcaption class="mt-2.5 text-xs text-ink-muted">
+            {siteConfig.location}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Proyectos: Protagonistas en composición asimétrica -->
+    <section aria-labelledby="projects-heading" class="space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
+        <div class="space-y-1.5">
+          <h2 id="projects-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+            Proyectos destacados
+          </h2>
+          <p class="text-base text-ink-secondary max-w-[54ch]">
+            Desarrollo de software con Java y Spring Boot, junto con trabajos previos de programación generativa y audio interactivo.
+          </p>
+        </div>
+        <a
+          href="/projects"
+          class="text-sm font-medium text-accent hover:text-accent-hover transition-colors shrink-0"
         >
-          {siteConfig.author}
-        </h1>
-        <p class="text-base text-ink-muted">
-          Desarrollador Backend · {siteConfig.location}
-        </p>
-      </div>
-
-      <div class="space-y-4 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-[60ch]">
-        <p>
-          Estudio Analista Programador en Duoc UC y me dedico al desarrollo backend con Java 21, Spring Boot y bases de datos relacionales.
-        </p>
-        <p>
-          Antes me titulé en composición musical en la Universidad de Chile, fundé una academia online de programación creativa y dirigí proyectos interdisciplinarios. Actualmente busco mi práctica profesional para 2027.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm">
-        <a href="/projects" class="font-medium text-ink link-editorial">
-          Ver proyectos →
+          Ver todos los proyectos →
         </a>
+      </div>
+
+      <!-- Proyecto principal: Sportmedics -->
+      {sportmedics && <ProjectCard project={sportmedics} variant="featured" headingLevel="h3" />}
+
+      <!-- Composición asimétrica: Forte & Piano (compacto) + ARAUCO (visual amplio) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         {
-          github && (
-            <a
-              href={github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-ink-secondary hover:text-ink link-editorial"
-            >
-              GitHub ↗
-            </a>
+          fortePiano && (
+            <div class="lg:col-span-5 flex">
+              <ProjectCard
+                project={fortePiano}
+                variant="compact"
+                headingLevel="h3"
+                className="w-full"
+              />
+            </div>
           )
         }
         {
-          linkedin && (
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-ink-secondary hover:text-ink link-editorial"
-            >
-              LinkedIn ↗
-            </a>
+          arauco && (
+            <div class="lg:col-span-7">
+              <ProjectCard project={arauco} variant="visual" headingLevel="h3" />
+            </div>
           )
         }
-        <a href="#contacto" class="text-ink-secondary hover:text-ink link-editorial">
-          Contacto
-        </a>
+      </div>
+
+      <!-- Segundo par visual con capturas reales: VOLTHAUS + IRRTUM -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 pt-2">
+        {volthaus && <ProjectCard project={volthaus} variant="visual" headingLevel="h3" />}
+        {irrtum && <ProjectCard project={irrtum} variant="visual" headingLevel="h3" />}
       </div>
     </section>
 
-    <!-- Proyectos -->
-    <section aria-labelledby="projects-heading" class="pt-12 border-t border-line space-y-6">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 id="projects-heading" class="text-xl font-semibold tracking-tight text-ink">
-          Proyectos
+    <!-- 3. Tecnologías: Composición asimétrica 4 / 8 -->
+    <section
+      aria-labelledby="tech-heading"
+      class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+    >
+      <div class="lg:col-span-4 space-y-2.5">
+        <h2 id="tech-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          Tecnologías
         </h2>
-        <a href="/projects" class="text-sm text-ink-muted hover:text-ink transition-colors">
-          Ver todos →
-        </a>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[34ch]">
+          Herramientas con las que trabajo en backend, persistencia de datos, pruebas automatizadas e interfaces web.
+        </p>
       </div>
 
-      <div>
-        {
-          selectedProjects.map((project) => (
-            <ProjectCard project={project} headingLevel="h3" />
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Tecnologías -->
-    <section aria-labelledby="tech-heading" class="pt-12 border-t border-line space-y-6">
-      <h2 id="tech-heading" class="text-xl font-semibold tracking-tight text-ink">
-        Tecnologías
-      </h2>
-
-      <dl class="space-y-5">
+      <dl class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
         {
           techGroups.map((group) => (
-            <div class="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-1 sm:gap-8">
-              <dt class="text-sm font-medium text-ink">
+            <div class="pt-4 border-t border-line space-y-2">
+              <dt class="text-sm font-semibold text-ink">
                 {group.category}
               </dt>
               <dd class="text-[15px] text-ink-secondary leading-relaxed">
@@ -116,24 +199,35 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
       </dl>
     </section>
 
-    <!-- Formación y experiencia -->
-    <section aria-labelledby="trajectory-heading" class="pt-12 border-t border-line space-y-6">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 id="trajectory-heading" class="text-xl font-semibold tracking-tight text-ink">
-          Formación y experiencia
+    <!-- 4. Sobre mí, formación y experiencia: Composición asimétrica 5 / 7 -->
+    <section
+      aria-labelledby="trajectory-heading"
+      class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+    >
+      <div class="lg:col-span-5 space-y-4">
+        <h2 id="trajectory-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          Sobre mí y trayectoria
         </h2>
-        <a href="/about" class="text-sm text-ink-muted hover:text-ink transition-colors">
-          Sobre mí →
-        </a>
+        <p class="text-base text-ink-secondary leading-relaxed">
+          Llegué a la programación desde la música y el arte interactivo. Ese recorrido me dio experiencia real coordinando equipos, enseñando fundamentos de código y trabajando con orden y atención al detalle.
+        </p>
+        <div class="pt-1">
+          <a
+            href="/about"
+            class="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            Leer historia completa y formación →
+          </a>
+        </div>
       </div>
 
-      <div class="space-y-6">
+      <div class="lg:col-span-7 divide-y divide-line">
         {
           education.slice(0, 1).map((ed) => (
-            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+            <div class="py-5 first:pt-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
               <span class="text-sm text-ink-muted tabular-nums">{ed.period}</span>
               <div class="space-y-1">
-                <h3 class="text-[15px] font-medium text-ink">
+                <h3 class="text-base font-medium text-ink">
                   {ed.degree} · <span class="font-normal text-ink-secondary">{ed.institution}</span>
                 </h3>
                 {ed.detail && <p class="text-sm text-ink-muted">{ed.detail}</p>}
@@ -144,13 +238,13 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 
         {
           experience.slice(0, 2).map((exp) => (
-            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+            <div class="py-5 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
               <span class="text-sm text-ink-muted tabular-nums">{exp.period}</span>
               <div class="space-y-1">
-                <h3 class="text-[15px] font-medium text-ink">
+                <h3 class="text-base font-medium text-ink">
                   {exp.role} · <span class="font-normal text-ink-secondary">{exp.company}</span>
                 </h3>
-                <p class="text-sm text-ink-secondary leading-relaxed max-w-[60ch]">
+                <p class="text-sm text-ink-secondary leading-relaxed">
                   {exp.description}
                 </p>
               </div>
@@ -160,10 +254,10 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 
         {
           education.slice(1, 2).map((ed) => (
-            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+            <div class="py-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
               <span class="text-sm text-ink-muted tabular-nums">{ed.period}</span>
               <div class="space-y-1">
-                <h3 class="text-[15px] font-medium text-ink">
+                <h3 class="text-base font-medium text-ink">
                   {ed.degree} · <span class="font-normal text-ink-secondary">{ed.institution}</span>
                 </h3>
                 {ed.detail && <p class="text-sm text-ink-muted">{ed.detail}</p>}
@@ -174,7 +268,31 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
       </div>
     </section>
 
-    <!-- Contacto -->
+    <!-- 5. Fotografía: Sección personal independiente -->
+    <section aria-labelledby="photography-heading" class="pt-14 border-t border-line space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 id="photography-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+            Fotografía
+          </h2>
+          <p class="text-base text-ink-secondary max-w-[54ch]">
+            De forma paralela al desarrollo de software, realizo series personales de fotografía urbana, retratos y registro escénico.
+          </p>
+        </div>
+        <a
+          href="/photography"
+          class="text-sm font-medium text-accent hover:text-accent-hover transition-colors shrink-0"
+        >
+          Explorar galería →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 lg:gap-8">
+        {photoSeries.map((photo) => <PhotoCard photo={photo} headingLevel="h3" />)}
+      </div>
+    </section>
+
+    <!-- 6. Contacto -->
     <ContactSection />
   </div>
 </Layout>

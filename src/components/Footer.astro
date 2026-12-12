@@ -6,11 +6,11 @@ const currentYear = new Date().getFullYear();
 
 <footer class="w-full border-t border-line py-10 pb-24 md:pb-12">
   <div class="container-editorial flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-ink-muted">
-    <span>© {currentYear} {siteConfig.author}</span>
+    <span>© {currentYear} {siteConfig.author} · {siteConfig.location}</span>
 
-    <nav class="flex flex-wrap items-center gap-5" aria-label="Enlaces externos">
-      <a href={`mailto:${siteConfig.email}`} class="hover:text-ink transition-colors">
-        Correo
+    <nav class="flex flex-wrap items-center gap-6" aria-label="Enlaces del pie de página">
+      <a href={`mailto:${siteConfig.email}`} class="hover:text-accent transition-colors">
+        {siteConfig.email}
       </a>
       {
         siteConfig.socialLinks.map((link) => (
@@ -18,7 +18,7 @@ const currentYear = new Date().getFullYear();
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-ink transition-colors"
+            class="hover:text-accent transition-colors"
           >
             {link.name}
           </a>

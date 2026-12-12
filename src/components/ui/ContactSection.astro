@@ -11,47 +11,51 @@ const { id = 'contacto' } = Astro.props;
 <section
   id={id}
   aria-labelledby={`${id}-heading`}
-  class="pt-12 border-t border-line space-y-4"
+  class="bg-surface rounded-sm p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center"
 >
-  <h2 id={`${id}-heading`} class="text-xl font-semibold tracking-tight text-ink">
-    Contacto
-  </h2>
+  <div class="lg:col-span-7 space-y-3">
+    <h2 id={`${id}-heading`} class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+      Contacto
+    </h2>
 
-  <p class="text-base text-ink-secondary leading-relaxed max-w-[58ch]">
-    Actualmente busco mi práctica profesional de Analista Programador para 2027. Si quieres conversar sobre una oportunidad o algún proyecto, puedes escribirme directamente por correo.
-  </p>
+    <p class="text-base text-ink-secondary leading-relaxed max-w-[56ch]">
+      Actualmente busco mi práctica profesional de Analista Programador para 2027. Si quieres conversar sobre una oportunidad o algún proyecto, puedes escribirme directamente por correo.
+    </p>
+  </div>
 
-  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm">
-    <div class="inline-flex items-center gap-2.5">
+  <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-4">
+    <div class="flex flex-wrap items-center gap-3">
       <a
         href={`mailto:${siteConfig.email}`}
-        class="font-medium text-ink link-editorial"
+        class="inline-flex items-center px-5 py-2.5 bg-accent text-white dark:text-canvas text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
       >
         {siteConfig.email}
       </a>
       <button
         type="button"
         data-copy-email={siteConfig.email}
-        class="text-xs text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        class="px-3 py-2.5 text-sm text-ink-secondary hover:text-ink border border-line-strong rounded-sm bg-card transition-colors cursor-pointer"
         aria-label="Copiar correo electrónico"
       >
-        (copiar)
+        Copiar
       </button>
       <span class="sr-only" aria-live="polite" data-copy-announcer></span>
     </div>
 
-    {
-      siteConfig.socialLinks.map((link) => (
-        <a
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink-secondary hover:text-ink link-editorial"
-        >
-          {link.name} ↗
-        </a>
-      ))
-    }
+    <div class="flex items-center gap-6 text-sm">
+      {
+        siteConfig.socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-secondary hover:text-accent transition-colors font-medium"
+          >
+            {link.name} ↗
+          </a>
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -70,11 +74,11 @@ const { id = 'contacto' } = Astro.props;
 
         try {
           await navigator.clipboard.writeText(email);
-          btn.textContent = '(copiado)';
+          btn.textContent = 'Copiado';
           if (announcer) announcer.textContent = 'Correo copiado al portapapeles';
 
           setTimeout(() => {
-            btn.textContent = '(copiar)';
+            btn.textContent = 'Copiar';
             if (announcer) announcer.textContent = '';
           }, 2000);
         } catch {

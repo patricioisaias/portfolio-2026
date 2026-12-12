@@ -7,7 +7,8 @@ import Layout from '../layouts/Layout.astro';
   description="La página que buscas no existe o fue movida."
 >
   <div class="py-20 space-y-5 max-w-md">
-    <p class="text-sm text-ink-muted">Error 404</p>
+    <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+    <p class="text-sm font-medium text-accent">Error 404</p>
 
     <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
       Página no encontrada
@@ -17,11 +18,14 @@ import Layout from '../layouts/Layout.astro';
       La dirección que intentas visitar no existe o cambió de ubicación.
     </p>
 
-    <div class="flex items-center gap-6 pt-2 text-sm">
-      <a href="/" class="font-medium text-ink link-editorial">
+    <div class="flex items-center gap-6 pt-2 text-sm font-medium">
+      <a
+        href="/"
+        class="inline-flex items-center px-4 py-2 bg-accent text-white dark:text-canvas rounded-sm hover:bg-accent-hover transition-colors"
+      >
         Ir al inicio →
       </a>
-      <a href="/projects" class="text-ink-secondary hover:text-ink link-editorial">
+      <a href="/projects" class="link-editorial">
         Ver proyectos
       </a>
     </div>

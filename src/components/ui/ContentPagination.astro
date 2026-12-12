@@ -20,7 +20,7 @@ const { prev, next } = Astro.props;
     >
       <div>
         {prev && (
-          <a href={prev.href} class="text-ink-secondary hover:text-ink transition-colors">
+          <a href={prev.href} class="text-ink-secondary hover:text-accent transition-colors">
             ← {prev.title}
           </a>
         )}
@@ -28,7 +28,7 @@ const { prev, next } = Astro.props;
 
       <div class="sm:text-right">
         {next && (
-          <a href={next.href} class="text-ink-secondary hover:text-ink transition-colors">
+          <a href={next.href} class="text-ink-secondary hover:text-accent transition-colors">
             {next.title} →
           </a>
         )}

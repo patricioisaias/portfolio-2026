@@ -13,17 +13,18 @@ const photos = (await getCollection('photography')).sort(
   description="Series personales de fotografía documental, urbana y registro de artes escénicas."
 >
   <div class="space-y-12">
-    <header class="space-y-3 pt-2 sm:pt-4">
-      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+    <header class="space-y-4 pt-2 sm:pt-4 max-w-2xl">
+      <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
         Fotografía
       </h1>
-      <p class="text-base text-ink-secondary leading-relaxed max-w-[58ch]">
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
         Series personales de fotografía urbana, retratos y registro de danza realizadas en distintos lugares de Chile.
       </p>
     </header>
 
     <section
-      class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 pt-4 border-t border-line"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-8 border-t border-line"
       aria-label="Series fotográficas"
     >
       {photos.map((photo) => <PhotoCard photo={photo} headingLevel="h2" />)}

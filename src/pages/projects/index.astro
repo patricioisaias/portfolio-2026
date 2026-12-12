@@ -8,12 +8,11 @@ const projects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const getFilterGroup = (category: string): string => {
-  if (['Backend & Cloud', 'Microservicios', 'Desarrollo Web'].includes(category)) {
-    return 'software';
-  }
-  return 'creative';
-};
+const sportmedics = projects.find((p) => p.id === 'sportmedics');
+const fortePiano = projects.find((p) => p.id === 'forte-piano');
+const visualProjects = projects.filter(
+  (p) => !['sportmedics', 'forte-piano'].includes(p.id)
+);
 
 const filterTabs = [
   { id: 'all', label: 'Todos' },
@@ -26,20 +25,21 @@ const filterTabs = [
   title="Proyectos — Patricio Céspedes"
   description="Proyectos de desarrollo backend con Java y Spring Boot, programación creativa y procesamiento de audio."
 >
-  <div class="space-y-16 sm:space-y-20">
-    <div class="space-y-10">
-      <header class="space-y-3 pt-2 sm:pt-4">
-        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+  <div class="space-y-20 sm:space-y-24">
+    <div class="space-y-12">
+      <header class="space-y-4 pt-2 sm:pt-4 max-w-2xl">
+        <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
           Proyectos
         </h1>
-        <p class="text-base text-ink-secondary leading-relaxed max-w-[60ch]">
-          Aplicaciones backend y web desarrolladas con Java y Spring Boot, junto con trabajos anteriores de programación generativa, sistemas interactivos y diseño sonoro.
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+          Aplicaciones backend y web desarrolladas con Java y Spring Boot, junto con proyectos previos de programación generativa, sistemas interactivos y sonido.
         </p>
       </header>
 
-      <!-- Filtro discreto -->
+      <!-- Filtro de categorías -->
       <div
-        class="flex flex-wrap items-center gap-6 pb-3 border-b border-line text-sm"
+        class="flex flex-wrap items-center gap-7 pb-3.5 border-b border-line text-sm"
         role="toolbar"
         aria-label="Filtrar proyectos"
       >
@@ -52,7 +52,7 @@ const filterTabs = [
               class:list={[
                 'pb-1 transition-colors cursor-pointer',
                 idx === 0
-                  ? 'text-ink font-medium underline underline-offset-8 decoration-ink'
+                  ? 'text-accent font-medium underline underline-offset-8 decoration-accent'
                   : 'text-ink-muted hover:text-ink',
               ]}
             >
@@ -62,17 +62,30 @@ const filterTabs = [
         }
       </div>
 
-      <section aria-label="Listado de proyectos">
-        {
-          projects.map((project) => (
-            <div
-              data-project-item
-              data-project-group={getFilterGroup(project.data.category)}
-            >
-              <ProjectCard project={project} headingLevel="h2" />
-            </div>
-          ))
-        }
+      <section aria-label="Listado de proyectos" class="space-y-12">
+        <!-- Bloque de Desarrollo de Software -->
+        <div data-project-group="software" class="space-y-8">
+          {sportmedics && <ProjectCard project={sportmedics} variant="featured" headingLevel="h2" />}
+          {
+            fortePiano && (
+              <div class="max-w-3xl">
+                <ProjectCard project={fortePiano} variant="compact" headingLevel="h2" />
+              </div>
+            )
+          }
+        </div>
+
+        <!-- Bloque de Proyectos Visuales / Creativos / Sonido -->
+        <div
+          data-project-group="creative"
+          class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 pt-4"
+        >
+          {
+            visualProjects.map((project) => (
+              <ProjectCard project={project} variant="visual" headingLevel="h2" />
+            ))
+          }
+        </div>
       </section>
     </div>
 
@@ -83,10 +96,16 @@ const filterTabs = [
 <script>
   const setupProjectFilters = () => {
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
-    const items = document.querySelectorAll<HTMLElement>('[data-project-item]');
-    if (!buttons.length || !items.length) return;
+    const groups = document.querySelectorAll<HTMLElement>('[data-project-group]');
+    if (!buttons.length || !groups.length) return;
 
-    const activeClasses = ['text-ink', 'font-medium', 'underline', 'underline-offset-8', 'decoration-ink'];
+    const activeClasses = [
+      'text-accent',
+      'font-medium',
+      'underline',
+      'underline-offset-8',
+      'decoration-accent',
+    ];
     const inactiveClasses = ['text-ink-muted', 'hover:text-ink'];
 
     buttons.forEach((btn) => {
@@ -108,10 +127,10 @@ const filterTabs = [
           }
         });
 
-        items.forEach((item) => {
-          const group = item.dataset.projectGroup;
+        groups.forEach((groupEl) => {
+          const group = groupEl.dataset.projectGroup;
           const matches = targetGroup === 'all' || group === targetGroup;
-          item.classList.toggle('hidden', !matches);
+          groupEl.classList.toggle('hidden', !matches);
         });
       });
     });

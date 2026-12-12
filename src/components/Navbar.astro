@@ -9,16 +9,16 @@ export interface Props {
 const pathname = Astro.props.currentPath ?? Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 w-full bg-elevated backdrop-blur-md">
-  <div class="container-editorial h-16 flex items-center justify-between gap-4">
+<header class="sticky top-0 z-50 w-full bg-elevated backdrop-blur-md border-b border-line/70">
+  <div class="container-editorial h-16 sm:h-[4.25rem] flex items-center justify-between gap-4">
     <a
       href="/"
-      class="text-base font-semibold tracking-tight text-ink hover:opacity-75 transition-opacity"
+      class="text-base font-semibold tracking-tight text-ink hover:text-accent transition-colors"
     >
       {siteConfig.author}
     </a>
 
-    <nav class="hidden md:flex items-center gap-6" aria-label="Navegación principal">
+    <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
       {
         siteConfig.navItems.map((item) => {
           const isAnchor = item.href.includes('#');
@@ -34,8 +34,8 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
               class:list={[
                 'text-sm transition-colors',
                 isActive
-                  ? 'text-ink font-medium'
-                  : 'text-ink-muted hover:text-ink',
+                  ? 'text-accent font-medium'
+                  : 'text-ink-secondary hover:text-ink',
               ]}
             >
               {item.name}

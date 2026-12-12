@@ -9,7 +9,7 @@ const { className = '' } = Astro.props;
 <button
   type="button"
   aria-label="Cambiar tema de color"
-  class={`theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-muted hover:text-ink transition-colors cursor-pointer ${className}`.trim()}
+  class={`theme-toggle-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-ink-muted hover:text-accent hover:bg-surface transition-colors cursor-pointer ${className}`.trim()}
 >
   <svg
     class="w-4 h-4 hidden dark:block"
