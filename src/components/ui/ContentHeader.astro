@@ -1,0 +1,88 @@
+---
+export interface Props {
+  backHref: string;
+  backLabel: string;
+  pubDate: Date;
+  title: string;
+  description?: string;
+  tags?: string[];
+  meta?: string[];
+  links?: {
+    github?: string;
+    live?: string;
+    demo?: string;
+  };
+}
+
+const {
+  backHref,
+  backLabel,
+  pubDate,
+  title,
+  description,
+  tags = [],
+  meta = [],
+  links = {},
+} = Astro.props;
+
+const year = pubDate.getUTCFullYear();
+const liveUrl = links.live ?? links.demo;
+const infoItems = [String(year), ...meta, ...(tags.length > 0 ? [tags.join(' · ')] : [])];
+---
+
+<div class="space-y-8">
+  <nav aria-label="Retorno">
+    <a
+      href={backHref}
+      class="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-accent transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{backLabel}</span>
+    </a>
+  </nav>
+
+  <header class="space-y-4 pb-8 border-b border-line">
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink leading-[1.1]">
+      {title}
+    </h1>
+
+    {
+      description && (
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[64ch]">
+          {description}
+        </p>
+      )
+    }
+
+    <p class="text-sm text-ink-muted leading-relaxed">
+      {infoItems.join(' — ')}
+    </p>
+
+    {
+      (links.github || liveUrl) && (
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-medium">
+          {links.github && (
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center px-4 py-2 bg-accent text-white dark:text-canvas rounded-sm hover:bg-accent-hover transition-colors"
+            >
+              Repositorio en GitHub ↗
+            </a>
+          )}
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              Ver proyecto en línea ↗
+            </a>
+          )}
+        </div>
+      )
+    }
+  </header>
+</div>

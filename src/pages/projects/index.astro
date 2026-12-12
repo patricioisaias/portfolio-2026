@@ -1,39 +1,136 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 
-const projects = (await getCollection("projects"))
+const projects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const sportmedics = projects.find((p) => p.id === 'sportmedics');
+const fortePiano = projects.find((p) => p.id === 'forte-piano');
+const visualProjects = projects.filter(
+  (p) => !['sportmedics', 'forte-piano'].includes(p.id)
+);
+
+const filterTabs = [
+  { id: 'all', label: 'Todos' },
+  { id: 'software', label: 'Desarrollo de software' },
+  { id: 'creative', label: 'Arte y sonido' },
+];
 ---
 
 <Layout
-  title="Proyectos | Patricio Céspedes"
-  description="Selección de proyectos de desarrollo de software, arte y gestión interdisciplinaria."
+  title="Proyectos — Patricio Céspedes"
+  description="Catálogo completo de proyectos de desarrollo backend con Java y Spring Boot, programación creativa y procesamiento de audio."
 >
-  <div class="space-y-10">
-    <!-- Page Header -->
-    <header class="space-y-3 max-w-2xl">
-      <h1
-        class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
-      >
+  <div class="space-y-12">
+    <header class="space-y-4 pt-2 sm:pt-4 max-w-2xl">
+      <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
         Proyectos
       </h1>
-      <p
-        class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed"
-      >
-        Selección de proyectos de desarrollo de software, arte y gestión
-        interdisciplinaria.
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+        Catálogo completo de aplicaciones backend con Java y Spring Boot, junto con trabajos previos de programación generativa, sistemas interactivos y sonido.
       </p>
     </header>
 
-    <!-- Projects Grid -->
-    <section
-      class="grid grid-cols-1 md:grid-cols-2 gap-6"
-      aria-label="Listado de proyectos"
+    <!-- Filtro de categorías -->
+    <div
+      class="flex flex-wrap items-center gap-7 pb-3.5 border-b border-line text-sm"
+      role="toolbar"
+      aria-label="Filtrar proyectos"
     >
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {
+        filterTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-filter-btn={tab.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'pb-1 transition-colors cursor-pointer',
+              idx === 0
+                ? 'text-accent font-medium underline underline-offset-8 decoration-accent'
+                : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <section aria-label="Listado de proyectos" class="space-y-12">
+      <!-- Bloque de Desarrollo de Software -->
+      <div data-project-group="software" class="space-y-8">
+        {sportmedics && <ProjectCard project={sportmedics} variant="featured" headingLevel="h2" />}
+        {
+          fortePiano && (
+            <div class="max-w-3xl">
+              <ProjectCard project={fortePiano} variant="compact" headingLevel="h2" />
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Bloque de Proyectos Visuales / Creativos / Sonido -->
+      <div
+        data-project-group="creative"
+        class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 pt-4"
+      >
+        {
+          visualProjects.map((project) => (
+            <ProjectCard project={project} variant="visual" headingLevel="h2" />
+          ))
+        }
+      </div>
     </section>
   </div>
 </Layout>
+
+<script>
+  const setupProjectFilters = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const groups = document.querySelectorAll<HTMLElement>('[data-project-group]');
+    if (!buttons.length || !groups.length) return;
+
+    const activeClasses = [
+      'text-accent',
+      'font-medium',
+      'underline',
+      'underline-offset-8',
+      'decoration-accent',
+    ];
+    const inactiveClasses = ['text-ink-muted', 'hover:text-ink'];
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.filterBound) return;
+      btn.dataset.filterBound = 'true';
+
+      btn.addEventListener('click', () => {
+        const targetGroup = btn.dataset.filterBtn || 'all';
+
+        buttons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            b.classList.remove(...inactiveClasses);
+            b.classList.add(...activeClasses);
+          } else {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          }
+        });
+
+        groups.forEach((groupEl) => {
+          const group = groupEl.dataset.projectGroup;
+          const matches = targetGroup === 'all' || group === targetGroup;
+          groupEl.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+  };
+
+  setupProjectFilters();
+  document.addEventListener('astro:page-load', setupProjectFilters);
+</script>

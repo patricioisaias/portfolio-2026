@@ -9,14 +9,13 @@ const { className = '' } = Astro.props;
 <button
   type="button"
   aria-label="Cambiar tema de color"
-  class={`theme-toggle-btn relative inline-flex items-center justify-center p-2 rounded-lg text-accent bg-accent/10 dark:bg-accent/20 hover:bg-accent/20 dark:hover:bg-accent/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer ${className}`}
+  class={`theme-toggle-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-ink-muted hover:text-accent hover:bg-surface transition-colors cursor-pointer ${className}`.trim()}
 >
-  <!-- Icono Sol (Light Mode) -->
   <svg
-    class="w-4 h-4 hidden dark:block transition-transform duration-200 hover:rotate-45"
+    class="w-4 h-4 hidden dark:block"
     fill="none"
     viewBox="0 0 24 24"
-    stroke-width="1.5"
+    stroke-width="1.6"
     stroke="currentColor"
     aria-hidden="true"
   >
@@ -27,12 +26,11 @@ const { className = '' } = Astro.props;
     />
   </svg>
 
-  <!-- Icono Luna (Dark Mode) -->
   <svg
-    class="w-4 h-4 block dark:hidden transition-transform duration-200 hover:-rotate-12"
+    class="w-4 h-4 block dark:hidden"
     fill="none"
     viewBox="0 0 24 24"
-    stroke-width="1.5"
+    stroke-width="1.6"
     stroke="currentColor"
     aria-hidden="true"
   >
@@ -45,24 +43,34 @@ const { className = '' } = Astro.props;
 </button>
 
 <script>
+  const syncToggleLabels = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    const label = isDark ? 'Activar modo claro' : 'Activar modo oscuro';
+    document.querySelectorAll<HTMLButtonElement>('.theme-toggle-btn').forEach((btn) => {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', String(isDark));
+    });
+  };
+
   const setupThemeToggle = () => {
     const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle-btn');
     if (!buttons.length) return;
 
+    syncToggleLabels();
+
     buttons.forEach((btn) => {
-      // Avoid duplicate event bindings
       if (btn.dataset.themeBound) return;
       btn.dataset.themeBound = 'true';
 
       btn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        const currentTheme = isDark ? 'dark' : 'light';
-        localStorage.setItem('theme', currentTheme);
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        syncToggleLabels();
       });
     });
   };
 
   setupThemeToggle();
-  document.addEventListener('astro:after-swap', setupThemeToggle);
   document.addEventListener('astro:page-load', setupThemeToggle);
 </script>

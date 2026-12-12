@@ -1,0 +1,38 @@
+---
+export interface NavEntry {
+  href: string;
+  title: string;
+}
+
+export interface Props {
+  prev?: NavEntry;
+  next?: NavEntry;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav
+      aria-label="Navegación entre entradas"
+      class="pt-8 mt-16 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm"
+    >
+      <div>
+        {prev && (
+          <a href={prev.href} class="text-ink-secondary hover:text-accent transition-colors">
+            ← {prev.title}
+          </a>
+        )}
+      </div>
+
+      <div class="sm:text-right">
+        {next && (
+          <a href={next.href} class="text-ink-secondary hover:text-accent transition-colors">
+            {next.title} →
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}

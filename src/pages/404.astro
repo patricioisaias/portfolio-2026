@@ -3,34 +3,30 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="404 — Página no encontrada | Patricio Céspedes"
-  description="La página que buscas no existe o ha sido movida."
+  title="Página no encontrada — Patricio Céspedes"
+  description="La página que buscas no existe o fue movida."
 >
-  <div class="min-h-[50vh] flex flex-col items-center justify-center text-center space-y-6 max-w-md mx-auto py-12">
-    <span class="text-xs font-mono font-medium px-3 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400">
-      Error 404
-    </span>
+  <div class="py-20 space-y-5 max-w-md">
+    <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+    <p class="text-sm font-medium text-accent">Error 404</p>
 
-    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
       Página no encontrada
     </h1>
 
-    <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
-      La ruta que intentas visitar no existe, fue renombrada o ya no está disponible.
+    <p class="text-base text-ink-secondary leading-relaxed">
+      La dirección que intentas visitar no existe o cambió de ubicación.
     </p>
 
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+    <div class="flex items-center gap-6 pt-2 text-sm font-medium">
       <a
         href="/"
-        class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:opacity-90 transition-opacity"
+        class="inline-flex items-center px-4 py-2 bg-accent text-white dark:text-canvas rounded-sm hover:bg-accent-hover transition-colors"
       >
-        Volver al inicio
+        Ir al inicio →
       </a>
-      <a
-        href="/projects"
-        class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
-      >
-        Explorar proyectos
+      <a href="/projects" class="link-editorial">
+        Ver proyectos
       </a>
     </div>
   </div>

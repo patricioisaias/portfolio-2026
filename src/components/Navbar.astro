@@ -9,41 +9,34 @@ export interface Props {
 const pathname = Astro.props.currentPath ?? Astro.url.pathname;
 ---
 
-<header
-  id="navbar"
-  class="sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent"
->
-  <div
-    class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between"
-  >
-    <!-- Brand / Logo -->
+<header class="sticky top-0 z-50 w-full bg-elevated backdrop-blur-md border-b border-line/70">
+  <div class="container-editorial h-16 sm:h-[4.25rem] flex items-center justify-between gap-4">
     <a
       href="/"
-      class="group flex items-center gap-1.5 text-base sm:text-lg font-semibold tracking-tight text-neutral-950 dark:text-neutral-50 hover:opacity-80 transition-opacity"
-      aria-label="Ir al inicio"
+      class="text-base font-semibold tracking-tight text-ink hover:text-accent transition-colors"
     >
-      <span class="text-accent font-mono font-bold">●/</span>
-      <span>{siteConfig.author}</span>
+      {siteConfig.author}
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav
-      class="hidden md:flex items-center gap-1 text-sm font-medium text-neutral-600 dark:text-neutral-400"
-      aria-label="Navegación principal"
-    >
+    <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
       {
         siteConfig.navItems.map((item) => {
+          const isAnchor = item.href.includes('#');
           const isActive =
-            pathname === item.href ||
-            (item.href !== "/" && pathname.startsWith(item.href));
+            !isAnchor &&
+            (pathname === item.href ||
+              (item.href !== '/' && pathname.startsWith(item.href)));
+
           return (
             <a
               href={item.href}
-              class={`px-3 py-1.5 text-sm transition-all ${
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'text-sm transition-colors',
                 isActive
-                  ? 'text-neutral-950 dark:text-white underline decoration-2 underline-offset-[6px] decoration-accent'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white link-underline'
-              }`}
+                  ? 'text-accent font-medium'
+                  : 'text-ink-secondary hover:text-ink',
+              ]}
             >
               {item.name}
             </a>
@@ -51,44 +44,11 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
         })
       }
 
-      <div
-        class="h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-2"
-        aria-hidden="true"
-      >
-      </div>
-
-      <!-- Theme Toggle -->
       <ThemeToggle />
     </nav>
 
-    <!-- Mobile Actions (Theme Toggle) -->
-    <div class="flex md:hidden items-center gap-2">
+    <div class="flex md:hidden items-center">
       <ThemeToggle />
     </div>
   </div>
-
 </header>
-
-<script>
-  const updateNavbar = () => {
-    const navbar = document.getElementById('navbar');
-    if (!navbar) return;
-    
-    if (window.scrollY > 10) {
-      navbar.classList.add('backdrop-blur-md', 'bg-white/80', 'dark:bg-neutral-950/80', 'border-neutral-200/60', 'dark:border-neutral-800/60', 'shadow-sm');
-      navbar.classList.remove('bg-transparent', 'border-transparent');
-    } else {
-      navbar.classList.remove('backdrop-blur-md', 'bg-white/80', 'dark:bg-neutral-950/80', 'border-neutral-200/60', 'dark:border-neutral-800/60', 'shadow-sm');
-      navbar.classList.add('bg-transparent', 'border-transparent');
-    }
-  };
-
-  // Run on load
-  updateNavbar();
-
-  // Run on scroll
-  document.addEventListener('scroll', updateNavbar, { passive: true });
-  
-  // Also run on Astro view transitions
-  document.addEventListener('astro:after-swap', updateNavbar);
-</script>

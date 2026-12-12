@@ -5,14 +5,29 @@ interface Props {
   src: any;
   alt: string;
   full?: boolean;
+  caption?: string;
 }
 
-const { src, alt, full = false } = Astro.props;
+const { src, alt, full = false, caption } = Astro.props;
 ---
 
-<div class:list={[
-  "overflow-hidden border border-neutral-200/60 dark:border-neutral-800/60",
-  full && "sm:col-span-2"
-]}>
-  <Image src={src} alt={alt} class="w-full h-auto object-cover" />
-</div>
+<figure class:list={['m-0', full && 'sm:col-span-2']}>
+  <div class="overflow-hidden bg-surface rounded-sm">
+    <Image
+      src={src}
+      alt={alt}
+      class="w-full h-auto object-cover block"
+      loading="lazy"
+      decoding="async"
+      widths={full ? [480, 900, 1280] : [400, 720, 1024]}
+      sizes={full ? '(max-width: 768px) 100vw, 896px' : '(max-width: 640px) 100vw, 430px'}
+    />
+  </div>
+  {
+    caption && (
+      <figcaption class="mt-2.5 text-sm text-ink-muted">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

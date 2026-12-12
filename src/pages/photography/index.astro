@@ -1,38 +1,33 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import PhotoCard from "../../components/PhotoCard.astro";
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
 
-const photos = (await getCollection("photography")).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+const photos = (await getCollection('photography')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
 <Layout
-  title="Fotografía | Patricio Céspedes"
-  description="Retratos, arquitectura, vida urbana y registro de artes escénicas."
+  title="Fotografía — Patricio Céspedes"
+  description="Series personales de fotografía documental, urbana y registro de artes escénicas."
 >
-  <div class="space-y-10">
-    <!-- Page Header -->
-    <header class="space-y-3 max-w-2xl">
-      <h1
-        class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
-      >
+  <div class="space-y-12">
+    <header class="space-y-4 pt-2 sm:pt-4 max-w-2xl">
+      <div class="w-10 h-0.5 bg-accent" aria-hidden="true"></div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
         Fotografía
       </h1>
-      <p
-        class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed"
-      >
-        Retratos, arquitectura, vida urbana y registro de artes escénicas.
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+        Series personales de fotografía urbana, retratos y registro de danza realizadas en distintos lugares de Chile.
       </p>
     </header>
 
-    <!-- Photography Grid -->
     <section
-      class="grid grid-cols-1 md:grid-cols-2 gap-6"
-      aria-label="Listado de fotografías"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-8 border-t border-line"
+      aria-label="Series fotográficas"
     >
-      {photos.map((photo) => <PhotoCard photo={photo} />)}
+      {photos.map((photo) => <PhotoCard photo={photo} headingLevel="h2" />)}
     </section>
   </div>
 </Layout>

@@ -1,0 +1,93 @@
+---
+import { siteConfig } from '../../site.config';
+
+export interface Props {
+  id?: string;
+}
+
+const { id = 'contacto' } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  class="bg-surface rounded-sm p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center"
+>
+  <div class="lg:col-span-7 space-y-3">
+    <h2 id={`${id}-heading`} class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+      Contacto
+    </h2>
+
+    <p class="text-base text-ink-secondary leading-relaxed max-w-[56ch]">
+      Actualmente busco mi práctica profesional de Analista Programador para 2027. Si quieres conversar sobre una oportunidad o algún proyecto, puedes escribirme directamente por correo.
+    </p>
+  </div>
+
+  <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="inline-flex items-center px-5 py-2.5 bg-accent text-white dark:text-canvas text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
+      >
+        {siteConfig.email}
+      </a>
+      <button
+        type="button"
+        data-copy-email={siteConfig.email}
+        class="px-3 py-2.5 text-sm text-ink-secondary hover:text-ink border border-line-strong rounded-sm bg-card transition-colors cursor-pointer"
+        aria-label="Copiar correo electrónico"
+      >
+        Copiar
+      </button>
+      <span class="sr-only" aria-live="polite" data-copy-announcer></span>
+    </div>
+
+    <div class="flex items-center gap-6 text-sm">
+      {
+        siteConfig.socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-secondary hover:text-accent transition-colors font-medium"
+          >
+            {link.name} ↗
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const setupEmailCopy = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = 'true';
+
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail;
+        if (!email) return;
+
+        const announcer = btn.parentElement?.querySelector<HTMLElement>('[data-copy-announcer]');
+
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copiado';
+          if (announcer) announcer.textContent = 'Correo copiado al portapapeles';
+
+          setTimeout(() => {
+            btn.textContent = 'Copiar';
+            if (announcer) announcer.textContent = '';
+          }, 2000);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  };
+
+  setupEmailCopy();
+  document.addEventListener('astro:page-load', setupEmailCopy);
+</script>

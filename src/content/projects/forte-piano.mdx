@@ -1,0 +1,24 @@
+---
+title: "Forte & Piano"
+description: "Backend para una tienda online de artículos musicales estructurado en cuatro microservicios con Spring Boot. Implementé autenticación JWT compartida, API Gateway, descubrimiento con Eureka y documentación en Swagger/OpenAPI."
+pubDate: 2025-11-20
+category: "Microservicios"
+tags: ["Java 21", "Spring Boot", "API Gateway", "Eureka", "JWT", "OpenAPI / Swagger"]
+featured: true
+links:
+  github: "https://github.com/patricioisaias"
+---
+
+## Propósito del proyecto
+
+Forte & Piano es el backend de una plataforma e-commerce orientada a la venta de instrumentos y contenido musical. El objetivo técnico fue dividir los dominios principales de una tienda online en servicios independientes, manteniendo un punto de acceso único y reglas comunes de autenticación y validación.
+
+## Qué desarrollé
+
+Diseñé e implementé una arquitectura compuesta por cuatro microservicios en **Java y Spring Boot**:
+
+- **Servicios de dominio:** Separación en cuatro módulos con responsabilidades acotadas: **usuarios** (cuentas y credenciales), **catálogo** (productos y stock), **ventas** (órdenes de compra) y **contenido** (publicaciones asociadas).
+- **Enrutamiento y descubrimiento:** Configuración de un **API Gateway** como única puerta de entrada para los clientes, conectado a **Eureka Server** para localizar dinámicamente cada servicio activo.
+- **Seguridad JWT compartida:** Validación de tokens **JWT** para autenticar peticiones a través de los distintos servicios sin acoplar sesiones entre ellos.
+- **Validaciones y manejo de errores:** Reglas de validación sobre los datos de entrada y manejo centralizado de excepciones para devolver respuestas HTTP claras y consistentes.
+- **Documentación de APIs:** Integración de **Swagger / OpenAPI** en los servicios para consultar rutas, esquemas de petición/respuesta y probar los endpoints junto con **Postman**.

@@ -1,7 +1,7 @@
 export interface SocialLink {
   name: string;
   href: string;
-  icon?: string;
+  label: string;
 }
 
 export interface NavItem {
@@ -11,27 +11,43 @@ export interface NavItem {
 
 export interface SiteConfig {
   author: string;
+  fullName: string;
+  role: string;
   title: string;
   description: string;
   url: string;
-  status: string;
+  email: string;
+  location: string;
   navItems: NavItem[];
   socialLinks: SocialLink[];
 }
 
 export const siteConfig: SiteConfig = {
   author: 'Patricio Céspedes',
-  title: 'Patricio Céspedes | Analista Programador y Licenciado en Artes',
-  description: 'Backend Developer enfocado en sistemas cloud-native.',
+  fullName: 'Patricio Isaías Céspedes Veloso',
+  role: 'Desarrollador Backend',
+  title: 'Patricio Céspedes — Desarrollador Backend',
+  description:
+    'Portafolio de Patricio Céspedes. Estudiante de Analista Programador en Duoc UC, enfocado en desarrollo backend con Java, Spring Boot y bases de datos relacionales.',
   url: 'https://patriciocespedes.vercel.app',
-  status: 'Santiago, Chile',
+  email: 'patricio.isaiascv@gmail.com',
+  location: 'Santiago, Chile',
   navItems: [
     { name: 'Proyectos', href: '/projects' },
-    { name: 'Fotografía', href: '/photography' },
     { name: 'Sobre mí', href: '/about' },
+    { name: 'Fotografía', href: '/photography' },
+    { name: 'Contacto', href: '/#contacto' },
   ],
   socialLinks: [
-    { name: 'LinkedIn', href: 'https://linkedin.com/in/patricioisaias' },
-    { name: 'GitHub', href: 'https://github.com/patricioisaias' },
+    {
+      name: 'GitHub',
+      href: 'https://github.com/patricioisaias',
+      label: 'Perfil de GitHub',
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://linkedin.com/in/patricioisaias',
+      label: 'Perfil de LinkedIn',
+    },
   ],
 };
