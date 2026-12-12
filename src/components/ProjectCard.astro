@@ -6,6 +6,7 @@ import { sportmedicsModules } from '../data/profile';
 export interface Props {
   project: CollectionEntry<'projects'>;
   variant?: 'featured' | 'visual' | 'compact';
+  label?: string;
   headingLevel?: 'h2' | 'h3';
   className?: string;
 }
@@ -13,6 +14,7 @@ export interface Props {
 const {
   project,
   variant = 'visual',
+  label,
   headingLevel = 'h3',
   className = '',
 } = Astro.props;
@@ -21,6 +23,7 @@ const { title, description, pubDate, tags = [], links = {}, coverImage, coverAlt
 const Heading = headingLevel;
 const year = pubDate.getUTCFullYear();
 const liveUrl = links.live ?? links.demo;
+const featuredLabel = label ?? project.data.category;
 ---
 
 {
@@ -30,7 +33,7 @@ const liveUrl = links.live ?? links.demo;
     >
       <div class="lg:col-span-7 space-y-5">
         <div class="flex items-baseline gap-3 text-sm text-ink-muted">
-          <span class="font-medium text-accent">Proyecto principal</span>
+          <span class="font-medium text-accent">{featuredLabel}</span>
           <span aria-hidden="true">·</span>
           <time datetime={pubDate.toISOString()} class="tabular-nums">
             {year}
@@ -89,8 +92,9 @@ const liveUrl = links.live ?? links.demo;
               alt={coverAlt || title}
               class="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               loading="eager"
-              widths={[480, 768, 1024]}
-              sizes="(max-width: 1024px) 100vw, 440px"
+              quality={92}
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 1024px) 100vw, 520px"
             />
           </a>
         ) : (
@@ -189,8 +193,9 @@ const liveUrl = links.live ?? links.demo;
             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             loading="lazy"
             decoding="async"
-            widths={[440, 760, 1080]}
-            sizes="(max-width: 768px) 100vw, 540px"
+            quality={92}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 768px) 100vw, 560px"
           />
         </a>
       )}

@@ -513,7 +513,7 @@
           e.stopPropagation();
 
           const freshItems: GalleryItem[] = containerImages.map((im) => ({
-            src: im.currentSrc || im.src,
+            src: im.dataset.zoomSrc || im.currentSrc || im.src,
             alt: im.alt || '',
             element: im,
           }));

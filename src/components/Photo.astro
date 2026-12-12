@@ -9,18 +9,21 @@ interface Props {
 }
 
 const { src, alt, full = false, caption } = Astro.props;
+const fullSrc = typeof src === 'string' ? src : src?.src;
 ---
 
 <figure class:list={['m-0', full && 'sm:col-span-2']}>
-  <div class="overflow-hidden bg-surface rounded-sm">
+  <div class="overflow-hidden bg-surface rounded-sm border border-line/60">
     <Image
       src={src}
       alt={alt}
       class="w-full h-auto object-cover block"
       loading="lazy"
       decoding="async"
-      widths={full ? [480, 900, 1280] : [400, 720, 1024]}
-      sizes={full ? '(max-width: 768px) 100vw, 896px' : '(max-width: 640px) 100vw, 430px'}
+      quality={92}
+      widths={[640, 960, 1280, 1600]}
+      sizes="(max-width: 896px) 100vw, 896px"
+      data-zoom-src={fullSrc}
     />
   </div>
   {
