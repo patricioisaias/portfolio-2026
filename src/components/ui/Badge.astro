@@ -1,0 +1,41 @@
+---
+export interface Props {
+  variant?: 'neutral' | 'tech' | 'accent' | 'status';
+  pulse?: boolean;
+  className?: string;
+}
+
+const {
+  variant = 'neutral',
+  pulse = false,
+  className = '',
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center gap-2 font-mono text-xs leading-none rounded-none whitespace-nowrap';
+
+const variantStyles: Record<NonNullable<Props['variant']>, string> = {
+  neutral:
+    'px-2.5 py-1.5 uppercase tracking-wider font-semibold bg-subtle text-ink-secondary border border-line',
+  tech:
+    'px-2 py-1 font-medium bg-subtle/80 text-ink-secondary border border-line',
+  accent:
+    'px-2.5 py-1.5 uppercase tracking-wider font-semibold bg-accent-soft text-accent border border-accent/30',
+  status:
+    'px-3 py-1.5 font-medium bg-surface text-ink border border-line',
+};
+---
+
+<span class={`${baseStyles} ${variantStyles[variant]} ${className}`.trim()}>
+  {
+    variant === 'status' && (
+      <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+        {pulse && (
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-ok opacity-75" />
+        )}
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-status-ok" />
+      </span>
+    )
+  }
+  <slot />
+</span>

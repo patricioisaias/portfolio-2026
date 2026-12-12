@@ -11,38 +11,46 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
 
 <header
   id="navbar"
-  class="sticky top-0 z-50 w-full transition-all duration-300 bg-transparent border-b border-transparent"
+  class="sticky top-0 z-50 w-full transition-colors duration-200 bg-elevated backdrop-blur-md border-b border-line"
 >
-  <div
-    class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between"
-  >
-    <!-- Brand / Logo -->
+  <div class="container-editorial h-16 flex items-center justify-between gap-4">
+    <!-- Brand / Identity -->
     <a
       href="/"
-      class="text-lg sm:text-xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 hover:opacity-80 transition-opacity flex items-center gap-1"
-      aria-label="Ir al inicio"
+      class="group inline-flex items-baseline gap-2.5 text-ink hover:opacity-85 transition-opacity"
+      aria-label="Patricio Céspedes — Ir al inicio"
     >
-      <span>Patricio Céspedes<span class="text-accent text-2xl leading-none">.</span></span>
+      <span class="text-lg sm:text-xl font-bold tracking-tight">
+        Patricio Céspedes<span class="text-accent">.</span>
+      </span>
+      <span class="hidden lg:inline-block font-mono text-xs text-ink-muted border-l border-line pl-2.5">
+        Backend Java
+      </span>
     </a>
 
     <!-- Desktop Navigation -->
     <nav
-      class="hidden md:flex items-center gap-1 text-sm font-medium text-neutral-600 dark:text-neutral-400"
+      class="hidden md:flex items-center gap-1"
       aria-label="Navegación principal"
     >
       {
         siteConfig.navItems.map((item) => {
+          const isAnchor = item.href.includes('#');
           const isActive =
-            pathname === item.href ||
-            (item.href !== "/" && pathname.startsWith(item.href));
+            !isAnchor &&
+            (pathname === item.href ||
+              (item.href !== '/' && pathname.startsWith(item.href)));
+
           return (
             <a
               href={item.href}
-              class={`px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-mono tracking-widest uppercase ${
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'relative px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors',
                 isActive
-                  ? 'text-neutral-950 dark:text-neutral-100 font-bold border-b border-neutral-950 dark:border-neutral-100'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors'
-              }`}
+                  ? 'text-ink font-semibold after:content-[""] after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:bg-accent'
+                  : 'text-ink-muted hover:text-ink',
+              ]}
             >
               {item.name}
             </a>
@@ -50,44 +58,20 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
         })
       }
 
-      <div
-        class="h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-2"
-        aria-hidden="true"
-      >
-      </div>
+      <div class="h-4 w-px bg-line mx-2.5" aria-hidden="true"></div>
 
-      <!-- Theme Toggle -->
       <ThemeToggle />
     </nav>
 
-    <!-- Mobile Actions (Theme Toggle) -->
+    <!-- Mobile Actions -->
     <div class="flex md:hidden items-center gap-2">
+      <a
+        href="/#contacto"
+        class="px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink border border-line bg-surface hover:border-line-strong transition-colors"
+      >
+        Contacto
+      </a>
       <ThemeToggle />
     </div>
   </div>
-
 </header>
-
-<script>
-  const updateNavbar = () => {
-    const navbar = document.getElementById('navbar');
-    if (!navbar) return;
-    
-    if (window.scrollY > 10) {
-      navbar.classList.add('backdrop-blur-md', 'bg-white/80', 'dark:bg-neutral-950/80', 'border-neutral-200/60', 'dark:border-neutral-800/60', 'shadow-sm');
-      navbar.classList.remove('bg-transparent', 'border-transparent');
-    } else {
-      navbar.classList.remove('backdrop-blur-md', 'bg-white/80', 'dark:bg-neutral-950/80', 'border-neutral-200/60', 'dark:border-neutral-800/60', 'shadow-sm');
-      navbar.classList.add('bg-transparent', 'border-transparent');
-    }
-  };
-
-  // Run on load
-  updateNavbar();
-
-  // Run on scroll
-  document.addEventListener('scroll', updateNavbar, { passive: true });
-  
-  // Also run on Astro view transitions
-  document.addEventListener('astro:after-swap', updateNavbar);
-</script>

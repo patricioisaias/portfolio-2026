@@ -1,143 +1,245 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { siteConfig } from "../site.config";
-import homeCover from "../assets/home-cover.jpg";
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../site.config';
+import { stackGroups, engineeringPillars } from '../data/profile';
+import homeCover from '../assets/home-cover.jpg';
+import ProjectCard from '../components/ProjectCard.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SkillGroup from '../components/ui/SkillGroup.astro';
+import ContactSection from '../components/ui/ContactSection.astro';
+import GithubIcon from '../components/icons/GithubIcon.astro';
+import LinkedinIcon from '../components/icons/LinkedinIcon.astro';
+import MailIcon from '../components/icons/MailIcon.astro';
+
+const allProjects = (await getCollection('projects'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const backendProjects = allProjects.filter((p) =>
+  ['sportmedics', 'forte-piano'].includes(p.id)
+);
+
+const complementaryProjects = allProjects
+  .filter((p) => !['sportmedics', 'forte-piano'].includes(p.id) && p.data.featured)
+  .slice(0, 3);
+
+const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
+const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 ---
 
 <Layout title={siteConfig.title} description={siteConfig.description}>
-  <div class="space-y-24 lg:space-y-32 max-w-6xl mx-auto w-full">
-    <!-- Hero Section -->
+  <div class="space-y-20 sm:space-y-28">
+    <!-- 1. Hero Section -->
     <section
-      class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-12 items-center pt-8 lg:pt-16"
+      aria-labelledby="hero-heading"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2 sm:pt-6"
     >
-      <!-- Text content -->
-      <div class="lg:col-span-5 space-y-8 reveal-hidden" data-reveal>
-        <div class="space-y-6">
-          <!-- Status badge -->
-          <div class="flex items-center gap-2">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
-            <span class="text-xs font-mono font-medium tracking-wider uppercase text-neutral-500 dark:text-neutral-400">
-              {siteConfig.status}
-            </span>
+      <!-- Value Proposition -->
+      <div class="lg:col-span-6 space-y-7" data-reveal>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <Badge variant="status" pulse>
+              {siteConfig.availability}
+            </Badge>
           </div>
 
-          <h1
-            class="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] 2xl:text-8xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 leading-[1.05]"
-          >
-            Patricio <br class="hidden sm:block" /> Céspedes<span
-              class="text-accent">.</span
+          <div class="space-y-3">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+              {siteConfig.role} · {siteConfig.location}
+            </p>
+            <h1
+              id="hero-heading"
+              class="text-4xl sm:text-6xl lg:text-[3.75rem] font-bold tracking-tight text-ink leading-[1.04]"
             >
-          </h1>
-          <p
-            class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl font-medium"
-          >
-            Analista Programador y Licenciado en Artes. Backend Developer
-            enfocado en sistemas cloud-native.
+              Patricio Céspedes<span class="text-accent">.</span>
+            </h1>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
+            Estudiante de Analista Programador en Duoc UC enfocado en desarrollo Backend con <strong>Java 21 y Spring Boot</strong>. Experiencia práctica construyendo APIs REST con <strong>Spring Security (JWT)</strong>, microservicios, bases de datos relacionales y pruebas automatizadas con <strong>JUnit 5 y Mockito</strong>, sumada a trayectoria liderando equipos y proyectos educativos.
           </p>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2 font-mono">
-          <a
-            href="/projects"
-            class="inline-flex items-center justify-center px-6 py-3 text-xs font-mono font-bold tracking-widest uppercase rounded-none bg-neutral-950 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-300 active:scale-[0.98] transition-all"
-          >
-            EXPLORAR PROYECTOS
-          </a>
-          <a
-            href="/about"
-            class="inline-flex items-center justify-center px-6 py-3 text-xs font-mono font-bold tracking-widest uppercase rounded-none border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#111] active:scale-[0.98] transition-all"
-          >
-            SOBRE MÍ
-          </a>
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <Button href="/projects" variant="primary" size="lg">
+            <span>Ver proyectos</span>
+            <span aria-hidden="true">→</span>
+          </Button>
+          <Button href="#contacto" variant="secondary" size="lg">
+            <MailIcon className="w-4 h-4" />
+            <span>Contactar</span>
+          </Button>
+        </div>
+
+        <!-- Technical Quick-Scan Bar for Recruiters -->
+        <div class="pt-5 border-t border-line grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono">
+          <div class="space-y-1">
+            <span class="text-ink-muted block uppercase tracking-wider">Backend Core</span>
+            <span class="text-ink font-semibold block">Java 21 · Spring Boot · JWT</span>
+          </div>
+          <div class="space-y-1">
+            <span class="text-ink-muted block uppercase tracking-wider">Calidad & Datos</span>
+            <span class="text-ink font-semibold block">MySQL · JUnit 5 · OpenAPI</span>
+          </div>
+          <div class="space-y-1 col-span-2 sm:col-span-1">
+            <span class="text-ink-muted block uppercase tracking-wider">Enlaces</span>
+            <div class="flex items-center gap-3">
+              {
+                github && (
+                  <a
+                    href={github.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-ink font-semibold hover:text-accent transition-colors"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                )
+              }
+              {
+                linkedin && (
+                  <a
+                    href={linkedin.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-ink font-semibold hover:text-accent transition-colors"
+                  >
+                    <LinkedinIcon className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                )
+              }
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Image (Right column) -->
-      <div
-        class="lg:col-span-7 w-full reveal-hidden"
-        style="transition-delay: 200ms;"
-        data-reveal
+      <!-- Editorial Visual Frame -->
+      <div class="lg:col-span-6 w-full" data-reveal>
+        <figure class="m-0 bg-surface border border-line overflow-hidden">
+          <div class="overflow-hidden bg-subtle">
+            <Image
+              src={homeCover}
+              alt="Columnas — Fotografía arquitectónica en blanco y negro de la serie Monochrome Sonatas por Patricio Céspedes"
+              class="w-full h-auto block select-none"
+              widths={[480, 768, 1024, 1280]}
+              sizes="(max-width: 1024px) 100vw, 540px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              data-no-zoom
+            />
+          </div>
+          <figcaption class="px-4 py-2.5 border-t border-line flex items-center justify-between gap-2 text-xs font-mono text-ink-muted">
+            <span>Obra visual propia · «Monochrome Sonatas»</span>
+            <a
+              href="/photography/monochrome-sonatas"
+              class="text-ink-secondary hover:text-accent transition-colors font-medium"
+            >
+              Ver serie →
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Featured Projects (Backend Java First + Interdisciplinary Depth) -->
+    <section aria-labelledby="featured-projects-heading" class="space-y-8" data-reveal>
+      <SectionHeader
+        index="01"
+        eyebrow="Evidencia Técnica"
+        title="Proyectos destacados"
+        description="Sistemas backend en Java 21 y Spring Boot con seguridad JWT, microservicios, pruebas automatizadas y proyectos de ingeniería creativa."
       >
-        <div
-          class="w-full rounded-none overflow-hidden bg-neutral-100 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800"
-        >
-          <img
-            src={homeCover.src}
-            alt="Monochrome Sonatas - Serie fotográfica en blanco y negro"
-            class="w-full h-auto block select-none transition-transform duration-1000 hover:scale-105"
-            loading="eager"
-            fetchpriority="high"
-            data-no-zoom
-          />
+        <Button slot="action" href="/projects" variant="secondary" size="sm">
+          <span>Ver todos ({allProjects.length})</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+      </SectionHeader>
+
+      <div class="space-y-6">
+        <!-- Primary Software / Java Backend Row (2 Columns) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            backendProjects.map((project) => (
+              <ProjectCard project={project} headingLevel="h3" className="h-full" />
+            ))
+          }
+        </div>
+
+        <!-- Secondary Creative Tech / Hardware / DSP Row (3 Columns) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            complementaryProjects.map((project) => (
+              <ProjectCard project={project} headingLevel="h3" className="h-full" />
+            ))
+          }
         </div>
       </div>
     </section>
 
-    <!-- Core Pillars -->
-    <section
-      class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-hidden"
-      data-reveal
-    >
-      <div
-        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
-      >
-        <div class="flex items-baseline gap-3">
-          <span class="text-xs font-mono font-bold text-accent/60 tracking-widest">01</span>
-          <h2
-            class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
-          >
-            Desarrollo de Software
-          </h2>
-        </div>
-        <p
-          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
-        >
-          Desarrollo de aplicaciones backend con Java y Spring Boot, diseño de
-          APIs REST, bases de datos y sistemas cloud-native sobre AWS.
-        </p>
-      </div>
+    <!-- 3. Categorized Tech Stack -->
+    <section aria-labelledby="stack-heading" class="space-y-8" data-reveal>
+      <SectionHeader
+        index="02"
+        eyebrow="Habilidades Técnicas"
+        title="Stack tecnológico"
+        description="Lenguajes, frameworks backend, bases de datos, herramientas de testing e infraestructura."
+      />
 
-      <div
-        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
-      >
-        <div class="flex items-baseline gap-3">
-          <span class="text-xs font-mono font-bold text-accent/60 tracking-widest">02</span>
-          <h2
-            class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
-          >
-            Arte & Tecnología
-          </h2>
-        </div>
-        <p
-          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
-        >
-          Exploro la relación entre tecnología y expresión artística a través de
-          las artes visuales, la fotografía y la música.
-        </p>
-      </div>
-
-      <div
-        class="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-8 rounded-none space-y-4"
-      >
-        <div class="flex items-baseline gap-3">
-          <span class="text-xs font-mono font-bold text-accent/60 tracking-widest">03</span>
-          <h2
-            class="font-bold font-mono text-neutral-950 dark:text-neutral-100 text-sm tracking-widest uppercase"
-          >
-            Investigación
-          </h2>
-        </div>
-        <p
-          class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-sm"
-        >
-          Desarrollo de proyectos interdisciplinarios que exploran nuevas formas
-          de interacción, comunicación y creación mediante tecnología.
-        </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {stackGroups.map((group) => <SkillGroup group={group} />)}
       </div>
     </section>
+
+    <!-- 4. Engineering Approach & Trajectory Summary -->
+    <section aria-labelledby="approach-heading" class="space-y-8" data-reveal>
+      <SectionHeader
+        index="03"
+        eyebrow="Perfil Profesional"
+        title="Enfoque de desarrollo"
+        description="Código estructurado, pruebas automatizadas y experiencia real liderando equipos y formando estudiantes en programación."
+      >
+        <Button slot="action" href="/about" variant="secondary" size="sm">
+          <span>Experiencia y formación</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+      </SectionHeader>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          engineeringPillars.map((pillar) => (
+            <div class="p-6 sm:p-7 bg-surface border border-line flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold text-accent">
+                    {pillar.index}
+                  </span>
+                  <h3 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-ink">
+                    {pillar.title}
+                  </h3>
+                </div>
+                <p class="text-sm text-ink-secondary leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+
+              <p class="pt-4 border-t border-line font-mono text-xs text-ink-muted leading-relaxed">
+                {pillar.evidence}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 5. Contact & Recruiter Conversion -->
+    <ContactSection />
   </div>
 </Layout>

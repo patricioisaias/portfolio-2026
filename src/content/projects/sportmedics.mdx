@@ -1,37 +1,41 @@
 ---
-title: "SportMedics Backend"
-description: "Sistema de microservicios para la gestión integral de un gimnasio local."
-pubDate: 2025-12-01
+title: "Sportmedics — Gestión de Gimnasio"
+description: "Plataforma web Full Stack para centralizar socios, membresías, pagos y asistencias mediante APIs REST con Java 21, Spring Boot, Spring Security (JWT), MySQL, React y pruebas con JUnit 5 y Mockito."
+pubDate: 2026-01-15
 category: "Backend & Cloud"
-tags: ["Java", "Spring Boot", "Microservices", "API Gateway", "Eureka", "MySQL"]
+tags: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "React", "JUnit 5", "Mockito"]
 featured: true
 links:
   github: "https://github.com/patricioisaias/sportmedics-backend"
-coverImage: "../../assets/projects/sportmedics/logo.jpg"
-coverAlt: "Logo de SportMedics Backend"
+coverImage: "../../assets/projects/sportmedics/architecture-cover.png"
+coverAlt: "Arquitectura Full Stack de Sportmedics con Java 21, Spring Boot, JWT, React y MySQL"
 ---
 
-import { Image } from 'astro:assets';
 import Photo from '../../components/Photo.astro';
-import logoImg from '../../assets/projects/sportmedics/logo.jpg';
+import archImg from '../../assets/projects/sportmedics/architecture-cover.png';
 
-**SportMedics** es un sistema backend concebido para resolver las necesidades operativas de un gimnasio ubicado en la comuna de La Cisterna. El objetivo central de este proyecto fue llevar a la práctica conceptos avanzados de ingeniería de software para automatizar de extremo a extremo la gestión de accesos, facturación, suscripciones, rutinas de entrenamiento y control de inventario.
+## Contexto y objetivo del producto
 
-Para lograr una alta escalabilidad se implementó una **arquitectura de microservicios** utilizando Spring Boot. 
+**Sportmedics** es una plataforma web en desarrollo concebida para un gimnasio local (comuna de La Cisterna) con el objetivo de **centralizar y automatizar la gestión operativa diaria**: registro de socios, control de membresías, trazabilidad de pagos y registro de asistencias.
 
-## Arquitectura del Sistema
+En este proyecto desempeño el rol de **Desarrollador Full Stack**, construyendo tanto el núcleo transaccional del backend en el ecosistema Java/Spring como la interfaz administrativa en React.
 
-El proyecto está diseñado pensando en el largo plazo y en la resiliencia, aplicando patrones de distribución que aseguran que el fallo en un módulo no afecte a todo el sistema:
+<div class="my-8">
+  <Photo
+    src={archImg}
+    alt="Diagrama de arquitectura de Sportmedics: React UI, Spring Security JWT, Java 21 con Spring Boot, JUnit 5 + Mockito y MySQL"
+    caption="Arquitectura Full Stack de Sportmedics (haz clic para ampliar)."
+  />
+</div>
 
-- **10 Microservicios Independientes:** El sistema se divide lógicamente en módulos con responsabilidades únicas y acotadas (Miembros, Suscripciones, Facturación, Inventario, Notificaciones, Autenticación, etc.).
-- **Bases de Datos Aisladas:** Se implementó el patrón *Database-per-Service*. Cada microservicio es dueño exclusivo de su propio esquema en MySQL, garantizando el aislamiento de los datos.
-- **API Gateway & Eureka:** Un único punto de entrada seguro (API Gateway) enruta inteligentemente las peticiones, mientras que *Eureka Server* maneja el registro y descubrimiento dinámico de todos los servicios.
-- **Comunicación Interna:** La interacción síncrona entre microservicios se resolvió eficientemente utilizando *OpenFeign*.
+## Implementación técnica
 
-## Próximos Pasos
+- **APIs REST con Java 21 y Spring Boot:** Diseño de endpoints estructurados por dominio operativo (*Socios*, *Membresías*, *Pagos* y *Asistencias*), aplicando separación clara entre controladores, lógica de negocio y capa de acceso a datos con **Spring Data JPA / Hibernate**.
+- **Autenticación y autorización stateless (`Spring Security + JWT`):** Protección de rutas y operaciones administrativas mediante tokens firmados JWT y filtros de seguridad sin estado.
+- **Persistencia relacional en MySQL:** Modelado relacional enfocado en integridad referencial entre socios, estados de suscripción, historial de pagos y control de ingresos.
+- **Interfaz operativa en React:** Cliente web conectado a las APIs REST para facilitar la operación cotidiana del personal del gimnasio desde una única vista.
+- **Calidad y pruebas automatizadas (`JUnit 5 + Mockito`):** Cobertura de reglas de negocio críticas mediante pruebas unitarias y aislamiento de dependencias con mocks para prevenir regresiones durante la evolución del sistema.
 
-El próximo paso en el desarrollo de SportMedics es migrar su infraestructura local hacia la nube de **Amazon Web Services (AWS)**.
+## Evolución y despliegue Cloud
 
-- Una **VPC estructurada** con subredes públicas y privadas para proteger los microservicios y bases de datos.
-- Migración hacia bases de datos gestionadas en **Amazon RDS** para garantizar alta disponibilidad.
-- Despliegue de los contenedores utilizando **Amazon EC2** y **Auto Scaling Groups** para absorber los picos de tráfico en las horas punta del gimnasio.
+El diseño modular del sistema contempla su contenedorización con **Docker** y despliegue sobre infraestructura **Amazon Web Services (AWS)** (aislamiento de red en VPC, base de datos gestionada en Amazon RDS e instancias elásticas en EC2) para acompañar el crecimiento operativo del recinto.

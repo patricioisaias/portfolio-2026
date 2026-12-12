@@ -1,43 +1,155 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactSection from '../../components/ui/ContactSection.astro';
 
-const projects = (await getCollection("projects"))
+const projects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const getFilterGroup = (category: string): string => {
+  if (['Backend & Cloud', 'Microservicios', 'Desarrollo Web'].includes(category)) {
+    return 'software';
+  }
+  if (['Arte Generativo', 'Investigación'].includes(category)) {
+    return 'creative-tech';
+  }
+  return 'sound-dsp';
+};
+
+const filterTabs = [
+  { id: 'all', label: 'Todos', count: projects.length },
+  {
+    id: 'software',
+    label: 'Backend & Java',
+    count: projects.filter((p) => getFilterGroup(p.data.category) === 'software').length,
+  },
+  {
+    id: 'creative-tech',
+    label: 'Creative Coding & Hardware',
+    count: projects.filter((p) => getFilterGroup(p.data.category) === 'creative-tech').length,
+  },
+  {
+    id: 'sound-dsp',
+    label: 'Audio & DSP',
+    count: projects.filter((p) => getFilterGroup(p.data.category) === 'sound-dsp').length,
+  },
+];
 ---
 
 <Layout
-  title="Proyectos | Patricio Céspedes"
-  description="Selección de proyectos de desarrollo de software, arte y gestión interdisciplinaria."
+  title="Proyectos y Casos de Estudio — Patricio Céspedes"
+  description="Proyectos de desarrollo Backend con Java 21 y Spring Boot (Sportmedics, Forte & Piano), microservicios, seguridad JWT, testing con JUnit 5 y proyectos de tecnología creativa."
 >
-  <div class="space-y-10">
-    <!-- Page Header -->
-    <header class="space-y-4 max-w-2xl reveal-hidden" data-reveal>
-      <h1
-        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50"
-      >
-        Proyectos
-      </h1>
-      <p
-        class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium"
-      >
-        Selección de proyectos de desarrollo de software, arte y gestión
-        interdisciplinaria.
-      </p>
-    </header>
+  <div class="space-y-16 sm:space-y-24">
+    <div class="space-y-10">
+      <!-- Page Header -->
+      <header class="space-y-4 max-w-3xl" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          Ingeniería de Software & Tecnología Creativa
+        </p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06]">
+          Proyectos
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+          Casos de estudio que abarcan plataformas con Java 21, Spring Boot, Spring Security (JWT) y microservicios, junto con desarrollo generativo, procesamiento de señales y sistemas físicos interactivos.
+        </p>
+      </header>
 
-    <!-- Projects Grid -->
-    <section
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      aria-label="Listado de proyectos"
-    >
-      {projects.map((project, index) => (
-        <div class="reveal-hidden h-full" data-reveal style={`transition-delay: ${Math.min(index * 100, 500)}ms`}>
-          <ProjectCard project={project} className="h-full" />
+      <!-- Accessible Filter Bar -->
+      <div
+        class="flex flex-wrap items-center gap-2 pb-4 border-b border-line"
+        role="toolbar"
+        aria-label="Filtrar proyectos por área técnica"
+        data-reveal
+      >
+        {
+          filterTabs.map((tab, idx) => (
+            <button
+              type="button"
+              data-filter-btn={tab.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'px-3.5 py-2 font-mono text-xs uppercase tracking-wider border transition-colors cursor-pointer inline-flex items-center gap-2',
+                idx === 0
+                  ? 'bg-ink text-canvas border-ink font-semibold'
+                  : 'bg-surface text-ink-secondary border-line hover:border-line-strong hover:text-ink',
+              ]}
+            >
+              <span>{tab.label}</span>
+              <span class="opacity-70">({tab.count})</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Symmetrical 2-Column Editorial Grid -->
+      <section aria-label="Listado de proyectos">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+          {
+            projects.map((project) => (
+              <div
+                class="h-full"
+                data-project-item
+                data-project-group={getFilterGroup(project.data.category)}
+                data-reveal
+              >
+                <ProjectCard project={project} headingLevel="h2" className="h-full" />
+              </div>
+            ))
+          }
         </div>
-      ))}
-    </section>
+      </section>
+    </div>
+
+    <ContactSection />
   </div>
 </Layout>
+
+<script>
+  const setupProjectFilters = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const items = document.querySelectorAll<HTMLElement>('[data-project-item]');
+    if (!buttons.length || !items.length) return;
+
+    const activeClasses = ['bg-ink', 'text-canvas', 'border-ink', 'font-semibold'];
+    const inactiveClasses = [
+      'bg-surface',
+      'text-ink-secondary',
+      'border-line',
+      'hover:border-line-strong',
+      'hover:text-ink',
+    ];
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.filterBound) return;
+      btn.dataset.filterBound = 'true';
+
+      btn.addEventListener('click', () => {
+        const targetGroup = btn.dataset.filterBtn || 'all';
+
+        buttons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            b.classList.remove(...inactiveClasses);
+            b.classList.add(...activeClasses);
+          } else {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          }
+        });
+
+        items.forEach((item) => {
+          const group = item.dataset.projectGroup;
+          const matches = targetGroup === 'all' || group === targetGroup;
+          item.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+  };
+
+  setupProjectFilters();
+  document.addEventListener('astro:page-load', setupProjectFilters);
+</script>

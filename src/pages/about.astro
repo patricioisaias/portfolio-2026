@@ -1,417 +1,225 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { siteConfig } from "../site.config";
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../site.config';
+import profileImg from '../assets/profile.png';
+import {
+  stackGroups,
+  experience,
+  education,
+  awards,
+  languages,
+  selectedProjectsChronology,
+} from '../data/profile';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SkillGroup from '../components/ui/SkillGroup.astro';
+import TimelineItem from '../components/ui/TimelineItem.astro';
+import ContactSection from '../components/ui/ContactSection.astro';
+import GithubIcon from '../components/icons/GithubIcon.astro';
+import LinkedinIcon from '../components/icons/LinkedinIcon.astro';
+import MailIcon from '../components/icons/MailIcon.astro';
 
-const stack = [
-  {
-    category: "Backend",
-    skills: ["Java", "Spring Boot", "REST APIs", "Python"],
-  },
-  {
-    category: "Cloud & DevOps",
-    skills: ["AWS", "Docker", "Linux", "Git / GitHub"],
-  },
-  {
-    category: "Bases de Datos",
-    skills: ["Oracle SQL/PLSQL", "MySQL", "PostgreSQL", "MongoDB"],
-  },
-  {
-    category: "Frontend (Complementario)",
-    skills: ["JavaScript", "React", "Astro", "Tailwind CSS"],
-  },
-];
-
-const experience = [
-  {
-    role: "Desarrollador Freelance",
-    company: "Generative Academy",
-    period: "Enero 2023 – Julio 2025",
-  },
-  {
-    role: "Director de Proyecto",
-    company: "VOLTHAUS",
-    period: "Marzo 2020 – Agosto 2022",
-  },
-  {
-    role: "Pasante - Técnico de Montaje",
-    company: "Museo de Arte Contemporáneo (MAC)",
-    period: "Septiembre 2019 – Diciembre 2019",
-  },
-  {
-    role: "Ayudante de Cátedra",
-    company: "Universidad de Chile",
-    period: "Marzo 2019 – Noviembre 2019",
-  },
-];
-
-const education = [
-  {
-    degree: "Analista Programador",
-    institution: "Duoc UC",
-    period: "2025 – Presente",
-  },
-  {
-    degree: "Licenciatura en Artes, mención Composición Musical",
-    institution: "Universidad de Chile",
-    period: "2014 – 2020",
-  },
-  {
-    degree: "Formación Artística, mención Interpretación en Piano",
-    institution: "Liceo Experimental Artístico",
-    period: "2008 – 2011",
-  },
-  {
-    degree: "Enseñanza Media",
-    institution: "Instituto Nacional José Miguel Carrera",
-    period: "2007 – 2012",
-  },
-];
-
-const awards = [
-  {
-    title: "Premio Azul a la Creatividad Estudiantil",
-    institution: "Universidad de Chile",
-    year: "2019",
-  },
-  {
-    title: "Premio al Mérito Artístico",
-    institution: "Instituto Nacional José Miguel Carrera",
-    year: "2009",
-  },
-];
-
-const languages = [
-  { name: "Español", level: "Nativo" },
-  { name: "Inglés", level: "B2 – Competencia profesional" },
-  { name: "Alemán", level: "A1 – Inicial" },
-];
-
-const selectedProjects = [
-  {
-    year: "2025",
-    items: [
-      {
-        name: "SportMedics Backend",
-        desc: "Sistema de microservicios y arquitectura cloud (AWS).",
-      },
-    ],
-  },
-  {
-    year: "2024",
-    items: [{ name: "ARAUCO", desc: "Proyecto de arte generativo." }],
-  },
-  {
-    year: "2023",
-    items: [
-      { name: "Generative Academy", desc: "Plataforma educativa en línea." },
-    ],
-  },
-  {
-    year: "2022",
-    items: [
-      { name: "Teppich", desc: "Proyecto de arte generativo." },
-      { name: "Madone Solitaire", desc: "Proyecto de arte generativo." },
-      { name: "Monochrome Sonatas", desc: "Serie fotográfica." },
-      { name: "Flores del Mal", desc: "Proyecto de arte generativo." },
-      { name: "SENBIOSIS", desc: "Obra interdisciplinaria." },
-    ],
-  },
-  {
-    year: "2021",
-    items: [
-      { name: "Extracciones", desc: "Serie fotográfica." },
-      { name: "Nexos", desc: "Concurso de música electrónica." },
-      { name: "IRRTUM", desc: "Procesador de audio." },
-    ],
-  },
-  {
-    year: "2020",
-    items: [
-      { name: "VOLTHAUS", desc: "Proyecto interdisciplinario." },
-      { name: "GAMA", desc: "Obra audiovisual." },
-      { name: "Pris", desc: "Obra de música de cámara." },
-    ],
-  },
-  {
-    year: "2019",
-    items: [
-      { name: "COLORADOR", desc: "Aplicación para Android." },
-      { name: "Pasarela Cosmos", desc: "Banda sonora." },
-      { name: "Zimoun", desc: "Pasantía artística." },
-    ],
-  },
-  {
-    year: "2018",
-    items: [
-      {
-        name: "Amazonas (Relatos Sintéticos)",
-        desc: "Obra de música electroacústica.",
-      },
-      { name: "3 Miniaturas", desc: "Obra para cuatro timbales." },
-      { name: "3 Estudios", desc: "Obra para piano solo." },
-      { name: "Trípticos", desc: "Exposición individual (Espacio Elefante)." },
-    ],
-  },
-  {
-    year: "2017",
-    items: [
-      {
-        name: "Retratos",
-        desc: "Exposición colectiva (Café Chincol, Barrio Bellas Artes).",
-      },
-      {
-        name: "Relatos del Puente",
-        desc: "Exposición individual (FAU, Universidad de Chile).",
-      },
-      {
-        name: "ESPINOLA 2017",
-        desc: "Registro fotográfico de backstage (Ñuñoa, Lastarria y Bellavista).",
-      },
-    ],
-  },
-  {
-    year: "2016",
-    items: [
-      {
-        name: "Ascenso",
-        desc: "Intervención artística (Facultad de Artes, Universidad de Chile).",
-      },
-      {
-        name: "REFLEX",
-        desc: "Obra para tres bailarines, contrabajo y electrónica (Centro GAM y Espacio Matta).",
-      },
-      {
-        name: "ESPINOLA Fashion Show",
-        desc: "Banda sonora (Facultad de Artes, Universidad de Chile).",
-      },
-      { name: "Nuestra Facultad", desc: "Serie fotográfica." },
-    ],
-  },
-  {
-    year: "2015",
-    items: [
-      {
-        name: "ESPINOLA Fashion Show",
-        desc: "Banda sonora y registro fotográfico (Barrio Lastarria).",
-      },
-      { name: "Lehaim", desc: "EP de música electrónica." },
-    ],
-  },
-  {
-    year: "2013",
-    items: [{ name: "Estación Común", desc: "EP de música instrumental." }],
-  },
-];
+const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
+const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
 ---
 
 <Layout
-  title="Sobre mí | Patricio Céspedes"
-  description="Analista Programador y Licenciado en Artes. Especializado en backend, microservicios, cloud y tecnologías creativas."
+  title="Sobre mí — Perfil y Trayectoria | Patricio Céspedes"
+  description="Perfil profesional de Patricio Céspedes: Desarrollador Backend Java, estudiante de Analista Programador en Duoc UC y Licenciado en Artes con Distinción Máxima (Universidad de Chile)."
 >
-  <div class="w-full max-w-6xl mx-auto space-y-20 sm:space-y-28">
-    <!-- Intro / Bio Header -->
-    <header class="space-y-8 reveal-hidden" data-reveal>
-      <h1
-        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50 leading-tight"
-      >
-        Patricio Céspedes<span class="text-accent">.</span>
-      </h1>
+  <div class="space-y-20 sm:space-y-28">
+    <!-- 1. Bio & Professional Profile Header -->
+    <header class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-reveal>
+      <div class="lg:col-span-8 space-y-6">
+        <div class="space-y-3">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+            {siteConfig.role} · {siteConfig.location}
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06]">
+            Sobre mí<span class="text-accent">.</span>
+          </h1>
+        </div>
 
-      <div
-        class="space-y-6 text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium max-w-3xl"
-      >
-        <p>
-          Soy estudiante de cuarto semestre de Analista Programador, con interés
-          en desarrollo backend y tecnologías cloud. Me motiva diseñar
-          soluciones escalables, aprender nuevas tecnologías y fortalecer
-          continuamente mis habilidades en desarrollo de software.
-        </p>
-        <p>
-          Antes de iniciar mi formación en informática, desarrollé una
-          trayectoria en el ámbito artístico, liderando proyectos
-          interdisciplinarios y ejerciendo docencia musical. Esta experiencia
-          fortaleció mis competencias en gestión de proyectos, trabajo
-          colaborativo y resolución creativa de problemas.
-        </p>
-        <p>
-          Actualmente busco integrarme a un equipo donde pueda desarrollarme
-          profesionalmente, aportando una perspectiva técnico-creativa en el
-          desarrollo de productos y soluciones tecnológicas.
-        </p>
+        <div class="space-y-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-3xl">
+          <p>
+            Soy estudiante de <strong>Analista Programador en Duoc UC</strong> (2025 – 2027), enfocado en desarrollo Backend con <strong>Java 21 y Spring Boot</strong>. Cuento con experiencia práctica diseñando APIs REST con <strong>Spring Security (JWT)</strong>, arquitecturas de microservicios (API Gateway, Eureka), acceso a datos con Spring Data JPA / Hibernate sobre bases relacionales y pruebas automatizadas con <strong>JUnit 5 y Mockito</strong>.
+          </p>
+          <p>
+            Entre 2023 y 2025 fundé y gestioné <strong>Generative Academy</strong>, academia online donde formé a más de 25 estudiantes en lógica de programación y desarrollo interactivo con JavaScript y p5.js, además de administrar su operación web y personalizar tiendas e-commerce en Shopify.
+          </p>
+          <p>
+            Previamente obtuve la <strong>Licenciatura en Artes con Distinción máxima (6,2) en la Universidad de Chile</strong> y dirigí equipos interdisciplinarios de siete integrantes en proyectos tecnológicos financiados (<em>VOLTHAUS</em>, Premio Azul). Hoy busco mi <strong>práctica profesional 2027</strong> para aportar rigor técnico, comunicación clara y autonomía en un equipo de ingeniería.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <Button href={`mailto:${siteConfig.email}`} variant="primary" size="md">
+            <MailIcon className="w-4 h-4" />
+            <span>Escribir correo</span>
+          </Button>
+          {
+            linkedin && (
+              <Button href={linkedin.href} variant="secondary" size="md" external>
+                <LinkedinIcon className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </Button>
+            )
+          }
+          {
+            github && (
+              <Button href={github.href} variant="secondary" size="md" external>
+                <GithubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+              </Button>
+            )
+          }
+        </div>
       </div>
 
-      <!-- Quick Action Buttons -->
-      <div class="flex flex-wrap items-center gap-4 pt-4">
-        <a
-          href="https://linkedin.com/in/patricioisaias"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold rounded-none bg-neutral-950 text-white dark:bg-neutral-50 dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-none font-mono tracking-widest uppercase"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-            ></path>
-          </svg>
-          Conectar en LinkedIn
-        </a>
-        <a
-          href="https://github.com/patricioisaias"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold rounded-none border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#111] transition-colors font-mono tracking-widest uppercase"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-            ></path>
-          </svg>
-          GitHub
-        </a>
-      </div>
+      <!-- Portrait & Key Facts Card -->
+      <aside class="lg:col-span-4 bg-surface border border-line overflow-hidden" aria-label="Resumen de perfil">
+        <div class="aspect-[4/3] sm:aspect-square overflow-hidden bg-subtle border-b border-line">
+          <Image
+            src={profileImg}
+            alt="Retrato de Patricio Céspedes"
+            class="w-full h-full object-cover"
+            widths={[360, 560]}
+            sizes="(max-width: 1024px) 100vw, 360px"
+            loading="eager"
+            data-no-zoom
+          />
+        </div>
+        <dl class="p-5 space-y-3 text-xs font-mono">
+          <div class="flex items-baseline justify-between gap-2 pb-2.5 border-b border-line">
+            <dt class="text-ink-muted uppercase tracking-wider">Especialidad</dt>
+            <dd class="text-ink font-semibold">Backend Java · Spring</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 pb-2.5 border-b border-line">
+            <dt class="text-ink-muted uppercase tracking-wider">Ubicación</dt>
+            <dd class="text-ink font-semibold">{siteConfig.location}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 pb-2.5 border-b border-line">
+            <dt class="text-ink-muted uppercase tracking-wider">Inglés</dt>
+            <dd class="text-ink font-semibold">B2 (Intermedio alto)</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 pb-2.5 border-b border-line">
+            <dt class="text-ink-muted uppercase tracking-wider">Correo</dt>
+            <dd class="text-ink font-semibold truncate">
+              <a href={`mailto:${siteConfig.email}`} class="hover:text-accent transition-colors">
+                {siteConfig.email}
+              </a>
+            </dd>
+          </div>
+          <div class="pt-1">
+            <Badge variant="status" pulse className="w-full justify-center">
+              Práctica profesional 2027
+            </Badge>
+          </div>
+        </dl>
+      </aside>
     </header>
 
-    <!-- Stack Tecnológico -->
-    <section class="space-y-8 reveal-hidden" data-reveal>
-      <h2
-        class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-      >
-        Stack tecnológico
-      </h2>
+    <!-- 2. Stack Tecnológico -->
+    <section class="space-y-8" data-reveal>
+      <SectionHeader
+        index="01"
+        eyebrow="Habilidades Técnicas"
+        title="Stack tecnológico"
+        description="Lenguajes, ecosistema Spring, bases de datos, testing automatizado, cloud y herramientas de desarrollo."
+      />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-        {
-          stack.map((group, index) => (
-            <div class="p-6 rounded-none bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 space-y-4 hover:-translate-y-1 transition-transform duration-500" style={`transition-delay: ${index * 100}ms`}>
-              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
-                {group.category}
-              </h3>
-              <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                {group.skills.map((skill) => (
-                  <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent select-none opacity-80" />
-                    <span class="font-medium">{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {stackGroups.map((group) => <SkillGroup group={group} />)}
       </div>
     </section>
 
-    <!-- Grid para Experiencia y Formación -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 reveal-hidden" data-reveal>
-      
-      <!-- Experiencia -->
-      <section class="space-y-8">
-        <h2
-          class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-        >
-          Experiencia
-        </h2>
-
+    <!-- 3. Experiencia y Formación -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10" data-reveal>
+      <section class="space-y-6">
+        <SectionHeader
+          index="02"
+          eyebrow="Trayectoria"
+          title="Experiencia profesional"
+        />
         <div class="space-y-4">
           {
             experience.map((item) => (
-              <div class="p-5 rounded-none bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
-                <div>
-                  <h3 class="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                    {item.company}
-                  </h3>
-                  <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                    {item.role}
-                  </span>
-                </div>
-                <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-400 whitespace-nowrap bg-neutral-100 dark:bg-neutral-900 px-2 py-1 rounded-none border border-neutral-200 dark:border-neutral-800">
-                  {item.period}
-                </span>
-              </div>
+              <TimelineItem
+                title={item.company}
+                subtitle={item.role}
+                period={item.period}
+                description={item.description}
+                href={item.href}
+              />
             ))
           }
         </div>
       </section>
 
-      <!-- Formación -->
-      <section class="space-y-8">
-        <h2
-          class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-        >
-          Formación
-        </h2>
-
+      <section class="space-y-6">
+        <SectionHeader
+          index="03"
+          eyebrow="Academia"
+          title="Formación académica"
+        />
         <div class="space-y-4">
           {
             education.map((item) => (
-              <div class="p-5 rounded-none bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
-                <div>
-                  <h3 class="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                    {item.institution}
-                  </h3>
-                  <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400 max-w-[250px] leading-snug">
-                    {item.degree}
-                  </p>
-                </div>
-                <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-400 whitespace-nowrap bg-neutral-100 dark:bg-neutral-900 px-2 py-1 rounded-none border border-neutral-200 dark:border-neutral-800">
-                  {item.period}
-                </span>
-              </div>
+              <TimelineItem
+                title={item.institution}
+                subtitle={item.degree}
+                period={item.period}
+                description={item.highlight}
+              />
             ))
           }
         </div>
       </section>
     </div>
 
-    <!-- Reconocimientos e Idiomas -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 reveal-hidden" data-reveal>
-      
-      <!-- Reconocimientos -->
-      <section class="space-y-8">
-        <h2
-          class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-        >
-          Reconocimientos
-        </h2>
-
+    <!-- 4. Reconocimientos e Idiomas -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10" data-reveal>
+      <section class="space-y-6">
+        <SectionHeader
+          index="04"
+          eyebrow="Distinciones"
+          title="Reconocimientos"
+        />
         <div class="space-y-4">
           {
             awards.map((item) => (
-              <div class="p-5 rounded-none bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
-                <div>
-                  <h3 class="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                    {item.title}
-                  </h3>
-                  <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                    {item.institution}
-                  </p>
-                </div>
-                <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-400 whitespace-nowrap bg-neutral-100 dark:bg-neutral-900 px-2 py-1 rounded-none border border-neutral-200 dark:border-neutral-800">
-                  {item.year}
-                </span>
-              </div>
+              <TimelineItem
+                title={item.title}
+                subtitle={item.institution}
+                period={item.year}
+                description={item.context}
+              />
             ))
           }
         </div>
       </section>
 
-      <!-- Idiomas -->
-      <section class="space-y-8">
-        <h2
-          class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-        >
-          Idiomas
-        </h2>
-
+      <section class="space-y-6">
+        <SectionHeader
+          index="05"
+          eyebrow="Comunicación"
+          title="Idiomas"
+        />
         <div class="space-y-4">
           {
             languages.map((item) => (
-              <div class="p-5 rounded-none bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-4 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
-                <span class="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                  {item.name}
-                </span>
-                <span class="text-xs sm:text-sm font-mono text-neutral-500 dark:text-neutral-400">
+              <div class="p-5 bg-surface border border-line flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs font-bold px-2 py-1 bg-subtle border border-line text-accent">
+                    {item.code}
+                  </span>
+                  <span class="text-base font-semibold text-ink">
+                    {item.name}
+                  </span>
+                </div>
+                <span class="text-xs sm:text-sm font-mono text-ink-secondary">
                   {item.level}
                 </span>
               </div>
@@ -421,97 +229,68 @@ const selectedProjects = [
       </section>
     </div>
 
-    <!-- Playlist de Spotify -->
-    <section class="space-y-8 reveal-hidden" data-reveal>
-      <h2
-        class="text-2xl lg:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4"
-      >
-        Mi playlist
-      </h2>
-
-      <div
-        class="overflow-hidden rounded-sm border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#111]"
-      >
-        <iframe
-          data-testid="embed-iframe"
-          style="border-radius:1px"
-          src="https://open.spotify.com/embed/playlist/08U3jDJnjzT7JKilX4TGr8?utm_source=generator&theme=0&si=a8f520cb962f45bc"
-          width="100%"
-          height="600"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"></iframe>
-      </div>
-    </section>
-
-    <!-- Proyectos seleccionados (Desplegable) -->
-    <section class="reveal-hidden" data-reveal>
-      <details
-        class="group rounded-sm bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 transition-all duration-300 ease-out hover:border-neutral-400 dark:hover:border-neutral-600"
-      >
-        <summary
-          class="flex items-center justify-between cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden"
-        >
+    <!-- 5. Cronología completa de proyectos y obras (2013 - 2026) -->
+    <section data-reveal>
+      <details class="group bg-surface border border-line p-6 sm:p-8 transition-colors hover:border-line-strong">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
           <div class="space-y-2">
-            <h2
-              class="text-2xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50 flex flex-wrap items-center gap-3"
-            >
-              <span>Proyectos seleccionados</span>
-              <span
-                class="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-400 px-3 py-1 rounded-none border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900"
-              >
-                2013 – 2026
-              </span>
-            </h2>
-            <p
-              class="text-sm text-neutral-500 dark:text-neutral-400 font-medium"
-            >
-              Haz clic para desplegar la cronología completa de proyectos y
-              obras.
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">
+                Archivo cronológico de proyectos y obras
+              </h2>
+              <Badge variant="neutral">2013 – 2026</Badge>
+            </div>
+            <p class="text-sm text-ink-muted">
+              Despliega el registro histórico completo de desarrollo de software, arte generativo, fotografía y composición.
             </p>
           </div>
-          <div
-            class="p-3 rounded-full bg-neutral-100 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-neutral-100 group-hover:bg-neutral-200 dark:group-hover:bg-neutral-800 transition-colors"
+          <span
+            class="p-2.5 bg-subtle border border-line text-ink-secondary group-hover:text-ink transition-colors shrink-0"
+            aria-hidden="true"
           >
             <svg
-              class="w-5 h-5 group-open:rotate-180 transition-transform duration-300 ease-out"
+              class="w-4 h-4 group-open:rotate-180 transition-transform duration-200"
               fill="none"
               viewBox="0 0 24 24"
-              stroke-width="2.5"
+              stroke-width="2"
               stroke="currentColor"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
-          </div>
+          </span>
         </summary>
 
-        <div
-          class="pt-10 space-y-10 border-t border-neutral-200/60 dark:border-neutral-800/60 mt-8"
-        >
+        <div class="pt-8 mt-8 border-t border-line space-y-8">
           {
-            selectedProjects.map((group) => (
-              <div class="space-y-4">
-                <div class="flex items-center gap-4">
-                  <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-900 dark:text-neutral-100 px-2 py-1 rounded-none border border-neutral-200 dark:border-neutral-800 bg-neutral-100/80 dark:bg-neutral-900">
+            selectedProjectsChronology.map((group) => (
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+                <div class="md:col-span-2">
+                  <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-accent px-2.5 py-1 bg-subtle border border-line">
                     {group.year}
                   </span>
-                  <div class="h-px flex-1 bg-neutral-200/60 dark:bg-neutral-800/60" />
                 </div>
-
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-1">
+                <ul class="md:col-span-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {group.items.map((item) => (
-                    <li class="flex items-start gap-3 py-2 text-neutral-700 dark:text-neutral-300">
-                      <span class="w-1.5 h-1.5 mt-2 rounded-full bg-accent dark:bg-accent select-none opacity-50 shrink-0" />
-                      <div>
-                        <span class="font-semibold text-neutral-950 dark:text-neutral-50 block">
-                          {item.name}
-                        </span>
-                        <span class="text-neutral-500 dark:text-neutral-400 text-sm block mt-0.5">
+                    <li class="p-3.5 bg-canvas border border-line flex flex-col justify-between gap-2">
+                      <div class="space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              class="font-semibold text-sm text-ink hover:text-accent underline decoration-line-strong underline-offset-4 hover:decoration-accent transition-colors"
+                            >
+                              {item.name} →
+                            </a>
+                          ) : (
+                            <span class="font-semibold text-sm text-ink">{item.name}</span>
+                          )}
+                          <span class="font-mono text-[11px] text-ink-muted shrink-0">
+                            {item.domain}
+                          </span>
+                        </div>
+                        <p class="text-xs text-ink-secondary leading-relaxed">
                           {item.desc}
-                        </span>
+                        </p>
                       </div>
                     </li>
                   ))}
@@ -522,5 +301,31 @@ const selectedProjects = [
         </div>
       </details>
     </section>
+
+    <!-- 6. Dimensión Musical / Spotify Playlist (Compact & Accessible) -->
+    <section class="space-y-6" data-reveal>
+      <SectionHeader
+        index="06"
+        eyebrow="Cultura & Escucha"
+        title="Selección musical"
+        description="Una ventana a las referencias sonoras que acompañan mis sesiones de programación y diseño."
+      />
+
+      <div class="overflow-hidden border border-line bg-surface">
+        <iframe
+          title="Playlist personal de Patricio Céspedes en Spotify"
+          src="https://open.spotify.com/embed/playlist/08U3jDJnjzT7JKilX4TGr8?utm_source=generator&theme=0"
+          width="100%"
+          height="352"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          class="block border-0"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 7. Contact CTA -->
+    <ContactSection />
   </div>
 </Layout>

@@ -3,90 +3,167 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { formatDate } from '../utils/date';
 import BaseCard from './ui/BaseCard.astro';
+import Badge from './ui/Badge.astro';
 import GithubIcon from './icons/GithubIcon.astro';
 import ExternalLinkIcon from './icons/ExternalLinkIcon.astro';
 
 export interface Props {
-  project: CollectionEntry<"projects">;
+  project: CollectionEntry<'projects'>;
+  featuredLayout?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  className?: string;
 }
 
-const { project } = Astro.props;
-const { title, description, pubDate, category, links, coverImage, coverAlt } =
-  project.data;
+const {
+  project,
+  featuredLayout = false,
+  headingLevel = 'h3',
+  className = '',
+} = Astro.props;
+
+const {
+  title,
+  description,
+  pubDate,
+  category,
+  tags = [],
+  links = {},
+  coverImage,
+  coverAlt,
+} = project.data;
+
+const Heading = headingLevel;
+const visibleTags = featuredLayout ? tags.slice(0, 6) : tags.slice(0, 4);
+const remainingTags = tags.length - visibleTags.length;
+const liveUrl = links.live ?? links.demo;
 ---
 
-<BaseCard>
-  <!-- Edge-to-edge Cover Image -->
+<BaseCard
+  className={`${featuredLayout ? 'lg:grid lg:grid-cols-12' : ''} ${className}`.trim()}
+>
   {
     coverImage && (
-      <div class="overflow-hidden aspect-[16/10] w-full bg-neutral-100 dark:bg-neutral-800 border-b border-neutral-200/40 dark:border-neutral-800/40">
+      <div
+        class:list={[
+          'overflow-hidden bg-subtle border-line',
+          featuredLayout
+            ? 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-full border-b lg:border-b-0 lg:border-r'
+            : 'aspect-[16/10] w-full border-b',
+        ]}
+      >
         <Image
           src={coverImage}
           alt={coverAlt || title}
-          class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           loading="lazy"
-          widths={[360, 600, 800]}
-          sizes="(max-width: 768px) 100vw, 380px"
+          decoding="async"
+          widths={featuredLayout ? [480, 768, 1024] : [380, 600, 820]}
+          sizes={
+            featuredLayout
+              ? '(max-width: 1024px) 100vw, 560px'
+              : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px'
+          }
         />
       </div>
     )
   }
 
-  <div class="flex flex-col flex-1 p-6">
-    <div class="space-y-4 flex-1">
+  <div
+    class:list={[
+      'flex flex-col justify-between flex-1 p-6',
+      featuredLayout && 'lg:col-span-6 sm:p-8',
+    ]}
+  >
+    <div class="space-y-4">
       <!-- Category & Date -->
-      <div class="flex items-center justify-between text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 dark:text-neutral-500 border-b border-neutral-200/40 dark:border-neutral-800/40 pb-3">
-        <span>{category}</span>
-        <time datetime={pubDate.toISOString()}>
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-line text-xs font-mono">
+        <span class="font-semibold uppercase tracking-wider text-accent">
+          {category}
+        </span>
+        <time datetime={pubDate.toISOString()} class="text-ink-muted">
           {formatDate(pubDate)}
         </time>
       </div>
 
-      <!-- Title & Description -->
+      <!-- Title & Summary -->
       <div class="space-y-2">
-        <h3 class="text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-100 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
-          <a href={`/projects/${project.id}`} class="focus:outline-none">
+        <Heading
+          class:list={[
+            'font-bold tracking-tight text-ink group-hover:text-accent transition-colors',
+            featuredLayout ? 'text-2xl sm:text-3xl' : 'text-xl',
+          ]}
+        >
+          <a href={`/projects/${project.id}`} class="focus-visible:outline-none">
             <span class="absolute inset-0 z-0" aria-hidden="true"></span>
             {title}
           </a>
-        </h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+        </Heading>
+        <p
+          class:list={[
+            'text-sm sm:text-base text-ink-secondary leading-relaxed',
+            featuredLayout ? 'line-clamp-3' : 'line-clamp-2',
+          ]}
+        >
           {description}
         </p>
       </div>
+
+      <!-- Stack Tags -->
+      {
+        visibleTags.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5 pt-1" aria-label={`Tecnologías de ${title}`}>
+            {visibleTags.map((tag) => (
+              <li>
+                <Badge variant="tech">{tag}</Badge>
+              </li>
+            ))}
+            {remainingTags > 0 && (
+              <li>
+                <Badge variant="tech">+{remainingTags}</Badge>
+              </li>
+            )}
+          </ul>
+        )
+      }
     </div>
 
-    <!-- External Links (if any) -->
-    {
-      (links.github || links.live) && (
-        <div class="pt-5 mt-5 border-t border-neutral-200/50 dark:border-neutral-800/50 flex items-center justify-end gap-4 z-10 text-neutral-500 dark:text-neutral-400">
-          {links.github && (
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-neutral-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-sm font-medium"
-              aria-label={`Ver repositorio de ${title} en GitHub`}
-            >
-              <GithubIcon />
-              GitHub
-            </a>
-          )}
+    <!-- Card Footer Actions -->
+    <div class="pt-4 mt-6 border-t border-line flex items-center justify-between gap-4 text-xs font-mono">
+      <span class="font-semibold uppercase tracking-wider text-ink inline-flex items-center gap-1.5 group-hover:text-accent transition-colors">
+        <span>Ver caso de estudio</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+      </span>
 
-          {links.live && (
-            <a
-              href={links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-neutral-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-sm font-medium"
-              aria-label={`Ver demo en vivo de ${title}`}
-            >
-              <ExternalLinkIcon />
-              Demo
-            </a>
-          )}
-        </div>
-      )
-    }
+      {
+        (links.github || liveUrl) && (
+          <div class="relative z-10 flex items-center gap-3 text-ink-muted">
+            {links.github && (
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2 py-1 border border-line bg-subtle/60 hover:border-line-strong hover:text-ink transition-colors"
+                aria-label={`Ver código fuente de ${title} en GitHub`}
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>Código</span>
+              </a>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2 py-1 border border-line bg-subtle/60 hover:border-line-strong hover:text-ink transition-colors"
+                aria-label={`Abrir demo de ${title}`}
+              >
+                <ExternalLinkIcon className="w-3.5 h-3.5" />
+                <span>Demo</span>
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
   </div>
 </BaseCard>

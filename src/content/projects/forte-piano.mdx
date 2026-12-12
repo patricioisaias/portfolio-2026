@@ -1,0 +1,49 @@
+---
+title: "Forte & Piano — Plataforma E-Commerce"
+description: "Arquitectura backend de cuatro microservicios en Spring Boot para comercio electrónico musical, con seguridad JWT compartida, API Gateway, Eureka y documentación OpenAPI/Swagger."
+pubDate: 2025-11-20
+category: "Microservicios"
+tags: ["Java 21", "Spring Boot", "Microservicios", "Spring Security (JWT)", "API Gateway", "Eureka", "OpenAPI / Swagger"]
+featured: true
+links:
+  github: "https://github.com/patricioisaias"
+coverImage: "../../assets/projects/forte-piano/architecture-cover.png"
+coverAlt: "Arquitectura de cuatro microservicios de Forte & Piano con API Gateway, Eureka, JWT y OpenAPI"
+---
+
+import Photo from '../../components/Photo.astro';
+import archImg from '../../assets/projects/forte-piano/architecture-cover.png';
+
+## Contexto y alcance
+
+**Forte & Piano** es una plataforma backend de comercio electrónico diseñada bajo una **arquitectura de microservicios** para desacoplar los flujos esenciales de una tienda especializada: administración de cuentas, exploración de inventario, procesamiento de órdenes y publicación editorial.
+
+Como **Desarrollador Backend**, diseñé e implementé la topología distribuida, los mecanismos transversales de seguridad y los contratos formales de comunicación entre servicios.
+
+<div class="my-8">
+  <Photo
+    src={archImg}
+    alt="Arquitectura de microservicios de Forte & Piano: API Gateway, Eureka Server, seguridad JWT compartida y 4 servicios de dominio documentados con OpenAPI"
+    caption="Topología de microservicios de Forte & Piano (haz clic para ampliar)."
+  />
+</div>
+
+## Arquitectura de microservicios
+
+El ecosistema se organiza en cuatro servicios de dominio independientes junto con componentes de infraestructura de **Spring Cloud**:
+
+- **4 microservicios con responsabilidades acotadas:**
+  - **Usuarios:** Gestión de cuentas, perfiles, credenciales y emisión/validación de roles.
+  - **Catálogo:** Administración de productos, categorías, atributos técnicos y disponibilidad.
+  - **Ventas:** Flujo transaccional de órdenes de compra y estados de pedido.
+  - **Contenido:** Gestión de recursos informativos y material editorial asociado al catálogo.
+- **Punto de entrada único (`API Gateway`) y descubrimiento (`Eureka`):** Todas las solicitudes externas ingresan a través del API Gateway, que resuelve dinámicamente la ubicación de cada servicio registrado en **Eureka Server**.
+- **Seguridad JWT compartida:** Esquema de autenticación y propagación de identidad stateless mediante tokens **JWT**, permitiendo verificar permisos de forma consistente a través de los cuatro microservicios sin acoplar sesiones en memoria.
+
+## Calidad de APIs y mantenibilidad
+
+Para garantizar contratos predecibles hacia el frontend y facilitar las pruebas de integración con **Postman**:
+
+- **Validaciones de entrada:** Aplicación sistemática de reglas de validación sobre DTOs antes de ejecutar lógica de dominio o persistencia.
+- **Manejo centralizado de excepciones:** Respuestas HTTP estandarizadas ante errores de validación, recursos inexistentes o accesos no autorizados.
+- **Documentación viva con `Swagger / OpenAPI`:** Exposición de especificaciones interactivas por servicio para inspeccionar esquemas, parámetros, códigos de estado y requerimientos de autenticación.

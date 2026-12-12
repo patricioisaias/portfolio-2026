@@ -13,56 +13,94 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
   title = siteConfig.title,
   description = siteConfig.description,
   image = '/og-image.png',
+  imageAlt = title,
+  type = 'website',
+  publishedTime,
+  structuredData = [],
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL(siteConfig.url);
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const imageURL = new URL(image, siteUrl);
 
+const baseGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Person',
+    '@id': `${siteConfig.url}/#person`,
+    name: siteConfig.author,
+    alternateName: siteConfig.fullName,
+    url: siteConfig.url,
+    email: `mailto:${siteConfig.email}`,
+    jobTitle: siteConfig.role,
+    description: siteConfig.description,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Santiago',
+      addressCountry: 'CL',
+    },
+    knowsAbout: [
+      'Java 21',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'Spring Data JPA',
+      'Hibernate',
+      'Microservices',
+      'REST APIs',
+      'JUnit 5',
+      'Mockito',
+      'OpenAPI / Swagger',
+      'MySQL',
+      'Oracle Database',
+      'MongoDB',
+      'AWS',
+      'Docker',
+      'React',
+    ],
+    sameAs: siteConfig.socialLinks.map((s) => s.href),
+    alumniOf: [
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Duoc UC',
+      },
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Universidad de Chile',
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.author,
+    description: siteConfig.description,
+    inLanguage: 'es-CL',
+    publisher: {
+      '@id': `${siteConfig.url}/#person`,
+    },
+  },
+  ...structuredData,
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${siteConfig.url}/#person`,
-      name: siteConfig.author,
-      url: siteConfig.url,
-      jobTitle: 'Analista Programador & Creative Technologist',
-      description: siteConfig.description,
-      sameAs: siteConfig.socialLinks.map((s) => s.href),
-      alumniOf: [
-        {
-          '@type': 'EducationalOrganization',
-          name: 'Duoc UC',
-        },
-        {
-          '@type': 'EducationalOrganization',
-          name: 'Universidad de Chile',
-        },
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.title,
-      description: siteConfig.description,
-      publisher: {
-        '@id': `${siteConfig.url}/#person`,
-      },
-    },
-  ],
+  '@graph': baseGraph,
 };
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -71,27 +109,32 @@ const jsonLd = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={canonicalURL.href} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content={siteConfig.author} />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
 
-    <!-- Open Graph / Facebook / LinkedIn / WhatsApp / Discord -->
-    <meta property="og:type" content="website" />
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteConfig.author} />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL.href} />
     <meta property="og:image:secure_url" content={imageURL.href} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="es_CL" />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -99,35 +142,52 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL.href} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Anti-FOUC Theme Script -->
+    <!-- Anti-FOUC Theme & Progressive Reveal Init -->
     <script is:inline>
-      const setDarkMode = () => {
-        const theme = (() => {
-          if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-            return localStorage.getItem('theme');
-          }
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        })();
+      const applyThemeAndMotion = () => {
+        const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
         }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-ready');
+        }
       };
-      setDarkMode();
-      document.addEventListener('astro:after-swap', setDarkMode);
+
+      applyThemeAndMotion();
+      document.addEventListener('astro:after-swap', applyThemeAndMotion);
     </script>
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col antialiased selection:bg-accent/20 dark:selection:bg-accent/30 selection:text-accent">
+  <body
+    class="min-h-screen flex flex-col antialiased selection:bg-accent/20 selection:text-ink"
+  >
+    <!-- Skip to Main Content (WCAG 2.4.1) -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-ink focus:text-canvas focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
+    >
+      Saltar al contenido principal
+    </a>
+
     <Navbar />
-    
-    <main class="flex-1 w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-16 lg:py-20 pb-24 md:pb-16 transition-all duration-300">
+
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="flex-1 container-editorial py-10 sm:py-14 lg:py-20 pb-28 md:pb-20 focus:outline-none"
+    >
       <slot />
     </main>
 
@@ -136,29 +196,48 @@ const jsonLd = {
     <ImageZoom />
 
     <script>
+      let revealObserver: IntersectionObserver | null = null;
+
       const setupReveal = () => {
-        const observerOptions = {
-          root: null,
-          rootMargin: '0px',
-          threshold: 0.15
-        };
+        if (revealObserver) {
+          revealObserver.disconnect();
+        }
 
-        const observer = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, observerOptions);
+        const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!elements.length) return;
 
-        document.querySelectorAll('[data-reveal]').forEach((el) => {
-          observer.observe(el);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          elements.forEach((el) => el.classList.add('reveal-visible'));
+          return;
+        }
+
+        revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            root: null,
+            rootMargin: '0px 0px -24px 0px',
+            threshold: 0.01,
+          }
+        );
+
+        elements.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('reveal-visible');
+          } else {
+            revealObserver?.observe(el);
+          }
         });
       };
 
       setupReveal();
-      document.addEventListener('astro:after-swap', setupReveal);
       document.addEventListener('astro:page-load', setupReveal);
     </script>
   </body>

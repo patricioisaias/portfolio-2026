@@ -1,0 +1,47 @@
+---
+export interface Props {
+  index?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  className?: string;
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  description,
+  className = '',
+} = Astro.props;
+---
+
+<div
+  class={`flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-line ${className}`.trim()}
+>
+  <div class="space-y-2 max-w-2xl">
+    {
+      (index || eyebrow) && (
+        <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-muted">
+          {index && <span class="text-accent font-bold">{index}</span>}
+          {index && eyebrow && <span aria-hidden="true">/</span>}
+          {eyebrow && <span>{eyebrow}</span>}
+        </div>
+      )
+    }
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+      {title}
+    </h2>
+    {
+      description && (
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+          {description}
+        </p>
+      )
+    }
+  </div>
+
+  <div class="shrink-0 empty:hidden">
+    <slot name="action" />
+  </div>
+</div>

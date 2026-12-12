@@ -1,42 +1,41 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import PhotoCard from "../../components/PhotoCard.astro";
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
 
-const photos = (await getCollection("photography")).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+const photos = (await getCollection('photography')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
 <Layout
-  title="Fotografía | Patricio Céspedes"
-  description="Retratos, arquitectura, vida urbana y registro de artes escénicas."
+  title="Fotografía — Series Visuales | Patricio Céspedes"
+  description="Series fotográficas de Patricio Céspedes: fotografía documental en blanco y negro, arquitectura urbana, retratos y registro escénico en Chile."
 >
-  <div class="space-y-10">
-    <!-- Page Header -->
-    <header class="space-y-4 max-w-2xl reveal-hidden" data-reveal>
-      <h1
-        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-950 dark:text-neutral-50"
-      >
+  <div class="space-y-12">
+    <header class="space-y-4 max-w-2xl" data-reveal>
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+        Práctica Visual & Documental
+      </p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06]">
         Fotografía
       </h1>
-      <p
-        class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium"
-      >
-        Retratos, arquitectura, vida urbana y registro de artes escénicas.
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+        Series de observación urbana, composición geométrica, retratos y registro de artes escénicas desarrolladas en Chile.
       </p>
     </header>
 
-    <!-- Photography Grid -->
     <section
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      aria-label="Listado de fotografías"
+      aria-label="Series fotográficas"
     >
-      {photos.map((photo, index) => (
-        <div class="reveal-hidden h-full" data-reveal style={`transition-delay: ${Math.min(index * 100, 500)}ms`}>
-          <PhotoCard photo={photo} className="h-full" />
-        </div>
-      ))}
+      {
+        photos.map((photo) => (
+          <div class="h-full" data-reveal>
+            <PhotoCard photo={photo} headingLevel="h2" className="h-full" />
+          </div>
+        ))
+      }
     </section>
   </div>
 </Layout>

@@ -5,88 +5,89 @@
 <!-- Lightbox / Carousel Modal -->
 <div
   id="image-zoom-modal"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-neutral-950/90 backdrop-blur-md opacity-0 transition-opacity duration-200 select-none"
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-neutral-950/95 backdrop-blur-md opacity-0 transition-opacity duration-200 select-none"
   role="dialog"
   aria-modal="true"
-  aria-label="Visor de imágenes ampliada y carrusel"
+  aria-label="Visor de imágenes ampliadas"
 >
   <!-- Top Bar Controls -->
-  <header class="absolute top-0 inset-x-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 bg-gradient-to-b from-neutral-950/80 via-neutral-950/40 to-transparent pointer-events-auto">
-    <!-- Image Counter / Status -->
-    <div class="flex items-center gap-3 text-xs sm:text-sm font-mono text-neutral-300">
-      <span id="image-zoom-counter" class="px-2.5 py-1 rounded bg-neutral-900/80 border border-neutral-700/60 backdrop-blur-sm">
+  <header class="absolute top-0 inset-x-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 bg-gradient-to-b from-neutral-950/90 via-neutral-950/50 to-transparent pointer-events-auto">
+    <div class="flex items-center gap-2.5 text-xs font-mono text-neutral-300">
+      <span
+        id="image-zoom-counter"
+        class="px-2.5 py-1 bg-neutral-900 border border-neutral-700"
+        aria-live="polite"
+      >
         1 / 1
       </span>
-      <span id="image-zoom-level" class="hidden sm:inline-block px-2 py-0.5 text-[11px] rounded bg-neutral-900/60 text-neutral-400 border border-neutral-800">
+      <span
+        id="image-zoom-level"
+        class="hidden sm:inline-block px-2 py-1 text-xs bg-neutral-900/80 text-neutral-400 border border-neutral-800"
+      >
         100%
       </span>
     </div>
 
-    <!-- Zoom & Action Controls -->
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- Zoom Out -->
+    <div class="flex items-center gap-1.5">
       <button
         id="image-zoom-out-btn"
         type="button"
-        class="p-2 sm:p-2.5 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700/60 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-40 disabled:cursor-not-allowed"
+        class="p-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         aria-label="Reducir zoom"
         title="Reducir zoom (-)"
       >
-        <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15" />
         </svg>
       </button>
 
-      <!-- Zoom In -->
       <button
         id="image-zoom-in-btn"
         type="button"
-        class="p-2 sm:p-2.5 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700/60 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-40 disabled:cursor-not-allowed"
+        class="p-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         aria-label="Aumentar zoom"
         title="Aumentar zoom (+)"
       >
-        <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
         </svg>
       </button>
 
-      <!-- Reset Zoom -->
       <button
         id="image-zoom-reset-btn"
         type="button"
-        class="p-2 sm:p-2.5 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700/60 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/40"
+        class="p-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors cursor-pointer"
         aria-label="Restablecer tamaño"
         title="Restablecer tamaño (0)"
       >
-        <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25" />
         </svg>
       </button>
 
-      <!-- Close Modal -->
       <button
         id="image-zoom-close"
         type="button"
-        class="p-2 sm:p-2.5 ml-1 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700/60 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/40"
+        class="p-2.5 ml-1 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors cursor-pointer"
         aria-label="Cerrar visor"
         title="Cerrar (Esc)"
       >
-        <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Navigation Previous Button -->
+  <!-- Navigation Previous Button (accessible on mobile & desktop) -->
   <button
     id="image-zoom-prev"
     type="button"
-    class="hidden md:flex absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 p-3 sm:p-3.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700/60 backdrop-blur-md transition-all duration-150 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/40 shadow-xl"
-    aria-label="Foto anterior"
-    title="Foto anterior (←)"
+    class="flex absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 p-2.5 sm:p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
+    aria-label="Imagen anterior"
+    title="Imagen anterior (←)"
   >
-    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
     </svg>
   </button>
@@ -95,11 +96,11 @@
   <button
     id="image-zoom-next"
     type="button"
-    class="hidden md:flex absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 p-3 sm:p-3.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700/60 backdrop-blur-md transition-all duration-150 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/40 shadow-xl"
-    aria-label="Foto siguiente"
-    title="Foto siguiente (→)"
+    class="flex absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 p-2.5 sm:p-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition-colors shadow-xl cursor-pointer"
+    aria-label="Imagen siguiente"
+    title="Imagen siguiente (→)"
   >
-    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
     </svg>
   </button>
@@ -118,40 +119,35 @@
         src=""
         alt=""
         draggable="false"
-        class="max-w-[90vw] max-h-[80vh] sm:max-h-[82vh] object-contain shadow-2xl transition-opacity duration-150 select-none pointer-events-auto"
+        class="max-w-[90vw] max-h-[78vh] sm:max-h-[82vh] object-contain shadow-2xl transition-opacity duration-150 select-none pointer-events-auto"
       />
     </div>
   </div>
 
   <!-- Bottom Bar: Caption & Keyboard Shortcuts Hint -->
-  <footer class="absolute bottom-0 inset-x-0 z-40 flex flex-col items-center justify-center px-4 py-3 sm:py-4 bg-gradient-to-t from-neutral-950/90 via-neutral-950/50 to-transparent pointer-events-none space-y-1.5 text-center">
+  <footer class="absolute bottom-0 inset-x-0 z-40 flex flex-col items-center justify-center px-4 py-3 sm:py-4 bg-gradient-to-t from-neutral-950/95 via-neutral-950/50 to-transparent pointer-events-none space-y-1.5 text-center">
     <p
       id="image-zoom-caption"
-      class="pointer-events-auto max-w-[85vw] text-xs sm:text-sm font-mono text-neutral-200 bg-neutral-900/80 px-3.5 py-1 rounded-md border border-neutral-700/60 backdrop-blur-sm empty:hidden shadow-lg"
+      class="pointer-events-auto max-w-[85vw] text-xs font-mono text-neutral-200 bg-neutral-900/90 px-3.5 py-1.5 border border-neutral-700 empty:hidden shadow-lg"
     ></p>
-    <p class="hidden md:block text-[11px] text-neutral-500 font-mono">
-      Flechas ← → navegar • Doble clic o rueda del ratón para zoom • Arrastrar para mover • Esc para cerrar
+    <p class="hidden md:block text-xs text-neutral-400 font-mono">
+      ← → navegar · Doble clic o rueda para zoom · Esc cerrar
     </p>
   </footer>
 </div>
 
 <style is:global>
-  /* Content images styling */
-  .prose img:not([data-no-zoom]):not(.no-zoom),
-  article img:not([data-no-zoom]):not(.no-zoom),
-  figure img:not([data-no-zoom]):not(.no-zoom),
-  [data-zoomable] img:not([data-no-zoom]):not(.no-zoom),
-  .zoomable-img:not([data-no-zoom]):not(.no-zoom) {
+  .prose-article img:not([data-no-zoom]):not(.no-zoom),
+  article figure img:not([data-no-zoom]):not(.no-zoom),
+  [data-zoomable] img:not([data-no-zoom]):not(.no-zoom) {
     cursor: zoom-in;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: opacity 0.2s ease;
   }
-  
-  .prose img:not([data-no-zoom]):not(.no-zoom):hover,
-  article img:not([data-no-zoom]):not(.no-zoom):hover,
-  figure img:not([data-no-zoom]):not(.no-zoom):hover,
-  [data-zoomable] img:not([data-no-zoom]):not(.no-zoom):hover,
-  .zoomable-img:not([data-no-zoom]):not(.no-zoom):hover {
-    opacity: 0.95;
+
+  .prose-article img:not([data-no-zoom]):not(.no-zoom):hover,
+  article figure img:not([data-no-zoom]):not(.no-zoom):hover,
+  [data-zoomable] img:not([data-no-zoom]):not(.no-zoom):hover {
+    opacity: 0.94;
   }
 
   img[data-no-zoom],
@@ -159,7 +155,6 @@
     cursor: default !important;
   }
 
-  /* Zoom Pan States */
   .lightbox-is-zoomed {
     cursor: grab !important;
   }
@@ -183,10 +178,10 @@
     const caption = document.getElementById('image-zoom-caption');
     const counter = document.getElementById('image-zoom-counter');
     const levelIndicator = document.getElementById('image-zoom-level');
-    
-    const closeBtn = document.getElementById('image-zoom-close');
-    const prevBtn = document.getElementById('image-zoom-prev');
-    const nextBtn = document.getElementById('image-zoom-next');
+
+    const closeBtn = document.getElementById('image-zoom-close') as HTMLButtonElement | null;
+    const prevBtn = document.getElementById('image-zoom-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('image-zoom-next') as HTMLButtonElement | null;
     const zoomInBtn = document.getElementById('image-zoom-in-btn') as HTMLButtonElement | null;
     const zoomOutBtn = document.getElementById('image-zoom-out-btn') as HTMLButtonElement | null;
     const resetBtn = document.getElementById('image-zoom-reset-btn') as HTMLButtonElement | null;
@@ -195,16 +190,15 @@
 
     let galleryItems: GalleryItem[] = [];
     let currentIndex = 0;
-    
-    // Zoom & Pan state
+    let lastFocusedElement: HTMLElement | null = null;
+
     let scale = 1;
     const minScale = 1;
     const maxScale = 4;
     const scaleStep = 0.5;
     let translateX = 0;
     let translateY = 0;
-    
-    // Drag state
+
     let isDragging = false;
     let startX = 0;
     let startY = 0;
@@ -212,27 +206,20 @@
     let startTranslateY = 0;
     let hasMoved = false;
 
-    // Touch swipe state
     let touchStartX = 0;
     let touchStartY = 0;
 
     function updateTransform(animate = true) {
       if (!wrapper) return;
-      if (animate) {
-        wrapper.style.transition = 'transform 0.15s cubic-bezier(0.2, 0, 0, 1)';
-      } else {
-        wrapper.style.transition = 'none';
-      }
+      wrapper.style.transition = animate ? 'transform 0.15s cubic-bezier(0.2, 0, 0, 1)' : 'none';
       wrapper.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
-      
-      // Update UI level indicator
+
       if (levelIndicator) {
         levelIndicator.textContent = `${Math.round(scale * 100)}%`;
       }
       if (zoomInBtn) zoomInBtn.disabled = scale >= maxScale;
       if (zoomOutBtn) zoomOutBtn.disabled = scale <= minScale;
 
-      // Update cursor
       if (scale > 1) {
         stage?.classList.add('lightbox-is-zoomed');
         stage?.classList.remove('cursor-zoom-in');
@@ -249,30 +236,6 @@
       updateTransform(animate);
     }
 
-    function zoomTo(newScale: number, centerX?: number, centerY?: number) {
-      const targetScale = Math.min(Math.max(newScale, minScale), maxScale);
-      if (targetScale === scale) return;
-
-      if (targetScale === 1) {
-        resetZoom();
-        return;
-      }
-
-      if (centerX !== undefined && centerY !== undefined && stage) {
-        const rect = stage.getBoundingClientRect();
-        const offsetX = centerX - (rect.left + rect.width / 2);
-        const offsetY = centerY - (rect.top + rect.height / 2);
-        
-        const factor = targetScale / scale;
-        translateX = translateX * factor - offsetX * (factor - 1) * 0.5;
-        translateY = translateY * factor - offsetY * (factor - 1) * 0.5;
-      }
-
-      scale = targetScale;
-      clampPan();
-      updateTransform(true);
-    }
-
     function clampPan() {
       if (!stage || !zoomImg) return;
       if (scale <= 1) {
@@ -286,20 +249,42 @@
       translateY = Math.max(Math.min(translateY, maxPanY), -maxPanY);
     }
 
+    function zoomTo(newScale: number, centerX?: number, centerY?: number) {
+      const targetScale = Math.min(Math.max(newScale, minScale), maxScale);
+      if (targetScale === scale) return;
+
+      if (targetScale === 1) {
+        resetZoom();
+        return;
+      }
+
+      if (centerX !== undefined && centerY !== undefined && stage) {
+        const rect = stage.getBoundingClientRect();
+        const offsetX = centerX - (rect.left + rect.width / 2);
+        const offsetY = centerY - (rect.top + rect.height / 2);
+        const factor = targetScale / scale;
+        translateX = translateX * factor - offsetX * (factor - 1) * 0.5;
+        translateY = translateY * factor - offsetY * (factor - 1) * 0.5;
+      }
+
+      scale = targetScale;
+      clampPan();
+      updateTransform(true);
+    }
+
     function renderCurrentImage() {
       if (!zoomImg || galleryItems.length === 0) return;
       const item = galleryItems[currentIndex];
       if (!item) return;
 
-      // Quick fade animation
       zoomImg.style.opacity = '0.3';
-      
+
       const imgObj = new Image();
       imgObj.src = item.src;
       imgObj.onload = () => {
         if (!zoomImg) return;
         zoomImg.src = item.src;
-        zoomImg.alt = item.alt || 'Fotografía';
+        zoomImg.alt = item.alt || 'Imagen ampliada';
         zoomImg.style.opacity = '1';
       };
 
@@ -312,14 +297,12 @@
         counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
       }
 
-      // Hide or show prev/next buttons based on gallery size
       const hasMultiple = galleryItems.length > 1;
       if (prevBtn) prevBtn.style.display = hasMultiple ? '' : 'none';
       if (nextBtn) nextBtn.style.display = hasMultiple ? '' : 'none';
 
       resetZoom(false);
 
-      // Preload adjacent images
       if (hasMultiple) {
         const nextIdx = (currentIndex + 1) % galleryItems.length;
         const prevIdx = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
@@ -342,17 +325,19 @@
 
     function openModal(items: GalleryItem[], index: number) {
       if (!modal) return;
+      lastFocusedElement = document.activeElement as HTMLElement | null;
       galleryItems = items;
       currentIndex = Math.max(0, Math.min(index, galleryItems.length - 1));
-      
+
       renderCurrentImage();
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      
+
       requestAnimationFrame(() => {
         modal?.classList.remove('opacity-0');
         modal?.classList.add('opacity-100');
+        closeBtn?.focus();
       });
       document.body.style.overflow = 'hidden';
     }
@@ -367,10 +352,10 @@
         if (zoomImg) zoomImg.src = '';
         resetZoom(false);
         document.body.style.overflow = '';
+        lastFocusedElement?.focus?.();
       }, 200);
     }
 
-    // Button Events
     closeBtn.onclick = closeModal;
     if (prevBtn) prevBtn.onclick = (e) => { e.stopPropagation(); prevImage(); };
     if (nextBtn) nextBtn.onclick = (e) => { e.stopPropagation(); nextImage(); };
@@ -378,7 +363,6 @@
     if (zoomOutBtn) zoomOutBtn.onclick = (e) => { e.stopPropagation(); zoomTo(scale - scaleStep); };
     if (resetBtn) resetBtn.onclick = (e) => { e.stopPropagation(); resetZoom(true); };
 
-    // Keyboard Shortcuts
     function handleKeyDown(e: KeyboardEvent) {
       if (modal?.classList.contains('hidden')) return;
 
@@ -388,14 +372,10 @@
           closeModal();
           break;
         case 'ArrowRight':
-        case 'd':
-        case 'D':
           e.preventDefault();
           nextImage();
           break;
         case 'ArrowLeft':
-        case 'a':
-        case 'A':
           e.preventDefault();
           prevImage();
           break;
@@ -410,24 +390,25 @@
           zoomTo(scale - scaleStep);
           break;
         case '0':
-        case 'r':
-        case 'R':
           e.preventDefault();
           resetZoom(true);
           break;
       }
     }
-    window.removeEventListener('keydown', handleKeyDown);
+
+    const win = window as Window & { __zoomKeyHandler?: (e: KeyboardEvent) => void };
+    if (win.__zoomKeyHandler) {
+      window.removeEventListener('keydown', win.__zoomKeyHandler);
+    }
+    win.__zoomKeyHandler = handleKeyDown;
     window.addEventListener('keydown', handleKeyDown);
 
-    // Mouse Wheel Zoom
     stage.onwheel = (e) => {
       e.preventDefault();
       const delta = e.deltaY < 0 ? 0.3 : -0.3;
       zoomTo(scale + delta, e.clientX, e.clientY);
     };
 
-    // Double Click to Zoom / Reset
     stage.ondblclick = (e) => {
       e.preventDefault();
       if (scale === 1) {
@@ -437,31 +418,22 @@
       }
     };
 
-    // Mouse Drag & Pan / Click to Close
     stage.onmousedown = (e) => {
-      // If clicking directly on top or bottom bar or navigation buttons, ignore
       if ((e.target as HTMLElement).closest('header, footer, button')) return;
-
       isDragging = true;
       hasMoved = false;
       startX = e.clientX;
       startY = e.clientY;
       startTranslateX = translateX;
       startTranslateY = translateY;
-
-      if (scale > 1) {
-        stage.classList.add('lightbox-is-dragging');
-      }
+      if (scale > 1) stage.classList.add('lightbox-is-dragging');
     };
 
     window.onmousemove = (e) => {
       if (!isDragging) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        hasMoved = true;
-      }
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) hasMoved = true;
 
       if (scale > 1) {
         translateX = startTranslateX + dx;
@@ -477,23 +449,15 @@
       stage.classList.remove('lightbox-is-dragging');
 
       if (!hasMoved) {
-        // Simple click without drag
         const target = e.target as HTMLElement;
-        if (target === stage || target === modal) {
-          closeModal();
-        }
+        if (target === stage || target === modal) closeModal();
       } else if (scale === 1) {
-        // Horizontal swipe with mouse
         const dx = e.clientX - startX;
-        if (dx < -60) {
-          nextImage();
-        } else if (dx > 60) {
-          prevImage();
-        }
+        if (dx < -60) nextImage();
+        else if (dx > 60) prevImage();
       }
     };
 
-    // Touch Support for Mobile / Tablets
     stage.ontouchstart = (e) => {
       if (e.touches.length === 1) {
         touchStartX = e.touches[0].clientX;
@@ -507,14 +471,9 @@
 
     stage.ontouchmove = (e) => {
       if (!isDragging || e.touches.length !== 1) return;
-      const currentX = e.touches[0].clientX;
-      const currentY = e.touches[0].clientY;
-      const dx = currentX - touchStartX;
-      const dy = currentY - touchStartY;
-
-      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-        hasMoved = true;
-      }
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) hasMoved = true;
 
       if (scale > 1) {
         e.preventDefault();
@@ -528,7 +487,6 @@
     stage.ontouchend = (e) => {
       if (!isDragging) return;
       isDragging = false;
-
       if (hasMoved && scale === 1 && e.changedTouches.length === 1) {
         const dx = e.changedTouches[0].clientX - touchStartX;
         if (dx < -50) nextImage();
@@ -536,32 +494,17 @@
       }
     };
 
-    // Attach click listeners to all project & content images
-    const contentContainers = document.querySelectorAll<HTMLElement>(
-      'article, .prose, main, figure, [data-gallery]'
-    );
-
-    contentContainers.forEach((container) => {
+    const zoomContainers = document.querySelectorAll<HTMLElement>('.prose-article, [data-gallery]');
+    zoomContainers.forEach((container) => {
       const containerImages = Array.from(
         container.querySelectorAll<HTMLImageElement>(
           'img:not(#image-zoom-img):not([data-no-zoom]):not(.no-zoom)'
         )
-      ).filter((img) => {
-        // Filter out tiny icons or avatars
-        const rect = img.getBoundingClientRect();
-        return !img.closest('nav') && !img.closest('header.page-nav') && (rect.width > 50 || img.naturalWidth > 50 || img.hasAttribute('src'));
-      });
+      );
 
       if (containerImages.length === 0) return;
 
-      const items: GalleryItem[] = containerImages.map((img) => ({
-        src: img.currentSrc || img.src,
-        alt: img.alt || '',
-        element: img,
-      }));
-
       containerImages.forEach((img, idx) => {
-        // Avoid duplicate listeners
         if (img.dataset.zoomInitialized) return;
         img.dataset.zoomInitialized = 'true';
 
@@ -569,7 +512,6 @@
           e.preventDefault();
           e.stopPropagation();
 
-          // Refresh current src in case responsive src changed
           const freshItems: GalleryItem[] = containerImages.map((im) => ({
             src: im.currentSrc || im.src,
             alt: im.alt || '',
