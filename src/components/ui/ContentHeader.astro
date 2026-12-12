@@ -1,19 +1,12 @@
 ---
-import { formatDate } from '../../utils/date';
-import Badge from './Badge.astro';
-import Button from './Button.astro';
-import GithubIcon from '../icons/GithubIcon.astro';
-import ExternalLinkIcon from '../icons/ExternalLinkIcon.astro';
-
 export interface Props {
   backHref: string;
   backLabel: string;
-  category?: string;
   pubDate: Date;
   title: string;
   description?: string;
   tags?: string[];
-  meta?: { label: string; value: string }[];
+  meta?: string[];
   links?: {
     github?: string;
     live?: string;
@@ -24,7 +17,6 @@ export interface Props {
 const {
   backHref,
   backLabel,
-  category,
   pubDate,
   title,
   description,
@@ -33,88 +25,61 @@ const {
   links = {},
 } = Astro.props;
 
+const year = pubDate.getUTCFullYear();
 const liveUrl = links.live ?? links.demo;
+const infoItems = [String(year), ...meta, ...(tags.length > 0 ? [tags.join(' · ')] : [])];
 ---
 
 <div class="space-y-8">
-  <!-- Breadcrumb / Back Navigation -->
-  <nav aria-label="Navegación de retorno">
+  <nav aria-label="Retorno">
     <a
       href={backHref}
-      class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-ink-muted hover:text-ink transition-colors py-1"
+      class="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink transition-colors"
     >
-      <svg
-        class="w-4 h-4"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
-        />
-      </svg>
+      <span aria-hidden="true">←</span>
       <span>{backLabel}</span>
     </a>
   </nav>
 
-  <!-- Main Header Block -->
-  <header class="space-y-6 border-b border-line pb-10">
-    <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
-      {category && <Badge variant="neutral">{category}</Badge>}
-      <time datetime={pubDate.toISOString()} class="text-ink-muted font-medium">
-        {formatDate(pubDate)}
-      </time>
-      {
-        meta.map((item) => (
-          <span class="text-ink-muted before:content-['·'] before:mr-3">
-            <strong class="text-ink-secondary font-semibold">{item.label}:</strong> {item.value}
-          </span>
-        ))
-      }
-    </div>
-
-    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
+  <header class="space-y-4 pb-8 border-b border-line">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight">
       {title}
     </h1>
 
     {
       description && (
-        <p class="text-lg sm:text-xl text-ink-secondary leading-relaxed max-w-3xl">
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[62ch]">
           {description}
         </p>
       )
     }
 
-    {
-      tags.length > 0 && (
-        <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Tecnologías y etiquetas">
-          {tags.map((tag) => (
-            <li>
-              <Badge variant="tech">{tag}</Badge>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <p class="text-sm text-ink-muted leading-relaxed">
+      {infoItems.join(' — ')}
+    </p>
 
     {
       (links.github || liveUrl) && (
-        <div class="flex flex-wrap items-center gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-medium">
           {links.github && (
-            <Button href={links.github} variant="primary" size="md" external>
-              <GithubIcon className="w-4 h-4" />
-              <span>Ver repositorio</span>
-            </Button>
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              Repositorio en GitHub ↗
+            </a>
           )}
           {liveUrl && (
-            <Button href={liveUrl} variant="secondary" size="md" external>
-              <ExternalLinkIcon className="w-4 h-4" />
-              <span>Ver proyecto en vivo</span>
-            </Button>
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              Ver proyecto en línea ↗
+            </a>
           )}
         </div>
       )

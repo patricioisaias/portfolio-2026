@@ -1,31 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Badge from '../components/ui/Badge.astro';
-import Button from '../components/ui/Button.astro';
 ---
 
 <Layout
-  title="404 — Página no encontrada | Patricio Céspedes"
-  description="La página que buscas no existe o ha sido movida."
+  title="Página no encontrada — Patricio Céspedes"
+  description="La página que buscas no existe o fue movida."
 >
-  <div class="min-h-[55vh] flex flex-col items-center justify-center text-center space-y-6 max-w-md mx-auto py-12">
-    <Badge variant="accent">Error 404</Badge>
+  <div class="py-20 space-y-5 max-w-md">
+    <p class="text-sm text-ink-muted">Error 404</p>
 
-    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
       Página no encontrada
     </h1>
 
-    <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
-      La ruta que intentas visitar no existe, fue renombrada o ya no está disponible.
+    <p class="text-base text-ink-secondary leading-relaxed">
+      La dirección que intentas visitar no existe o cambió de ubicación.
     </p>
 
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-      <Button href="/" variant="primary" size="md">
-        Volver al inicio
-      </Button>
-      <Button href="/projects" variant="secondary" size="md">
-        Explorar proyectos
-      </Button>
+    <div class="flex items-center gap-6 pt-2 text-sm">
+      <a href="/" class="font-medium text-ink link-editorial">
+        Ir al inicio →
+      </a>
+      <a href="/projects" class="text-ink-secondary hover:text-ink link-editorial">
+        Ver proyectos
+      </a>
     </div>
   </div>
 </Layout>

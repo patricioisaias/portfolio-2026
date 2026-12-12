@@ -25,8 +25,6 @@ const {
   title,
   description,
   pubDate,
-  category = 'Fotografía',
-  tags = [],
   camera,
   location,
   links = {},
@@ -35,9 +33,9 @@ const {
 } = photo.data;
 const { Content } = await render(photo);
 
-const meta: { label: string; value: string }[] = [];
-if (location) meta.push({ label: 'Lugar', value: location });
-if (camera) meta.push({ label: 'Cámara', value: camera });
+const meta: string[] = [];
+if (location && location !== 'Varios') meta.push(location);
+if (camera && camera !== 'Varias') meta.push(camera);
 
 const photoUrl = `${siteConfig.url}/photography/${photo.id}`;
 const structuredData = [
@@ -62,7 +60,7 @@ const structuredData = [
 ---
 
 <Layout
-  title={`${title} — Fotografía | ${siteConfig.author}`}
+  title={`${title} — ${siteConfig.author}`}
   description={description || `Serie fotográfica ${title} por ${siteConfig.author}.`}
   image={coverImage?.src}
   imageAlt={coverAlt || title}
@@ -70,22 +68,18 @@ const structuredData = [
   publishedTime={pubDate}
   structuredData={structuredData}
 >
-  <article class="max-w-4xl mx-auto">
-    <div data-reveal>
-      <ContentHeader
-        backHref="/photography"
-        backLabel="Volver a fotografía"
-        category={category}
-        pubDate={pubDate}
-        title={title}
-        description={description}
-        tags={tags}
-        meta={meta}
-        links={links}
-      />
-    </div>
+  <article>
+    <ContentHeader
+      backHref="/photography"
+      backLabel="Fotografía"
+      pubDate={pubDate}
+      title={title}
+      description={description}
+      meta={meta}
+      links={links}
+    />
 
-    <div class="prose-article pt-10" data-gallery data-reveal>
+    <div class="prose-article pt-8" data-gallery>
       <Content />
     </div>
 
@@ -100,8 +94,6 @@ const structuredData = [
           ? { href: `/photography/${nextPhoto.id}`, title: nextPhoto.data.title }
           : undefined
       }
-      indexHref="/photography"
-      indexLabel="Ver todas las series"
     />
   </article>
 </Layout>

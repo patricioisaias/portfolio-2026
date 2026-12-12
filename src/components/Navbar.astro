@@ -9,30 +9,16 @@ export interface Props {
 const pathname = Astro.props.currentPath ?? Astro.url.pathname;
 ---
 
-<header
-  id="navbar"
-  class="sticky top-0 z-50 w-full transition-colors duration-200 bg-elevated backdrop-blur-md border-b border-line"
->
+<header class="sticky top-0 z-50 w-full bg-elevated backdrop-blur-md">
   <div class="container-editorial h-16 flex items-center justify-between gap-4">
-    <!-- Brand / Identity -->
     <a
       href="/"
-      class="group inline-flex items-baseline gap-2.5 text-ink hover:opacity-85 transition-opacity"
-      aria-label="Patricio Céspedes — Ir al inicio"
+      class="text-base font-semibold tracking-tight text-ink hover:opacity-75 transition-opacity"
     >
-      <span class="text-lg sm:text-xl font-bold tracking-tight">
-        Patricio Céspedes<span class="text-accent">.</span>
-      </span>
-      <span class="hidden lg:inline-block font-mono text-xs text-ink-muted border-l border-line pl-2.5">
-        Backend Java
-      </span>
+      {siteConfig.author}
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav
-      class="hidden md:flex items-center gap-1"
-      aria-label="Navegación principal"
-    >
+    <nav class="hidden md:flex items-center gap-6" aria-label="Navegación principal">
       {
         siteConfig.navItems.map((item) => {
           const isAnchor = item.href.includes('#');
@@ -46,9 +32,9 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
               class:list={[
-                'relative px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors',
+                'text-sm transition-colors',
                 isActive
-                  ? 'text-ink font-semibold after:content-[""] after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:bg-accent'
+                  ? 'text-ink font-medium'
                   : 'text-ink-muted hover:text-ink',
               ]}
             >
@@ -58,19 +44,10 @@ const pathname = Astro.props.currentPath ?? Astro.url.pathname;
         })
       }
 
-      <div class="h-4 w-px bg-line mx-2.5" aria-hidden="true"></div>
-
       <ThemeToggle />
     </nav>
 
-    <!-- Mobile Actions -->
-    <div class="flex md:hidden items-center gap-2">
-      <a
-        href="/#contacto"
-        class="px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink border border-line bg-surface hover:border-line-strong transition-colors"
-      >
-        Contacto
-      </a>
+    <div class="flex md:hidden items-center">
       <ThemeToggle />
     </div>
   </div>

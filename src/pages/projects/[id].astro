@@ -60,7 +60,7 @@ const structuredData = [
 ---
 
 <Layout
-  title={`${title} — Caso de Estudio | ${siteConfig.author}`}
+  title={`${title} — ${siteConfig.author}`}
   description={description}
   image={coverImage?.src}
   imageAlt={coverAlt || title}
@@ -68,21 +68,18 @@ const structuredData = [
   publishedTime={pubDate}
   structuredData={structuredData}
 >
-  <article class="max-w-4xl mx-auto">
-    <div data-reveal>
-      <ContentHeader
-        backHref="/projects"
-        backLabel="Volver a proyectos"
-        category={category}
-        pubDate={pubDate}
-        title={title}
-        description={description}
-        tags={tags}
-        links={links}
-      />
-    </div>
+  <article>
+    <ContentHeader
+      backHref="/projects"
+      backLabel="Proyectos"
+      pubDate={pubDate}
+      title={title}
+      description={description}
+      tags={tags}
+      links={links}
+    />
 
-    <div class="prose-article pt-10" data-reveal>
+    <div class="prose-article pt-8">
       <Content />
     </div>
 
@@ -97,8 +94,6 @@ const structuredData = [
           ? { href: `/projects/${nextProject.id}`, title: nextProject.data.title }
           : undefined
       }
-      indexHref="/projects"
-      indexLabel="Ver todos los proyectos"
     />
   </article>
 </Layout>

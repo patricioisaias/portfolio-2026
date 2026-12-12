@@ -6,7 +6,6 @@ import ImageZoom from '../components/ImageZoom.astro';
 import { siteConfig } from '../site.config';
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 
 export interface Props {
@@ -112,15 +111,13 @@ const jsonLd = {
     <link rel="canonical" href={canonicalURL.href} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content={siteConfig.author} />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
 
-    <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteConfig.author} />
     <meta property="og:url" content={canonicalURL.href} />
@@ -136,7 +133,6 @@ const jsonLd = {
       )
     }
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL.href} />
     <meta name="twitter:title" content={title} />
@@ -144,12 +140,10 @@ const jsonLd = {
     <meta name="twitter:image" content={imageURL.href} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Anti-FOUC Theme & Progressive Reveal Init -->
     <script is:inline>
-      const applyThemeAndMotion = () => {
+      const applyTheme = () => {
         const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = stored || (prefersDark ? 'dark' : 'light');
@@ -159,24 +153,17 @@ const jsonLd = {
         } else {
           document.documentElement.classList.remove('dark');
         }
-
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('js-ready');
-        }
       };
 
-      applyThemeAndMotion();
-      document.addEventListener('astro:after-swap', applyThemeAndMotion);
+      applyTheme();
+      document.addEventListener('astro:after-swap', applyTheme);
     </script>
     <ClientRouter />
   </head>
-  <body
-    class="min-h-screen flex flex-col antialiased selection:bg-accent/20 selection:text-ink"
-  >
-    <!-- Skip to Main Content (WCAG 2.4.1) -->
+  <body class="min-h-screen flex flex-col antialiased selection:bg-subtle selection:text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-ink focus:text-canvas focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-canvas focus:text-sm focus:font-medium"
     >
       Saltar al contenido principal
     </a>
@@ -186,7 +173,7 @@ const jsonLd = {
     <main
       id="main-content"
       tabindex="-1"
-      class="flex-1 container-editorial py-10 sm:py-14 lg:py-20 pb-28 md:pb-20 focus:outline-none"
+      class="flex-1 container-editorial pt-10 sm:pt-16 pb-28 md:pb-24 focus:outline-none"
     >
       <slot />
     </main>
@@ -194,51 +181,5 @@ const jsonLd = {
     <Footer />
     <MobileBottomNav />
     <ImageZoom />
-
-    <script>
-      let revealObserver: IntersectionObserver | null = null;
-
-      const setupReveal = () => {
-        if (revealObserver) {
-          revealObserver.disconnect();
-        }
-
-        const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
-        if (!elements.length) return;
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          elements.forEach((el) => el.classList.add('reveal-visible'));
-          return;
-        }
-
-        revealObserver = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('reveal-visible');
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            root: null,
-            rootMargin: '0px 0px -24px 0px',
-            threshold: 0.01,
-          }
-        );
-
-        elements.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            el.classList.add('reveal-visible');
-          } else {
-            revealObserver?.observe(el);
-          }
-        });
-      };
-
-      setupReveal();
-      document.addEventListener('astro:page-load', setupReveal);
-    </script>
   </body>
 </html>

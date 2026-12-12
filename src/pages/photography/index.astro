@@ -9,33 +9,24 @@ const photos = (await getCollection('photography')).sort(
 ---
 
 <Layout
-  title="Fotografía — Series Visuales | Patricio Céspedes"
-  description="Series fotográficas de Patricio Céspedes: fotografía documental en blanco y negro, arquitectura urbana, retratos y registro escénico en Chile."
+  title="Fotografía — Patricio Céspedes"
+  description="Series personales de fotografía documental, urbana y registro de artes escénicas."
 >
   <div class="space-y-12">
-    <header class="space-y-4 max-w-2xl" data-reveal>
-      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-        Práctica Visual & Documental
-      </p>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06]">
+    <header class="space-y-3 pt-2 sm:pt-4">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
         Fotografía
       </h1>
-      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
-        Series de observación urbana, composición geométrica, retratos y registro de artes escénicas desarrolladas en Chile.
+      <p class="text-base text-ink-secondary leading-relaxed max-w-[58ch]">
+        Series personales de fotografía urbana, retratos y registro de danza realizadas en distintos lugares de Chile.
       </p>
     </header>
 
     <section
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 pt-4 border-t border-line"
       aria-label="Series fotográficas"
     >
-      {
-        photos.map((photo) => (
-          <div class="h-full" data-reveal>
-            <PhotoCard photo={photo} headingLevel="h2" className="h-full" />
-          </div>
-        ))
-      }
+      {photos.map((photo) => <PhotoCard photo={photo} headingLevel="h2" />)}
     </section>
   </div>
 </Layout>

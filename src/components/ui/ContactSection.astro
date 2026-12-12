@@ -1,109 +1,57 @@
 ---
 import { siteConfig } from '../../site.config';
-import Badge from './Badge.astro';
-import Button from './Button.astro';
-import GithubIcon from '../icons/GithubIcon.astro';
-import LinkedinIcon from '../icons/LinkedinIcon.astro';
-import MailIcon from '../icons/MailIcon.astro';
 
 export interface Props {
   id?: string;
 }
 
 const { id = 'contacto' } = Astro.props;
-const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
-const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
 ---
 
 <section
   id={id}
   aria-labelledby={`${id}-heading`}
-  class="bg-surface border border-line p-8 sm:p-10 lg:p-12"
-  data-reveal
+  class="pt-12 border-t border-line space-y-4"
 >
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center">
-    <div class="lg:col-span-7 space-y-4">
-      <Badge variant="status" pulse>
-        {siteConfig.availability}
-      </Badge>
+  <h2 id={`${id}-heading`} class="text-xl font-semibold tracking-tight text-ink">
+    Contacto
+  </h2>
 
-      <h2
-        id={`${id}-heading`}
-        class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink"
-      >
-        ¿Conversamos sobre práctica profesional o un rol Backend Java?
-      </h2>
+  <p class="text-base text-ink-secondary leading-relaxed max-w-[58ch]">
+    Actualmente busco mi práctica profesional de Analista Programador para 2027. Si quieres conversar sobre una oportunidad o algún proyecto, puedes escribirme directamente por correo.
+  </p>
 
-      <p class="text-base text-ink-secondary leading-relaxed max-w-2xl">
-        Estudiante de Analista Programador en Duoc UC (Santiago, Chile) con experiencia práctica en <strong>Java 21, Spring Boot, Spring Security (JWT), bases de datos SQL y testing automatizado</strong>. Puedes escribirme directamente por correo o conectar por LinkedIn.
-      </p>
-
-      <!-- Direct Email Strip with 1-Click Copy -->
-      <div class="pt-2 flex flex-wrap items-center gap-3">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-subtle border border-line font-mono text-xs sm:text-sm text-ink">
-          <MailIcon className="w-4 h-4 text-accent shrink-0" />
-          <a
-            href={`mailto:${siteConfig.email}`}
-            class="font-medium hover:text-accent transition-colors"
-          >
-            {siteConfig.email}
-          </a>
-        </div>
-
-        <button
-          type="button"
-          data-copy-email={siteConfig.email}
-          class="inline-flex items-center gap-1.5 px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider bg-surface text-ink-secondary border border-line-strong hover:border-ink hover:text-ink transition-colors cursor-pointer"
-          aria-label="Copiar dirección de correo electrónico"
-        >
-          <span data-copy-label>Copiar correo</span>
-        </button>
-        <span class="sr-only" aria-live="polite" data-copy-announcer></span>
-      </div>
-    </div>
-
-    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-stretch xl:items-end">
-      <Button
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm">
+    <div class="inline-flex items-center gap-2.5">
+      <a
         href={`mailto:${siteConfig.email}`}
-        variant="primary"
-        size="lg"
-        className="w-full xl:w-72"
+        class="font-medium text-ink link-editorial"
       >
-        <MailIcon className="w-4 h-4" />
-        <span>Enviar correo</span>
-      </Button>
-
-      <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-72">
-        {
-          linkedin && (
-            <Button
-              href={linkedin.href}
-              variant="secondary"
-              size="md"
-              external
-              className="flex-1"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </Button>
-          )
-        }
-        {
-          github && (
-            <Button
-              href={github.href}
-              variant="secondary"
-              size="md"
-              external
-              className="flex-1"
-            >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub</span>
-            </Button>
-          )
-        }
-      </div>
+        {siteConfig.email}
+      </a>
+      <button
+        type="button"
+        data-copy-email={siteConfig.email}
+        class="text-xs text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        aria-label="Copiar correo electrónico"
+      >
+        (copiar)
+      </button>
+      <span class="sr-only" aria-live="polite" data-copy-announcer></span>
     </div>
+
+    {
+      siteConfig.socialLinks.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-secondary hover:text-ink link-editorial"
+        >
+          {link.name} ↗
+        </a>
+      ))
+    }
   </div>
 </section>
 
@@ -118,20 +66,17 @@ const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
         const email = btn.dataset.copyEmail;
         if (!email) return;
 
-        const label = btn.querySelector<HTMLElement>('[data-copy-label]');
         const announcer = btn.parentElement?.querySelector<HTMLElement>('[data-copy-announcer]');
 
         try {
           await navigator.clipboard.writeText(email);
-          if (label) label.textContent = '✓ Copiado';
+          btn.textContent = '(copiado)';
           if (announcer) announcer.textContent = 'Correo copiado al portapapeles';
-          btn.classList.add('border-status-ok', 'text-status-ok');
 
           setTimeout(() => {
-            if (label) label.textContent = 'Copiar correo';
+            btn.textContent = '(copiar)';
             if (announcer) announcer.textContent = '';
-            btn.classList.remove('border-status-ok', 'text-status-ok');
-          }, 2200);
+          }, 2000);
         } catch {
           window.location.href = `mailto:${email}`;
         }

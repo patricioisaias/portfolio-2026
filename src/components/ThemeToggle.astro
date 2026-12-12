@@ -9,14 +9,13 @@ const { className = '' } = Astro.props;
 <button
   type="button"
   aria-label="Cambiar tema de color"
-  class={`theme-toggle-btn relative inline-flex items-center justify-center w-9 h-9 rounded-none border border-line bg-surface text-ink hover:border-line-strong hover:text-accent transition-colors cursor-pointer ${className}`.trim()}
+  class={`theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-muted hover:text-ink transition-colors cursor-pointer ${className}`.trim()}
 >
-  <!-- Icono Sol (Mostrado en modo oscuro para pasar a claro) -->
   <svg
     class="w-4 h-4 hidden dark:block"
     fill="none"
     viewBox="0 0 24 24"
-    stroke-width="1.75"
+    stroke-width="1.6"
     stroke="currentColor"
     aria-hidden="true"
   >
@@ -27,12 +26,11 @@ const { className = '' } = Astro.props;
     />
   </svg>
 
-  <!-- Icono Luna (Mostrado en modo claro para pasar a oscuro) -->
   <svg
     class="w-4 h-4 block dark:hidden"
     fill="none"
     viewBox="0 0 24 24"
-    stroke-width="1.75"
+    stroke-width="1.6"
     stroke="currentColor"
     aria-hidden="true"
   >

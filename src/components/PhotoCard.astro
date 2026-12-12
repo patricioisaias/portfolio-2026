@@ -1,83 +1,54 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import { formatDate } from '../utils/date';
-import BaseCard from './ui/BaseCard.astro';
 
 export interface Props {
   photo: CollectionEntry<'photography'>;
   headingLevel?: 'h2' | 'h3';
-  className?: string;
 }
 
-const {
-  photo,
-  headingLevel = 'h2',
-  className = '',
-} = Astro.props;
-
-const {
-  title,
-  description,
-  pubDate,
-  camera,
-  location,
-  coverImage,
-  coverAlt,
-} = photo.data;
+const { photo, headingLevel = 'h2' } = Astro.props;
+const { title, description, pubDate, coverImage, coverAlt } = photo.data;
 
 const Heading = headingLevel;
+const year = pubDate.getUTCFullYear();
 ---
 
-<BaseCard className={className}>
-  {
-    coverImage && (
-      <div class="overflow-hidden aspect-[16/10] w-full bg-subtle border-b border-line">
-        <Image
-          src={coverImage}
-          alt={coverAlt || title}
-          class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-          decoding="async"
-          widths={[380, 600, 820]}
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
-        />
-      </div>
-    )
-  }
+<article class="group space-y-3">
+  <a href={`/photography/${photo.id}`} class="block space-y-3">
+    {
+      coverImage && (
+        <div class="overflow-hidden aspect-[3/2] w-full bg-subtle">
+          <Image
+            src={coverImage}
+            alt={coverAlt || title}
+            class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-90"
+            loading="lazy"
+            decoding="async"
+            widths={[400, 720]}
+            sizes="(max-width: 640px) 100vw, 360px"
+          />
+        </div>
+      )
+    }
 
-  <div class="flex flex-col justify-between flex-1 p-6">
-    <div class="space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-line text-xs font-mono text-ink-muted">
-        <time datetime={pubDate.toISOString()}>
-          {formatDate(pubDate)}
-        </time>
-        {location && <span>{location}</span>}
-      </div>
-
-      <div class="space-y-2">
-        <Heading class="text-xl font-bold tracking-tight text-ink group-hover:text-accent transition-colors">
-          <a href={`/photography/${photo.id}`} class="focus-visible:outline-none">
-            <span class="absolute inset-0 z-0" aria-hidden="true"></span>
-            {title}
-          </a>
+    <div class="space-y-1">
+      <div class="flex items-baseline justify-between gap-3">
+        <Heading class="text-base font-semibold tracking-tight text-ink group-hover:underline underline-offset-4 decoration-line-strong">
+          {title}
         </Heading>
-        {
-          description && (
-            <p class="text-sm text-ink-secondary line-clamp-3 leading-relaxed">
-              {description}
-            </p>
-          )
-        }
+        <time datetime={pubDate.toISOString()} class="text-sm text-ink-muted tabular-nums shrink-0">
+          {year}
+        </time>
       </div>
-    </div>
 
-    <div class="pt-4 mt-6 border-t border-line flex items-center justify-between gap-2 text-xs font-mono">
-      <span class="font-semibold uppercase tracking-wider text-ink inline-flex items-center gap-1.5 group-hover:text-accent transition-colors">
-        <span>Explorar serie</span>
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-      </span>
-      {camera && <span class="text-ink-muted">{camera}</span>}
+      {
+        description && (
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            {description}
+          </p>
+        )
+      }
     </div>
-  </div>
-</BaseCard>
+  </a>
+</article>

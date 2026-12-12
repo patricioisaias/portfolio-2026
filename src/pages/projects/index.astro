@@ -12,57 +12,36 @@ const getFilterGroup = (category: string): string => {
   if (['Backend & Cloud', 'Microservicios', 'Desarrollo Web'].includes(category)) {
     return 'software';
   }
-  if (['Arte Generativo', 'Investigación'].includes(category)) {
-    return 'creative-tech';
-  }
-  return 'sound-dsp';
+  return 'creative';
 };
 
 const filterTabs = [
-  { id: 'all', label: 'Todos', count: projects.length },
-  {
-    id: 'software',
-    label: 'Backend & Java',
-    count: projects.filter((p) => getFilterGroup(p.data.category) === 'software').length,
-  },
-  {
-    id: 'creative-tech',
-    label: 'Creative Coding & Hardware',
-    count: projects.filter((p) => getFilterGroup(p.data.category) === 'creative-tech').length,
-  },
-  {
-    id: 'sound-dsp',
-    label: 'Audio & DSP',
-    count: projects.filter((p) => getFilterGroup(p.data.category) === 'sound-dsp').length,
-  },
+  { id: 'all', label: 'Todos' },
+  { id: 'software', label: 'Desarrollo de software' },
+  { id: 'creative', label: 'Arte y sonido' },
 ];
 ---
 
 <Layout
-  title="Proyectos y Casos de Estudio — Patricio Céspedes"
-  description="Proyectos de desarrollo Backend con Java 21 y Spring Boot (Sportmedics, Forte & Piano), microservicios, seguridad JWT, testing con JUnit 5 y proyectos de tecnología creativa."
+  title="Proyectos — Patricio Céspedes"
+  description="Proyectos de desarrollo backend con Java y Spring Boot, programación creativa y procesamiento de audio."
 >
-  <div class="space-y-16 sm:space-y-24">
+  <div class="space-y-16 sm:space-y-20">
     <div class="space-y-10">
-      <!-- Page Header -->
-      <header class="space-y-4 max-w-3xl" data-reveal>
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-          Ingeniería de Software & Tecnología Creativa
-        </p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06]">
+      <header class="space-y-3 pt-2 sm:pt-4">
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
           Proyectos
         </h1>
-        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
-          Casos de estudio que abarcan plataformas con Java 21, Spring Boot, Spring Security (JWT) y microservicios, junto con desarrollo generativo, procesamiento de señales y sistemas físicos interactivos.
+        <p class="text-base text-ink-secondary leading-relaxed max-w-[60ch]">
+          Aplicaciones backend y web desarrolladas con Java y Spring Boot, junto con trabajos anteriores de programación generativa, sistemas interactivos y diseño sonoro.
         </p>
       </header>
 
-      <!-- Accessible Filter Bar -->
+      <!-- Filtro discreto -->
       <div
-        class="flex flex-wrap items-center gap-2 pb-4 border-b border-line"
+        class="flex flex-wrap items-center gap-6 pb-3 border-b border-line text-sm"
         role="toolbar"
-        aria-label="Filtrar proyectos por área técnica"
-        data-reveal
+        aria-label="Filtrar proyectos"
       >
         {
           filterTabs.map((tab, idx) => (
@@ -71,35 +50,29 @@ const filterTabs = [
               data-filter-btn={tab.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
               class:list={[
-                'px-3.5 py-2 font-mono text-xs uppercase tracking-wider border transition-colors cursor-pointer inline-flex items-center gap-2',
+                'pb-1 transition-colors cursor-pointer',
                 idx === 0
-                  ? 'bg-ink text-canvas border-ink font-semibold'
-                  : 'bg-surface text-ink-secondary border-line hover:border-line-strong hover:text-ink',
+                  ? 'text-ink font-medium underline underline-offset-8 decoration-ink'
+                  : 'text-ink-muted hover:text-ink',
               ]}
             >
-              <span>{tab.label}</span>
-              <span class="opacity-70">({tab.count})</span>
+              {tab.label}
             </button>
           ))
         }
       </div>
 
-      <!-- Symmetrical 2-Column Editorial Grid -->
       <section aria-label="Listado de proyectos">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
-          {
-            projects.map((project) => (
-              <div
-                class="h-full"
-                data-project-item
-                data-project-group={getFilterGroup(project.data.category)}
-                data-reveal
-              >
-                <ProjectCard project={project} headingLevel="h2" className="h-full" />
-              </div>
-            ))
-          }
-        </div>
+        {
+          projects.map((project) => (
+            <div
+              data-project-item
+              data-project-group={getFilterGroup(project.data.category)}
+            >
+              <ProjectCard project={project} headingLevel="h2" />
+            </div>
+          ))
+        }
       </section>
     </div>
 
@@ -113,14 +86,8 @@ const filterTabs = [
     const items = document.querySelectorAll<HTMLElement>('[data-project-item]');
     if (!buttons.length || !items.length) return;
 
-    const activeClasses = ['bg-ink', 'text-canvas', 'border-ink', 'font-semibold'];
-    const inactiveClasses = [
-      'bg-surface',
-      'text-ink-secondary',
-      'border-line',
-      'hover:border-line-strong',
-      'hover:text-ink',
-    ];
+    const activeClasses = ['text-ink', 'font-medium', 'underline', 'underline-offset-8', 'decoration-ink'];
+    const inactiveClasses = ['text-ink-muted', 'hover:text-ink'];
 
     buttons.forEach((btn) => {
       if (btn.dataset.filterBound) return;

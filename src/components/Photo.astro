@@ -11,24 +11,21 @@ interface Props {
 const { src, alt, full = false, caption } = Astro.props;
 ---
 
-<figure
-  class:list={[
-    'm-0 overflow-hidden bg-subtle border border-line',
-    full && 'sm:col-span-2',
-  ]}
->
-  <Image
-    src={src}
-    alt={alt}
-    class="w-full h-auto object-cover block"
-    loading="lazy"
-    decoding="async"
-    widths={full ? [480, 900, 1280, 1600] : [400, 720, 1080]}
-    sizes={full ? '(max-width: 768px) 100vw, 896px' : '(max-width: 640px) 100vw, 440px'}
-  />
+<figure class:list={['m-0', full && 'sm:col-span-2']}>
+  <div class="overflow-hidden bg-subtle">
+    <Image
+      src={src}
+      alt={alt}
+      class="w-full h-auto object-cover block"
+      loading="lazy"
+      decoding="async"
+      widths={full ? [480, 900, 1280] : [400, 720, 1024]}
+      sizes={full ? '(max-width: 768px) 100vw, 768px' : '(max-width: 640px) 100vw, 380px'}
+    />
+  </div>
   {
     caption && (
-      <figcaption class="px-3.5 py-2 text-xs font-mono text-ink-muted bg-surface border-t border-line">
+      <figcaption class="mt-2 text-xs text-ink-muted">
         {caption}
       </figcaption>
     )

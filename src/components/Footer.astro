@@ -1,60 +1,29 @@
 ---
 import { siteConfig } from '../site.config';
-import GithubIcon from './icons/GithubIcon.astro';
-import LinkedinIcon from './icons/LinkedinIcon.astro';
-import MailIcon from './icons/MailIcon.astro';
 
-export interface Props {
-  className?: string;
-}
-
-const { className = '' } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class={`w-full border-t border-line pt-10 pb-28 md:pb-12 bg-canvas ${className}`.trim()}>
-  <div class="container-editorial flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-    <div class="space-y-1">
-      <div class="flex items-center gap-2 text-sm font-semibold text-ink">
-        <span>{siteConfig.author}<span class="text-accent">.</span></span>
-        <span class="text-line-strong" aria-hidden="true">·</span>
-        <span class="font-mono text-xs font-normal text-ink-muted">{siteConfig.location}</span>
-      </div>
-      <p class="text-xs text-ink-muted">
-        {siteConfig.role} · {siteConfig.availability}
-      </p>
-    </div>
+<footer class="w-full border-t border-line py-10 pb-24 md:pb-12">
+  <div class="container-editorial flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-ink-muted">
+    <span>© {currentYear} {siteConfig.author}</span>
 
-    <div class="flex flex-wrap items-center gap-5 text-xs font-mono">
-      <a
-        href={`mailto:${siteConfig.email}`}
-        class="inline-flex items-center gap-1.5 text-ink-secondary hover:text-accent transition-colors font-medium"
-      >
-        <MailIcon className="w-4 h-4" />
-        <span>{siteConfig.email}</span>
+    <nav class="flex flex-wrap items-center gap-5" aria-label="Enlaces externos">
+      <a href={`mailto:${siteConfig.email}`} class="hover:text-ink transition-colors">
+        Correo
       </a>
-
-      <span class="hidden sm:inline text-line-strong" aria-hidden="true">|</span>
-
-      <nav class="flex items-center gap-4" aria-label="Perfiles profesionales">
-        {
-          siteConfig.socialLinks.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              class="inline-flex items-center gap-1.5 text-ink-secondary hover:text-accent transition-colors font-medium"
-            >
-              {link.name === 'GitHub' && <GithubIcon className="w-4 h-4" />}
-              {link.name === 'LinkedIn' && <LinkedinIcon className="w-4 h-4" />}
-              <span>{link.name}</span>
-            </a>
-          ))
-        }
-      </nav>
-
-      <span class="text-ink-muted">© {currentYear}</span>
-    </div>
+      {
+        siteConfig.socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-ink transition-colors"
+          >
+            {link.name}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </footer>

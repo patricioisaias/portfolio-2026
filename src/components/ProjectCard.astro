@@ -1,169 +1,80 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
-import { formatDate } from '../utils/date';
-import BaseCard from './ui/BaseCard.astro';
-import Badge from './ui/Badge.astro';
-import GithubIcon from './icons/GithubIcon.astro';
-import ExternalLinkIcon from './icons/ExternalLinkIcon.astro';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
-  featuredLayout?: boolean;
   headingLevel?: 'h2' | 'h3';
-  className?: string;
 }
 
-const {
-  project,
-  featuredLayout = false,
-  headingLevel = 'h3',
-  className = '',
-} = Astro.props;
-
-const {
-  title,
-  description,
-  pubDate,
-  category,
-  tags = [],
-  links = {},
-  coverImage,
-  coverAlt,
-} = project.data;
+const { project, headingLevel = 'h3' } = Astro.props;
+const { title, description, pubDate, tags = [], links = {} } = project.data;
 
 const Heading = headingLevel;
-const visibleTags = featuredLayout ? tags.slice(0, 6) : tags.slice(0, 4);
-const remainingTags = tags.length - visibleTags.length;
+const year = pubDate.getUTCFullYear();
 const liveUrl = links.live ?? links.demo;
 ---
 
-<BaseCard
-  className={`${featuredLayout ? 'lg:grid lg:grid-cols-12' : ''} ${className}`.trim()}
->
-  {
-    coverImage && (
-      <div
-        class:list={[
-          'overflow-hidden bg-subtle border-line',
-          featuredLayout
-            ? 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-full border-b lg:border-b-0 lg:border-r'
-            : 'aspect-[16/10] w-full border-b',
-        ]}
+<article class="py-7 first:pt-0 border-b border-line last:border-b-0 space-y-3">
+  <div class="flex items-baseline justify-between gap-4">
+    <Heading class="text-lg font-semibold tracking-tight text-ink">
+      <a
+        href={`/projects/${project.id}`}
+        class="hover:underline underline-offset-4 decoration-line-strong hover:decoration-ink transition-colors"
       >
-        <Image
-          src={coverImage}
-          alt={coverAlt || title}
-          class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-          decoding="async"
-          widths={featuredLayout ? [480, 768, 1024] : [380, 600, 820]}
-          sizes={
-            featuredLayout
-              ? '(max-width: 1024px) 100vw, 560px'
-              : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px'
-          }
-        />
-      </div>
-    )
-  }
+        {title}
+      </a>
+    </Heading>
+    <time datetime={pubDate.toISOString()} class="text-sm text-ink-muted tabular-nums shrink-0">
+      {year}
+    </time>
+  </div>
 
-  <div
-    class:list={[
-      'flex flex-col justify-between flex-1 p-6',
-      featuredLayout && 'lg:col-span-6 sm:p-8',
-    ]}
-  >
-    <div class="space-y-4">
-      <!-- Category & Date -->
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-line text-xs font-mono">
-        <span class="font-semibold uppercase tracking-wider text-accent">
-          {category}
-        </span>
-        <time datetime={pubDate.toISOString()} class="text-ink-muted">
-          {formatDate(pubDate)}
-        </time>
-      </div>
+  <p class="text-[15px] sm:text-base text-ink-secondary leading-relaxed max-w-[65ch]">
+    {description}
+  </p>
 
-      <!-- Title & Summary -->
-      <div class="space-y-2">
-        <Heading
-          class:list={[
-            'font-bold tracking-tight text-ink group-hover:text-accent transition-colors',
-            featuredLayout ? 'text-2xl sm:text-3xl' : 'text-xl',
-          ]}
-        >
-          <a href={`/projects/${project.id}`} class="focus-visible:outline-none">
-            <span class="absolute inset-0 z-0" aria-hidden="true"></span>
-            {title}
-          </a>
-        </Heading>
-        <p
-          class:list={[
-            'text-sm sm:text-base text-ink-secondary leading-relaxed',
-            featuredLayout ? 'line-clamp-3' : 'line-clamp-2',
-          ]}
-        >
-          {description}
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 pt-1 text-sm">
+    {
+      tags.length > 0 && (
+        <p class="text-ink-muted">
+          {tags.slice(0, 6).join(' · ')}
         </p>
-      </div>
+      )
+    }
 
-      <!-- Stack Tags -->
+    <div class="flex items-center gap-4 shrink-0">
+      <a
+        href={`/projects/${project.id}`}
+        class="text-ink font-medium link-editorial"
+      >
+        Ver detalle
+      </a>
       {
-        visibleTags.length > 0 && (
-          <ul class="flex flex-wrap gap-1.5 pt-1" aria-label={`Tecnologías de ${title}`}>
-            {visibleTags.map((tag) => (
-              <li>
-                <Badge variant="tech">{tag}</Badge>
-              </li>
-            ))}
-            {remainingTags > 0 && (
-              <li>
-                <Badge variant="tech">+{remainingTags}</Badge>
-              </li>
-            )}
-          </ul>
+        links.github && (
+          <a
+            href={links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-secondary hover:text-ink link-editorial"
+            aria-label={`Repositorio de ${title} en GitHub`}
+          >
+            GitHub ↗
+          </a>
         )
       }
-    </div>
-
-    <!-- Card Footer Actions -->
-    <div class="pt-4 mt-6 border-t border-line flex items-center justify-between gap-4 text-xs font-mono">
-      <span class="font-semibold uppercase tracking-wider text-ink inline-flex items-center gap-1.5 group-hover:text-accent transition-colors">
-        <span>Ver caso de estudio</span>
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-      </span>
-
       {
-        (links.github || liveUrl) && (
-          <div class="relative z-10 flex items-center gap-3 text-ink-muted">
-            {links.github && (
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-2 py-1 border border-line bg-subtle/60 hover:border-line-strong hover:text-ink transition-colors"
-                aria-label={`Ver código fuente de ${title} en GitHub`}
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>Código</span>
-              </a>
-            )}
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-2 py-1 border border-line bg-subtle/60 hover:border-line-strong hover:text-ink transition-colors"
-                aria-label={`Abrir demo de ${title}`}
-              >
-                <ExternalLinkIcon className="w-3.5 h-3.5" />
-                <span>Demo</span>
-              </a>
-            )}
-          </div>
+        liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-secondary hover:text-ink link-editorial"
+            aria-label={`Ver ${title} en línea`}
+          >
+            Ver en línea ↗
+          </a>
         )
       }
     </div>
   </div>
-</BaseCard>
+</article>

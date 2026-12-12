@@ -1,245 +1,180 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { siteConfig } from '../site.config';
-import { stackGroups, engineeringPillars } from '../data/profile';
-import homeCover from '../assets/home-cover.jpg';
+import { techGroups, experience, education } from '../data/profile';
 import ProjectCard from '../components/ProjectCard.astro';
-import Badge from '../components/ui/Badge.astro';
-import Button from '../components/ui/Button.astro';
-import SectionHeader from '../components/ui/SectionHeader.astro';
-import SkillGroup from '../components/ui/SkillGroup.astro';
 import ContactSection from '../components/ui/ContactSection.astro';
-import GithubIcon from '../components/icons/GithubIcon.astro';
-import LinkedinIcon from '../components/icons/LinkedinIcon.astro';
-import MailIcon from '../components/icons/MailIcon.astro';
 
 const allProjects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const backendProjects = allProjects.filter((p) =>
-  ['sportmedics', 'forte-piano'].includes(p.id)
-);
-
-const complementaryProjects = allProjects
-  .filter((p) => !['sportmedics', 'forte-piano'].includes(p.id) && p.data.featured)
-  .slice(0, 3);
-
+const selectedProjects = allProjects.slice(0, 4);
 const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
 const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 ---
 
 <Layout title={siteConfig.title} description={siteConfig.description}>
-  <div class="space-y-20 sm:space-y-28">
-    <!-- 1. Hero Section -->
-    <section
-      aria-labelledby="hero-heading"
-      class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2 sm:pt-6"
-    >
-      <!-- Value Proposition -->
-      <div class="lg:col-span-6 space-y-7" data-reveal>
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <Badge variant="status" pulse>
-              {siteConfig.availability}
-            </Badge>
-          </div>
-
-          <div class="space-y-3">
-            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-              {siteConfig.role} · {siteConfig.location}
-            </p>
-            <h1
-              id="hero-heading"
-              class="text-4xl sm:text-6xl lg:text-[3.75rem] font-bold tracking-tight text-ink leading-[1.04]"
-            >
-              Patricio Céspedes<span class="text-accent">.</span>
-            </h1>
-          </div>
-
-          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
-            Estudiante de Analista Programador en Duoc UC enfocado en desarrollo Backend con <strong>Java 21 y Spring Boot</strong>. Experiencia práctica construyendo APIs REST con <strong>Spring Security (JWT)</strong>, microservicios, bases de datos relacionales y pruebas automatizadas con <strong>JUnit 5 y Mockito</strong>, sumada a trayectoria liderando equipos y proyectos educativos.
-          </p>
-        </div>
-
-        <!-- Primary Actions -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <Button href="/projects" variant="primary" size="lg">
-            <span>Ver proyectos</span>
-            <span aria-hidden="true">→</span>
-          </Button>
-          <Button href="#contacto" variant="secondary" size="lg">
-            <MailIcon className="w-4 h-4" />
-            <span>Contactar</span>
-          </Button>
-        </div>
-
-        <!-- Technical Quick-Scan Bar for Recruiters -->
-        <div class="pt-5 border-t border-line grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono">
-          <div class="space-y-1">
-            <span class="text-ink-muted block uppercase tracking-wider">Backend Core</span>
-            <span class="text-ink font-semibold block">Java 21 · Spring Boot · JWT</span>
-          </div>
-          <div class="space-y-1">
-            <span class="text-ink-muted block uppercase tracking-wider">Calidad & Datos</span>
-            <span class="text-ink font-semibold block">MySQL · JUnit 5 · OpenAPI</span>
-          </div>
-          <div class="space-y-1 col-span-2 sm:col-span-1">
-            <span class="text-ink-muted block uppercase tracking-wider">Enlaces</span>
-            <div class="flex items-center gap-3">
-              {
-                github && (
-                  <a
-                    href={github.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-ink font-semibold hover:text-accent transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                )
-              }
-              {
-                linkedin && (
-                  <a
-                    href={linkedin.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-ink font-semibold hover:text-accent transition-colors"
-                  >
-                    <LinkedinIcon className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                )
-              }
-            </div>
-          </div>
-        </div>
+  <div class="space-y-20 sm:space-y-24">
+    <!-- Presentación -->
+    <section aria-labelledby="hero-heading" class="pt-4 sm:pt-8 space-y-6">
+      <div class="space-y-1.5">
+        <h1
+          id="hero-heading"
+          class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
+        >
+          {siteConfig.author}
+        </h1>
+        <p class="text-base text-ink-muted">
+          Desarrollador Backend · {siteConfig.location}
+        </p>
       </div>
 
-      <!-- Editorial Visual Frame -->
-      <div class="lg:col-span-6 w-full" data-reveal>
-        <figure class="m-0 bg-surface border border-line overflow-hidden">
-          <div class="overflow-hidden bg-subtle">
-            <Image
-              src={homeCover}
-              alt="Columnas — Fotografía arquitectónica en blanco y negro de la serie Monochrome Sonatas por Patricio Céspedes"
-              class="w-full h-auto block select-none"
-              widths={[480, 768, 1024, 1280]}
-              sizes="(max-width: 1024px) 100vw, 540px"
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
-              data-no-zoom
-            />
-          </div>
-          <figcaption class="px-4 py-2.5 border-t border-line flex items-center justify-between gap-2 text-xs font-mono text-ink-muted">
-            <span>Obra visual propia · «Monochrome Sonatas»</span>
+      <div class="space-y-4 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-[60ch]">
+        <p>
+          Estudio Analista Programador en Duoc UC y me dedico al desarrollo backend con Java 21, Spring Boot y bases de datos relacionales.
+        </p>
+        <p>
+          Antes me titulé en composición musical en la Universidad de Chile, fundé una academia online de programación creativa y dirigí proyectos interdisciplinarios. Actualmente busco mi práctica profesional para 2027.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm">
+        <a href="/projects" class="font-medium text-ink link-editorial">
+          Ver proyectos →
+        </a>
+        {
+          github && (
             <a
-              href="/photography/monochrome-sonatas"
-              class="text-ink-secondary hover:text-accent transition-colors font-medium"
+              href={github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-secondary hover:text-ink link-editorial"
             >
-              Ver serie →
+              GitHub ↗
             </a>
-          </figcaption>
-        </figure>
+          )
+        }
+        {
+          linkedin && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-secondary hover:text-ink link-editorial"
+            >
+              LinkedIn ↗
+            </a>
+          )
+        }
+        <a href="#contacto" class="text-ink-secondary hover:text-ink link-editorial">
+          Contacto
+        </a>
       </div>
     </section>
 
-    <!-- 2. Featured Projects (Backend Java First + Interdisciplinary Depth) -->
-    <section aria-labelledby="featured-projects-heading" class="space-y-8" data-reveal>
-      <SectionHeader
-        index="01"
-        eyebrow="Evidencia Técnica"
-        title="Proyectos destacados"
-        description="Sistemas backend en Java 21 y Spring Boot con seguridad JWT, microservicios, pruebas automatizadas y proyectos de ingeniería creativa."
-      >
-        <Button slot="action" href="/projects" variant="secondary" size="sm">
-          <span>Ver todos ({allProjects.length})</span>
-          <span aria-hidden="true">→</span>
-        </Button>
-      </SectionHeader>
+    <!-- Proyectos -->
+    <section aria-labelledby="projects-heading" class="pt-12 border-t border-line space-y-6">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id="projects-heading" class="text-xl font-semibold tracking-tight text-ink">
+          Proyectos
+        </h2>
+        <a href="/projects" class="text-sm text-ink-muted hover:text-ink transition-colors">
+          Ver todos →
+        </a>
+      </div>
+
+      <div>
+        {
+          selectedProjects.map((project) => (
+            <ProjectCard project={project} headingLevel="h3" />
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Tecnologías -->
+    <section aria-labelledby="tech-heading" class="pt-12 border-t border-line space-y-6">
+      <h2 id="tech-heading" class="text-xl font-semibold tracking-tight text-ink">
+        Tecnologías
+      </h2>
+
+      <dl class="space-y-5">
+        {
+          techGroups.map((group) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-1 sm:gap-8">
+              <dt class="text-sm font-medium text-ink">
+                {group.category}
+              </dt>
+              <dd class="text-[15px] text-ink-secondary leading-relaxed">
+                {group.items.join(', ')}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- Formación y experiencia -->
+    <section aria-labelledby="trajectory-heading" class="pt-12 border-t border-line space-y-6">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id="trajectory-heading" class="text-xl font-semibold tracking-tight text-ink">
+          Formación y experiencia
+        </h2>
+        <a href="/about" class="text-sm text-ink-muted hover:text-ink transition-colors">
+          Sobre mí →
+        </a>
+      </div>
 
       <div class="space-y-6">
-        <!-- Primary Software / Java Backend Row (2 Columns) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {
-            backendProjects.map((project) => (
-              <ProjectCard project={project} headingLevel="h3" className="h-full" />
-            ))
-          }
-        </div>
-
-        <!-- Secondary Creative Tech / Hardware / DSP Row (3 Columns) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {
-            complementaryProjects.map((project) => (
-              <ProjectCard project={project} headingLevel="h3" className="h-full" />
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Categorized Tech Stack -->
-    <section aria-labelledby="stack-heading" class="space-y-8" data-reveal>
-      <SectionHeader
-        index="02"
-        eyebrow="Habilidades Técnicas"
-        title="Stack tecnológico"
-        description="Lenguajes, frameworks backend, bases de datos, herramientas de testing e infraestructura."
-      />
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {stackGroups.map((group) => <SkillGroup group={group} />)}
-      </div>
-    </section>
-
-    <!-- 4. Engineering Approach & Trajectory Summary -->
-    <section aria-labelledby="approach-heading" class="space-y-8" data-reveal>
-      <SectionHeader
-        index="03"
-        eyebrow="Perfil Profesional"
-        title="Enfoque de desarrollo"
-        description="Código estructurado, pruebas automatizadas y experiencia real liderando equipos y formando estudiantes en programación."
-      >
-        <Button slot="action" href="/about" variant="secondary" size="sm">
-          <span>Experiencia y formación</span>
-          <span aria-hidden="true">→</span>
-        </Button>
-      </SectionHeader>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {
-          engineeringPillars.map((pillar) => (
-            <div class="p-6 sm:p-7 bg-surface border border-line flex flex-col justify-between gap-6">
-              <div class="space-y-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="font-mono text-xs font-bold text-accent">
-                    {pillar.index}
-                  </span>
-                  <h3 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-ink">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p class="text-sm text-ink-secondary leading-relaxed">
-                  {pillar.description}
+          education.slice(0, 1).map((ed) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+              <span class="text-sm text-ink-muted tabular-nums">{ed.period}</span>
+              <div class="space-y-1">
+                <h3 class="text-[15px] font-medium text-ink">
+                  {ed.degree} · <span class="font-normal text-ink-secondary">{ed.institution}</span>
+                </h3>
+                {ed.detail && <p class="text-sm text-ink-muted">{ed.detail}</p>}
+              </div>
+            </div>
+          ))
+        }
+
+        {
+          experience.slice(0, 2).map((exp) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+              <span class="text-sm text-ink-muted tabular-nums">{exp.period}</span>
+              <div class="space-y-1">
+                <h3 class="text-[15px] font-medium text-ink">
+                  {exp.role} · <span class="font-normal text-ink-secondary">{exp.company}</span>
+                </h3>
+                <p class="text-sm text-ink-secondary leading-relaxed max-w-[60ch]">
+                  {exp.description}
                 </p>
               </div>
+            </div>
+          ))
+        }
 
-              <p class="pt-4 border-t border-line font-mono text-xs text-ink-muted leading-relaxed">
-                {pillar.evidence}
-              </p>
+        {
+          education.slice(1, 2).map((ed) => (
+            <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-8">
+              <span class="text-sm text-ink-muted tabular-nums">{ed.period}</span>
+              <div class="space-y-1">
+                <h3 class="text-[15px] font-medium text-ink">
+                  {ed.degree} · <span class="font-normal text-ink-secondary">{ed.institution}</span>
+                </h3>
+                {ed.detail && <p class="text-sm text-ink-muted">{ed.detail}</p>}
+              </div>
             </div>
           ))
         }
       </div>
     </section>
 
-    <!-- 5. Contact & Recruiter Conversion -->
+    <!-- Contacto -->
     <ContactSection />
   </div>
 </Layout>
