@@ -68,13 +68,6 @@ export const techGroups: TechGroup[] = [
   },
 ];
 
-export const sportmedicsModules = [
-  { name: 'Socios', detail: 'Registro, estado y ficha operativa de miembros.' },
-  { name: 'Membresías', detail: 'Planes activos, renovaciones y control de vigencia.' },
-  { name: 'Pagos', detail: 'Trazabilidad de cobros e historial por socio.' },
-  { name: 'Asistencias', detail: 'Registro diario de ingresos al recinto.' },
-];
-
 export const experience: ExperienceItem[] = [
   {
     role: 'Fundador y desarrollador',

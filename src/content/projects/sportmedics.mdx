@@ -1,28 +1,59 @@
 ---
 title: "Sportmedics"
-description: "Aplicación web en desarrollo para centralizar la gestión de socios, membresías, pagos y asistencias de un gimnasio local. Desarrollé la API REST con Java 21, Spring Boot y seguridad JWT, la base de datos en MySQL y la interfaz en React."
+description: "Aplicación web en desarrollo para centralizar la gestión de alumnos, membresías, pagos, pases diarios, gastos y asistencias de un gimnasio local. Desarrollé la API REST con Java 21, Spring Boot y seguridad JWT, la base de datos en MySQL y la interfaz en React."
 pubDate: 2026-01-15
 category: "Backend & Cloud"
 tags: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "React", "JUnit 5", "Mockito"]
 featured: true
+coverImage: "../../assets/projects/sportmedics/dashboard.png"
+coverAlt: "Panel principal de Sportmedics con resumen financiero, alumnos activos y movimientos del período"
 links:
   github: "https://github.com/patricioisaias/sportmedics-backend"
 ---
 
+import Photo from '../../components/Photo.astro';
+import dashboardImg from '../../assets/projects/sportmedics/dashboard.png';
+import estudiantesImg from '../../assets/projects/sportmedics/estudiantes.png';
+import loginImg from '../../assets/projects/sportmedics/login.png';
+
 ## Qué problema resuelve
 
-Sportmedics nace para ordenar la operación diaria de un gimnasio local en la comuna de La Cisterna, reemplazando registros manuales dispersos por una sola plataforma donde administrar socios, vigencias de membresías, historial de pagos y control de asistencias.
+Sportmedics nace para ordenar la operación diaria de un gimnasio local en la comuna de La Cisterna, reemplazando registros manuales dispersos por una plataforma web centralizada donde administrar alumnos, planes, pagos, pases diarios, gastos, asistencias y auditoría.
+
+<div class="my-8">
+  <Photo
+    src={dashboardImg}
+    alt="Dashboard principal de Sportmedics mostrando alumnos activos, saldos por cobrar, ingresos, gastos y gráfico de movimientos"
+    caption="Panel principal con métricas operativas por período, gráfico de ingresos vs. gastos y actividad reciente."
+  />
+</div>
 
 ## Qué desarrollé
 
-Trabajo en el proyecto como desarrollador full stack, con foco principal en el diseño del backend:
+Trabajo en el proyecto como desarrollador full stack, con foco principal en el diseño del backend y su integración con la interfaz administrativa:
 
-- **API REST con Java 21 y Spring Boot:** Construcción de los módulos de socios, membresías, pagos y asistencias, separando controladores, lógica de negocio y acceso a datos con **Spring Data JPA** e **Hibernate**.
-- **Autenticación con JWT:** Configuración de **Spring Security** sin estado (*stateless*) para proteger las rutas administrativas mediante tokens JWT y control de permisos.
-- **Modelo de datos en MySQL:** Diseño de tablas y relaciones orientadas a mantener consistencia entre pagos, fechas de vencimiento e ingresos al recinto.
-- **Pruebas automatizadas:** Pruebas unitarias sobre la lógica de servicios utilizando **JUnit 5** y **Mockito** para validar reglas de negocio sin depender de la base de datos en cada ejecución.
-- **Interfaz web en React:** Panel conectado a la API para realizar las tareas habituales de recepción y administración.
+- **API REST con Java 21 y Spring Boot:** Construcción de los módulos de alumnos, planes y membresías, pagos, pases diarios, gastos, asistencia, usuarios y auditoría, separando controladores, lógica de negocio y persistencia con **Spring Data JPA** e **Hibernate**.
+- **Autenticación con JWT:** Configuración de **Spring Security** sin estado (*stateless*) para proteger el acceso administrativo mediante tokens JWT y control de sesiones.
+- **Modelo de datos en MySQL:** Esquema relacional orientado a mantener consistencia entre fechas de vencimiento, estados de membresía, saldos pendientes y movimientos financieros.
+- **Pruebas automatizadas:** Pruebas unitarias sobre la lógica de servicios utilizando **JUnit 5** y **Mockito** para validar reglas de negocio críticas sin depender de la base de datos en cada ejecución.
+- **Interfaz operativa en React:** Panel conectado a la API con filtros por estado de membresía (*por vencer*, *con saldo pendiente*, *vencidos*), acciones rápidas de cobro/renovación y exportación a Excel (`.xlsx`).
+
+<div class="my-8">
+  <Photo
+    src={estudiantesImg}
+    alt="Vista de gestión de alumnos y membresías en Sportmedics con filtros, exportación a Excel y acciones rápidas de pago y renovación"
+    caption="Gestión de alumnos y membresías con filtros de vencimiento, saldos pendientes, acciones rápidas y exportación a Excel (.xlsx)."
+  />
+</div>
+
+<div class="my-8 max-w-xl">
+  <Photo
+    src={loginImg}
+    alt="Pantalla de inicio de sesión de Sportmedics respaldada por Spring Security y JWT"
+    caption="Acceso autenticado respaldado por Spring Security y tokens JWT."
+  />
+</div>
 
 ## Próximos pasos
 
-Actualmente continúo completando flujos operativos y preparando el empaquetado con **Docker** para su despliegue en **AWS** (EC2 y RDS).
+Actualmente continúo refinando flujos operativos y preparando el empaquetado con **Docker** para su despliegue en **AWS** (EC2 y RDS).
