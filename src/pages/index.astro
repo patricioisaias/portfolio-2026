@@ -1,46 +1,46 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import { siteConfig } from '../site.config';
-import { techGroups } from '../data/profile';
-import profileImg from '../assets/profile.png';
-import ProjectCard from '../components/ProjectCard.astro';
-import ContactSection from '../components/ui/ContactSection.astro';
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { siteConfig } from "../site.config";
+import { techGroups } from "../data/profile";
+import profileImg from "../assets/profile.png";
+import ProjectCard from "../components/ProjectCard.astro";
+import ContactSection from "../components/ui/ContactSection.astro";
 
-const allProjects = (await getCollection('projects'))
+const allProjects = (await getCollection("projects"))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const sportmedics = allProjects.find((p) => p.id === 'sportmedics');
-const fortePiano = allProjects.find((p) => p.id === 'forte-piano');
-const arauco = allProjects.find((p) => p.id === 'arauco');
+const sportmedics = allProjects.find((p) => p.id === "sportmedics");
+const fortePiano = allProjects.find((p) => p.id === "forte-piano");
+const arauco = allProjects.find((p) => p.id === "arauco");
 
 const trajectoryHighlights = [
   {
-    period: '2025 – 2027',
-    title: 'Analista Programador',
-    org: 'Duoc UC · En curso',
+    period: "2025 – 2027",
+    title: "Analista Programador",
+    org: "Duoc UC · En curso",
   },
   {
-    period: '2023 – 2025',
-    title: 'Fundador y desarrollador',
-    org: 'Generative Academy · +25 estudiantes',
+    period: "2023 – 2025",
+    title: "Fundador y desarrollador",
+    org: "Generative Academy · +25 estudiantes",
   },
   {
-    period: '2020 – 2022',
-    title: 'Director de proyecto',
-    org: 'VOLTHAUS · Premio Azul U. de Chile',
+    period: "2020 – 2022",
+    title: "Director de proyecto",
+    org: "VOLTHAUS · Premio Azul U. de Chile",
   },
   {
-    period: '2014 – 2020',
-    title: 'Licenciatura en Artes, mención Composición',
-    org: 'Universidad de Chile · Distinción máxima',
+    period: "2014 – 2020",
+    title: "Licenciatura en Artes, mención Composición",
+    org: "Universidad de Chile · Distinción máxima",
   },
 ];
 
-const github = siteConfig.socialLinks.find((s) => s.name === 'GitHub');
-const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
+const github = siteConfig.socialLinks.find((s) => s.name === "GitHub");
+const linkedin = siteConfig.socialLinks.find((s) => s.name === "LinkedIn");
 ---
 
 <Layout title={siteConfig.title} description={siteConfig.description}>
@@ -67,10 +67,16 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
 
         <div class="space-y-4 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-[56ch]">
           <p>
-            Estudio Analista Programador en Duoc UC, con foco en el desarrollo backend utilizando Java 21 y Spring Boot. Trabajo en el desarrollo de APIs REST, seguridad y bases de datos relacionales.
+            Estudio Analista Programador en Duoc UC, con foco en el desarrollo
+            backend utilizando Java y Spring Boot. Me interesa el diseño y
+            desarrollo de APIs REST, la implementación de seguridad con Spring
+            Security y el trabajo con bases de datos relacionales.
           </p>
           <p>
-            Soy titulado en Composición Musical por la Universidad de Chile. También fundé una academia online de programación creativa y dirigí proyectos interdisciplinarios. Actualmente busco una oportunidad de práctica profesional para 2027.
+            Soy titulado en Composición Musical por la Universidad de Chile.
+            También fundé una academia online de programación creativa y dirigí
+            proyectos interdisciplinarios. Actualmente busco una oportunidad de
+            práctica profesional para 2027.
           </p>
         </div>
 
@@ -82,31 +88,30 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
             <span>Ver proyectos</span>
             <span aria-hidden="true">→</span>
           </a>
-          {
-            github && (
-              <a
-                href={github.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-editorial"
-              >
-                GitHub ↗
-              </a>
-            )
-          }
-          {
-            linkedin && (
-              <a
-                href={linkedin.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-editorial"
-              >
-                LinkedIn ↗
-              </a>
-            )
-          }
-          <a href="#contacto" class="text-ink-secondary hover:text-accent transition-colors">
+          {github && (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              GitHub ↗
+            </a>
+          )}
+          {linkedin && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              LinkedIn ↗
+            </a>
+          )}
+          <a
+            href="#contacto"
+            class="text-ink-secondary hover:text-accent transition-colors"
+          >
             Contacto
           </a>
         </div>
@@ -137,11 +142,15 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
     <section aria-labelledby="projects-heading" class="space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
         <div class="space-y-1.5">
-          <h2 id="projects-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          <h2
+            id="projects-heading"
+            class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
+          >
             Proyectos seleccionados
           </h2>
           <p class="text-base text-ink-secondary max-w-[54ch]">
-            Dos aplicaciones backend con Java y Spring Boot junto con un trabajo de programación generativa.
+            Dos aplicaciones Java, Spring Boot y React junto con un trabajo de
+            programación generativa.
           </p>
         </div>
         <a
@@ -152,11 +161,26 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
         </a>
       </div>
 
-      {sportmedics && <ProjectCard project={sportmedics} variant="featured" label="Proyecto principal" headingLevel="h3" />}
+      {sportmedics && (
+        <ProjectCard
+          project={sportmedics}
+          variant="featured"
+          label="Proyecto principal"
+          headingLevel="h3"
+        />
+      )}
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        {fortePiano && <ProjectCard project={fortePiano} variant="visual" headingLevel="h3" />}
-        {arauco && <ProjectCard project={arauco} variant="visual" headingLevel="h3" />}
+        {fortePiano && (
+          <ProjectCard
+            project={fortePiano}
+            variant="visual"
+            headingLevel="h3"
+          />
+        )}
+        {arauco && (
+          <ProjectCard project={arauco} variant="visual" headingLevel="h3" />
+        )}
       </div>
     </section>
 
@@ -166,27 +190,27 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
       class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
     >
       <div class="lg:col-span-4 space-y-2.5">
-        <h2 id="tech-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+        <h2
+          id="tech-heading"
+          class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
+        >
           Tecnologías
         </h2>
         <p class="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[34ch]">
-          Herramientas con las que desarrollo APIs, persistencia de datos, pruebas unitarias e interfaces web.
+          Herramientas con las que desarrollo APIs, persistencia de datos,
+          pruebas unitarias e interfaces web.
         </p>
       </div>
 
       <dl class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-        {
-          techGroups.map((group) => (
-            <div class="pt-4 border-t border-line space-y-2">
-              <dt class="text-sm font-semibold text-ink">
-                {group.category}
-              </dt>
-              <dd class="text-[15px] text-ink-secondary leading-relaxed">
-                {group.items.join(', ')}
-              </dd>
-            </div>
-          ))
-        }
+        {techGroups.map((group) => (
+          <div class="pt-4 border-t border-line space-y-2">
+            <dt class="text-sm font-semibold text-ink">{group.category}</dt>
+            <dd class="text-[15px] text-ink-secondary leading-relaxed">
+              {group.items.join(", ")}
+            </dd>
+          </div>
+        ))}
       </dl>
     </section>
 
@@ -196,34 +220,45 @@ const linkedin = siteConfig.socialLinks.find((s) => s.name === 'LinkedIn');
       class="pt-14 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
     >
       <div class="lg:col-span-5 space-y-4">
-        <h2 id="about-preview-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+        <h2
+          id="about-preview-heading"
+          class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
+        >
           Perfil y trayectoria
         </h2>
         <p class="text-base text-ink-secondary leading-relaxed">
-          Mi transición desde la composición musical y la docencia hacia el desarrollo de software me entregó hábitos concretos de trabajo en equipo, orden técnico y comunicación clara.
+          Mi transición desde la composición musical y la docencia hacia el
+          desarrollo de software me brindó una base sólida en trabajo
+          colaborativo, rigor técnico y comunicación efectiva.
         </p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm font-medium">
-          <a href="/about" class="text-accent hover:text-accent-hover transition-colors">
+          <a
+            href="/about"
+            class="text-accent hover:text-accent-hover transition-colors"
+          >
             Experiencia y formación completa →
           </a>
-          <a href="/photography" class="text-ink-muted hover:text-ink transition-colors">
+          <a
+            href="/photography"
+            class="text-ink-muted hover:text-ink transition-colors"
+          >
             Galería de fotografía →
           </a>
         </div>
       </div>
 
       <ul class="lg:col-span-7 divide-y divide-line">
-        {
-          trajectoryHighlights.map((item) => (
-            <li class="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6 items-baseline">
-              <span class="text-sm text-ink-muted tabular-nums">{item.period}</span>
-              <p class="text-[15px] text-ink">
-                <span class="font-medium">{item.title}</span>{' '}
-                <span class="text-ink-secondary">· {item.org}</span>
-              </p>
-            </li>
-          ))
-        }
+        {trajectoryHighlights.map((item) => (
+          <li class="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6 items-baseline">
+            <span class="text-sm text-ink-muted tabular-nums">
+              {item.period}
+            </span>
+            <p class="text-[15px] text-ink">
+              <span class="font-medium">{item.title}</span>{" "}
+              <span class="text-ink-secondary">· {item.org}</span>
+            </p>
+          </li>
+        ))}
       </ul>
     </section>
 
