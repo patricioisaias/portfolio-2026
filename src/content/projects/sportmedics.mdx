@@ -1,9 +1,9 @@
 ---
 title: "Sportmedics"
-description: "Aplicación web en desarrollo para centralizar la gestión de alumnos, membresías, pagos, pases diarios, gastos y asistencias de un gimnasio local. Desarrollé la API REST con Java 21, Spring Boot y seguridad JWT, la base de datos en MySQL y la interfaz en React."
+description: "Aplicación web en desarrollo para centralizar la gestión de alumnos, membresías, pagos, pases diarios, gastos y asistencias de un gimnasio local. Desarrollé la API REST con Java 21, Spring Boot y Spring Security (sesiones HTTP, cookies HttpOnly y CSRF), la base de datos en MySQL y la interfaz en React."
 pubDate: 2026-01-15
 category: "Backend & Cloud"
-tags: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "React", "JUnit 5", "Mockito"]
+tags: ["Java 21", "Spring Boot", "Spring Security", "MySQL", "React", "JUnit 5", "Mockito"]
 featured: true
 coverImage: "../../assets/projects/sportmedics/dashboard.png"
 coverAlt: "Panel principal de Sportmedics con resumen financiero, alumnos activos y movimientos del período"
@@ -33,7 +33,7 @@ Sportmedics nace para ordenar la operación diaria de un gimnasio local en la co
 Trabajo en el proyecto como desarrollador full stack, con foco principal en el diseño del backend y su integración con la interfaz administrativa:
 
 - **API REST con Java 21 y Spring Boot:** Construcción de los módulos de alumnos, planes y membresías, pagos, pases diarios, gastos, asistencia, usuarios y auditoría, separando controladores, lógica de negocio y persistencia con **Spring Data JPA** e **Hibernate**.
-- **Autenticación con JWT:** Configuración de **Spring Security** sin estado (*stateless*) para proteger el acceso administrativo mediante tokens JWT y control de sesiones.
+- **Seguridad con Spring Security:** Autenticación basada en sesiones HTTP con cookies `HttpOnly` y protección **CSRF** para resguardar el acceso administrativo y controlar las sesiones desde el servidor.
 - **Modelo de datos en MySQL:** Esquema relacional orientado a mantener consistencia entre fechas de vencimiento, estados de membresía, saldos pendientes y movimientos financieros.
 - **Pruebas automatizadas:** Pruebas unitarias sobre la lógica de servicios utilizando **JUnit 5** y **Mockito** para validar reglas de negocio críticas sin depender de la base de datos en cada ejecución.
 - **Interfaz operativa en React:** Panel conectado a la API con filtros por estado de membresía (*por vencer*, *con saldo pendiente*, *vencidos*), acciones rápidas de cobro/renovación y exportación a Excel (`.xlsx`).
@@ -49,8 +49,8 @@ Trabajo en el proyecto como desarrollador full stack, con foco principal en el d
 <div class="my-8 max-w-xl">
   <Photo
     src={loginImg}
-    alt="Pantalla de inicio de sesión de Sportmedics respaldada por Spring Security y JWT"
-    caption="Acceso autenticado respaldado por Spring Security y tokens JWT."
+    alt="Pantalla de inicio de sesión de Sportmedics respaldada por Spring Security con sesiones HTTP"
+    caption="Acceso autenticado respaldado por Spring Security, cookies HttpOnly y protección CSRF."
   />
 </div>
 

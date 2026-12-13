@@ -9,6 +9,7 @@ export interface Props {
   meta?: string[];
   links?: {
     github?: string;
+    frontend?: string;
     live?: string;
     demo?: string;
   };
@@ -59,7 +60,7 @@ const infoItems = [String(year), ...meta, ...(tags.length > 0 ? [tags.join(' · 
     </p>
 
     {
-      (links.github || liveUrl) && (
+      (links.github || links.frontend || liveUrl) && (
         <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-medium">
           {links.github && (
             <a
@@ -68,7 +69,17 @@ const infoItems = [String(year), ...meta, ...(tags.length > 0 ? [tags.join(' · 
               rel="noopener noreferrer"
               class="inline-flex items-center px-4 py-2 bg-accent text-white dark:text-canvas rounded-sm hover:bg-accent-hover transition-colors"
             >
-              Repositorio en GitHub ↗
+              {links.frontend ? 'Repositorio Backend ↗' : 'Repositorio en GitHub ↗'}
+            </a>
+          )}
+          {links.frontend && (
+            <a
+              href={links.frontend}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial"
+            >
+              Repositorio Frontend (React) ↗
             </a>
           )}
           {liveUrl && (

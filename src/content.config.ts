@@ -26,6 +26,7 @@ const projects = defineCollection({
       links: z
         .object({
           github: z.string().url().optional(),
+          frontend: z.string().url().optional(),
           live: z.string().url().optional(),
           demo: z.string().url().optional(),
         })
@@ -52,6 +53,7 @@ const photography = defineCollection({
       links: z
         .object({
           github: z.string().url().optional(),
+          frontend: z.string().url().optional(),
           live: z.string().url().optional(),
           demo: z.string().url().optional(),
         })

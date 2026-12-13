@@ -33,7 +33,8 @@ export const techGroups: TechGroup[] = [
     items: [
       'Java 21',
       'Spring Boot',
-      'Spring Security (JWT)',
+      'Spring Security',
+      'JWT',
       'Spring Data JPA',
       'Hibernate',
       'APIs REST',
