@@ -104,7 +104,7 @@ export const experience: ExperienceItem[] = [
     company: 'Universidad de Chile',
     period: '2019',
     description:
-      'Apoyo docente y acompañamiento práctico a estudiantes en la Facultad de Artes.',
+      'Apoyo docente y acompañamiento práctico a estudiantes del ramo Taller de Música Electroacústica en la Facultad de Artes.',
   },
 ];
 
